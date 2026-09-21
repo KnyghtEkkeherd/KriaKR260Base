@@ -1,7 +1,7 @@
 sdt: hw_artifacts/psu_cortexa53_0_baremetal.dts
 family: ZynqMP
 path: /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp
-config: default
+config: None
 os: standalone
 os_info:
   standalone:

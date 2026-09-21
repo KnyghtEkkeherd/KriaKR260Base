@@ -92,7 +92,7 @@
         "qemuArgsFile": "resources/linux_psu_cortexa53/qemu/qemu_args.txt",
         "pmcQemuArgsFile": "resources/linux_psu_cortexa53/qemu/pmu_args.txt",
         "bifFile": "resources/linux_psu_cortexa53/linux.bif",
-        "bootDirectory": "",
+        "bootDirectory": "../../xilinx-zynqmp-common-v2026.1",
         "sdCardDirectory": "",
         "dtboFile": "hw/linux_dt/pl.dtbo",
         "customDtb": "hw/linux_dt/system.dtb",

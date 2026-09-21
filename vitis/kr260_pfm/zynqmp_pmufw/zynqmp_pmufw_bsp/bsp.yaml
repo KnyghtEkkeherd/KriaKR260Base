@@ -1,7 +1,7 @@
 sdt: hw_artifacts/psu_pmu_0_baremetal.dts
 family: ZynqMP
 path: /home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp
-config: default
+config: None
 os: standalone
 os_info:
   standalone:
