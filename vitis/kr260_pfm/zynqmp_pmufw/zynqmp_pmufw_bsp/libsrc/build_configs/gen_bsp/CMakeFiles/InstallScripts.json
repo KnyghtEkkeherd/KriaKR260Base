@@ -1,0 +1,20 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilfpga/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilfpga/src/interface/zynqmp/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilsecure/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilsecure/src/server/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilsecure/src/server/zynqmp/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilskey/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilskey/src/include/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/common/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/standalone/src/microblaze/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
