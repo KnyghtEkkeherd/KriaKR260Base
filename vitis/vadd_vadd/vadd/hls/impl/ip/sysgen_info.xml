@@ -3,12 +3,12 @@
   <CTypeInfo>
   </CTypeInfo>
   <DesignConstraint>
-    <clk_period>10</clk_period>
+    <clk_period>5</clk_period>
   </DesignConstraint>
   <Machine>64</Machine>
   <modelParameters>
     <combinational>0</combinational>
-    <latency>4242</latency>
-    <II>4171</II>
+    <latency>undef</latency>
+    <II>undef</II>
   </modelParameters>
 </AdditionalInfo>

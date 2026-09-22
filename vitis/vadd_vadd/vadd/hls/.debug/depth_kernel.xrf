@@ -1,0 +1,45 @@
+Begin Function 'depth_kernel'
+
+RTL state condition: (1'b1 == ap_CS_fsm_state1)
+# ST_1
+local height_read <read_2> <integer> <> 'read' <src/depth_kernel.cpp:2>
+height /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:2
+reg: height_read_reg_163[31:0] lv
+
+local width_read <read_2> <integer> <> 'read' <src/depth_kernel.cpp:2>
+width /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:2
+reg: width_read_reg_168[31:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state2)
+# ST_2
+local size <mul_15> <integer> <Arithmetic> 'mul' <src/depth_kernel.cpp:15>
+size /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:15
+reg: size_reg_173[31:0] lv
+
+local trunc_ln17 <trunc_17> <integer> <> 'trunc' <src/depth_kernel.cpp:17>
+trunc_ln17 /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:17
+reg: trunc_ln17_reg_179[30:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state3)
+# ST_3
+local out_img_read <read_2> <integer> <> 'read' <src/depth_kernel.cpp:2>
+out_img /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:2
+reg: out_img_read_reg_184[63:0] lv
+
+local in_img_read <read_2> <integer> <> 'read' <src/depth_kernel.cpp:2>
+in_img /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:2
+reg: in_img_read_reg_190[63:0] lv
+
+local empty <select_17> <integer> <> 'select' <src/depth_kernel.cpp:17>
+empty /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:17
+empty /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:17
+reg: empty_reg_196[30:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state76)
+# ST_76
+
+End Function 'depth_kernel'
+

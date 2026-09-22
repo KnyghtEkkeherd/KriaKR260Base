@@ -6,10 +6,12 @@
       "--gcc-toolchain=/opt/Xilinx/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
       "-fhls",
       "-hls-syn-headers-dir=/opt/Xilinx/2026.1/Vitis/common/technology/autopilot",
-      "-fhlstoplevel=vadd",
+      "-fhlstoplevel=depth_kernel",
+      "-g",
+      "-I/home/ws/vitis/vadd_common/src",
       "-c",
-      "/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+      "/home/ws/vitis/vadd_vadd/src/depth_kernel.cpp"
     ],
-    "file": "/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+    "file": "/home/ws/vitis/vadd_vadd/src/depth_kernel.cpp"
   }
 ]

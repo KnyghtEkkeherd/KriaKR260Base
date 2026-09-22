@@ -1,44 +1,29 @@
 <xilinx:hls_fe_msgs>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:69:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="read_input" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = c_size max = c_size" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:81:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="compute_add" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = c_size max = c_size" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:90:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="write_result" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = c_size max = c_size" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="directive:1:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="directive" ARG_PragmaFunction="vadd" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=vadd" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=depth_kernel" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:109:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="vadd" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port = in1 bundle = gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:7:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=in_img offset=slave bundle=gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:110:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="vadd" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port = in2 bundle = gmem1" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:8:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=out_img offset=slave bundle=gmem1" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:111:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="vadd" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port = out bundle = gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:9:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=in_img bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:113:1" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="hls" ARG_PragmaFunction="vadd" ARG_PragmaIsValid="1" ARG_PragmaType="dataflow" ClangWarningOption="dump-hls-pragmas"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:10:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=out_img bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-464" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:104:0" msg_body="Skipping array undecay on variable length array 'in1'.">
-        <args ArrayName="in1"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:11:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=width bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-464" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:104:0" msg_body="Skipping array undecay on variable length array 'in2'.">
-        <args ArrayName="in2"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:12:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=height bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-464" msg_severity="WARNING" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:104:0" msg_body="Skipping array undecay on variable length array 'out'.">
-        <args ArrayName="out"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:13:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5" msg_body="pipeline   1 write_result config_compile -pipeline_loops 64mem_wr /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5">
-        <args LoopLoc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5" LoopLoc-DebugLoc="File /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp Line 89 Column 5" LoopName="mem_wr" PragmaFunction="write_result" PragmaInferReason="config_compile -pipeline_loops 64" PragmaIsAuto="1" PragmaType="pipeline"/>
-    </msg>
-    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:80:5" msg_body="pipeline   1 compute_add config_compile -pipeline_loops 64execute /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:80:5">
-        <args LoopLoc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:80:5" LoopLoc-DebugLoc="File /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp Line 80 Column 5" LoopName="execute" PragmaFunction="compute_add" PragmaInferReason="config_compile -pipeline_loops 64" PragmaIsAuto="1" PragmaType="pipeline"/>
-    </msg>
-    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5" msg_body="pipeline   1 read_input config_compile -pipeline_loops 64mem_rd /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5">
-        <args LoopLoc="/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5" LoopLoc-DebugLoc="File /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp Line 68 Column 5" LoopName="mem_rd" PragmaFunction="read_input" PragmaInferReason="config_compile -pipeline_loops 64" PragmaIsAuto="1" PragmaType="pipeline"/>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="src/depth_kernel.cpp:18:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="depth_kernel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
 </xilinx:hls_fe_msgs>

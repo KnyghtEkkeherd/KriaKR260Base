@@ -1,15 +1,15 @@
 
-set TopModule "vadd"
-set HLSTopModule "vadd"
-set ClockPeriod 10
+set TopModule "depth_kernel"
+set HLSTopModule "depth_kernel"
+set ClockPeriod 5
 set ClockList ap_clk
 set AxiliteClockList {}
 set HasVivadoClockPeriod 0
 set CombLogicFlag 0
-set PipelineFlag 1
+set PipelineFlag 0
 set DataflowTaskPipelineFlag 1
 set TrivialPipelineFlag 0
-set noPortSwitchingFlag 1
+set noPortSwitchingFlag 0
 set FloatingPointFlag 0
 set FftOrFirFlag 0
 set NbRWValue 0
@@ -25,7 +25,7 @@ set ResetRegisterNum 3
 set FsmEncStyle onehot
 set MaxFanout 0
 set RtlPrefix {}
-set RtlSubPrefix vadd_
+set RtlSubPrefix depth_kernel_
 set ExtraCCFlags {}
 set ExtraCLdFlags {}
 set SynCheckOptions {}
@@ -41,8 +41,8 @@ set SCTraceFileName mytrace
 set SCTraceFileFormat vcd
 set SCTraceOption all
 set TargetInfo xck26:-sfvc784:-2LV-c
-set SourceFiles {sc {} c /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp}
-set SourceFlags {sc {} c {{}}}
+set SourceFiles {sc {} c ../../src/depth_kernel.cpp}
+set SourceFlags {sc {} c {{-g -I/home/ws/vitis/vadd_common/src}}}
 set DirectiveFile {}
 set TBFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set SpecLanguage C

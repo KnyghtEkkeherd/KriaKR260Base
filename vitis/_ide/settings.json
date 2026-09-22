@@ -2,6 +2,8 @@
     "clangd.fallbackFlags": [
         "-I/opt/Xilinx/2026.1/Vitis/include",
         "-I/opt/Xilinx/2026.1/Vitis/include/etc",
-        "-I/opt/Xilinx/2026.1/Vitis/lnx64/tools/auto_cc/include"
-    ]
+        "-I/opt/Xilinx/2026.1/Vitis/lnx64/tools/auto_cc/include",
+        "-I/home/ws/vitis/vadd_common/src"
+    ],
+    "vitis.build.application –PlatformBuildDependency": "always"
 }

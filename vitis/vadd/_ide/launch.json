@@ -46,7 +46,12 @@
           "destination": "${workspaceFolder}/vadd/build/hw/vadd_hw"
         }
       ],
-      "pathMap": [],
+      "pathMap": [
+        {
+          "source": "/home/ws/vitis/vadd/build/hw/hw_link/vadd/vadd/int/xo/vadd/vadd/cpu_sources",
+          "destination": "/home/ws/vitis/vadd_vadd/src"
+        }
+      ],
       "replaceNativeEnv": false,
       "arguments": "-x ./vadd.xclbin",
       "workingDirectory": "/run/media/mmcblk0p1",
@@ -57,5 +62,6 @@
       "autoAttachProcessChildren": false,
       "internalConsoleOptions": "openOnSessionStart"
     }
-  ]
+  ],
+  "compounds": []
 }

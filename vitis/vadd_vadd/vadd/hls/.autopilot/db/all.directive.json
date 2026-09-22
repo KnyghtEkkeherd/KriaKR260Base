@@ -2,7 +2,7 @@
   {
     "csim": false,
     "functionLabel": "",
-    "functionName": "vadd",
+    "functionName": "depth_kernel",
     "id": 0,
     "ifcond": "",
     "insert_position": "",
@@ -12,7 +12,7 @@
       "option": [
         {
           "name": "name",
-          "value": "vadd"
+          "value": "depth_kernel"
         }
       ]
     },

@@ -56,7 +56,7 @@ set(_vadd_OPTIONS
 # Below variables will be auto-updated based on kernels added/removed from the
 # binary container.
 set(_vadd_KERNEL_XO_PATHS
-vadd_vadd/vadd/vadd.xo
+vadd_vadd/vadd/depth_kernel.xo
 )
 set(_vadd_USER_KERNEL_PATHS
 ""
