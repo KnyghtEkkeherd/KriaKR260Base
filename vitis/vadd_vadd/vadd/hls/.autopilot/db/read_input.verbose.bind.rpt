@@ -1,0 +1,1428 @@
+
+
+================================================================
+== Vitis HLS Report for 'read_input'
+================================================================
+* Date:           Tue Sep 22 07:19:30 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        vadd
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+-----------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  |                 Pipeline                |
+    |   min   |   max   |    min    |    max    |  min |  max |                   Type                  |
+    +---------+---------+-----------+-----------+------+------+-----------------------------------------+
+    |     4170|     4170|  41.700 us|  41.700 us|  4097|  4097|  loop auto-rewind stp (delay=0 cycle(s))|
+    +---------+---------+-----------+-----------+------+------+-----------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- mem_rd  |     4168|     4168|        74|          1|        N/A|  4096|       yes|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 74
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 74
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 74, States = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 18 
+18 --> 19 
+19 --> 20 
+20 --> 21 
+21 --> 22 
+22 --> 23 
+23 --> 24 
+24 --> 25 
+25 --> 26 
+26 --> 27 
+27 --> 28 
+28 --> 29 
+29 --> 30 
+30 --> 31 
+31 --> 32 
+32 --> 33 
+33 --> 34 
+34 --> 35 
+35 --> 36 
+36 --> 37 
+37 --> 38 
+38 --> 39 
+39 --> 40 
+40 --> 41 
+41 --> 42 
+42 --> 43 
+43 --> 44 
+44 --> 45 
+45 --> 46 
+46 --> 47 
+47 --> 48 
+48 --> 49 
+49 --> 50 
+50 --> 51 
+51 --> 52 
+52 --> 53 
+53 --> 54 
+54 --> 55 
+55 --> 56 
+56 --> 57 
+57 --> 58 
+58 --> 59 
+59 --> 60 
+60 --> 61 
+61 --> 62 
+62 --> 63 
+63 --> 64 
+64 --> 65 
+65 --> 66 
+66 --> 67 
+67 --> 68 
+68 --> 69 
+69 --> 70 
+70 --> 71 
+71 --> 72 
+72 --> 73 
+73 --> 74 
+74 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.87>
+ST_1 : Operation 77 [1/1] (0.00ns)   --->   "%i = alloca i32 1"   --->   Operation 77 'alloca' 'i' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 78 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %size_c1, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 78 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 79 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %inStream1, void @empty_6, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 79 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 80 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %inStream1, void @empty_6, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 80 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 81 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %inStream1, void @empty_6, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 81 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 82 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %inStream1, void @empty_6, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 82 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 83 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem0, void @empty_1, i32 0, i32 0, void @empty_3, i32 64, i32 0, void @empty_11, void @empty_10, void @empty_3, i32 16, i32 16, i32 16, i32 16, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0, i32 4"   --->   Operation 83 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 84 [1/1] (0.00ns)   --->   "%size_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %size" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:65]   --->   Operation 84 'read' 'size_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 85 [1/1] (0.00ns)   --->   "%in_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %in_r" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:65]   --->   Operation 85 'read' 'in_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 86 [1/1] (1.01ns)   --->   "%icmp_ln68 = icmp_sgt  i32 %size_read, i32 0" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 86 'icmp' 'icmp_ln68' <Predicate = true> <Delay = 1.01> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 1.01> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 87 [1/1] (0.00ns)   --->   "%trunc_ln68 = trunc i32 %size_read" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 87 'trunc' 'trunc_ln68' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 88 [1/1] (0.41ns)   --->   "%empty = select i1 %icmp_ln68, i31 %trunc_ln68, i31 0" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 88 'select' 'empty' <Predicate = true> <Delay = 0.41> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.41> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_1 : Operation 89 [1/1] (0.42ns)   --->   "%store_ln0 = store i32 0, i32 %i"   --->   Operation 89 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 90 [1/1] (0.42ns)   --->   "%br_ln68 = br void %new.header" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 90 'br' 'br_ln68' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 91 [1/1] (0.00ns)   --->   "%first_iter_0 = phi i1 0, void %for.inc.split.i, i1 1, void %entry"   --->   Operation 91 'phi' 'first_iter_0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 92 [1/1] (0.00ns)   --->   "%i_load = load i32 %i" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 92 'load' 'i_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 93 [1/1] (0.00ns)   --->   "%br_ln0 = br i1 %first_iter_0, void %for.inc.i, void %for.first.iter.for.inc.i"   --->   Operation 93 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 94 [1/1] (1.01ns)   --->   "%icmp_ln68_2 = icmp_slt  i32 %i_load, i32 %size_read" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 94 'icmp' 'icmp_ln68_2' <Predicate = true> <Delay = 1.01> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 1.01> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 95 [1/1] (0.00ns)   --->   "%br_ln68 = br i1 %icmp_ln68_2, void %read_input.exit, void %for.inc.split.i" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 95 'br' 'br_ln68' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 96 [1/1] (1.01ns)   --->   "%add_ln68 = add i32 %i_load, i32 1" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 96 'add' 'add_ln68' <Predicate = (icmp_ln68_2)> <Delay = 1.01> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.01> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 97 [1/1] (0.42ns)   --->   "%store_ln68 = store i32 %add_ln68, i32 %i" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 97 'store' 'store_ln68' <Predicate = (icmp_ln68_2)> <Delay = 0.42>
+ST_1 : Operation 98 [1/1] (0.00ns)   --->   "%br_ln68 = br void %new.header" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 98 'br' 'br_ln68' <Predicate = (icmp_ln68_2)> <Delay = 0.00>
+
+State 2 <SV = 1> <Delay = 7.30>
+ST_2 : Operation 99 [1/1] (0.00ns)   --->   "%trunc_ln68_2 = partselect i62 @_ssdm_op_PartSelect.i62.i64.i32.i32, i64 %in_read, i32 2, i32 63" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 99 'partselect' 'trunc_ln68_2' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 100 [1/1] (0.00ns)   --->   "%sext_ln68 = sext i62 %trunc_ln68_2" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 100 'sext' 'sext_ln68' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 101 [1/1] (0.00ns)   --->   "%gmem0_addr = getelementptr i32 %gmem0, i64 %sext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 101 'getelementptr' 'gmem0_addr' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 102 [1/1] (0.00ns)   --->   "%zext_ln68 = zext i31 %empty" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 102 'zext' 'zext_ln68' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 103 [1/1] ( I:1.83ns O:1.83ns )   --->   "%write_ln65 = write void @_ssdm_op_Write.ap_fifo.i32P0A, i32 %size_c1, i32 %size_read" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:65]   --->   Operation 103 'write' 'write_ln65' <Predicate = (first_iter_0)> <Delay = 1.83> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 1.83> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 2> <FIFO>
+ST_2 : Operation 104 [71/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 104 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 3 <SV = 2> <Delay = 0.00>
+ST_3 : Operation 105 [70/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 105 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 106 [69/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 106 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 5 <SV = 4> <Delay = 0.00>
+ST_5 : Operation 107 [68/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 107 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 108 [67/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 108 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 7 <SV = 6> <Delay = 0.00>
+ST_7 : Operation 109 [66/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 109 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 110 [65/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 110 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 9 <SV = 8> <Delay = 0.00>
+ST_9 : Operation 111 [64/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 111 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 10 <SV = 9> <Delay = 0.00>
+ST_10 : Operation 112 [63/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 112 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 11 <SV = 10> <Delay = 0.00>
+ST_11 : Operation 113 [62/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 113 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 12 <SV = 11> <Delay = 0.00>
+ST_12 : Operation 114 [61/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 114 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 13 <SV = 12> <Delay = 0.00>
+ST_13 : Operation 115 [60/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 115 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 14 <SV = 13> <Delay = 0.00>
+ST_14 : Operation 116 [59/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 116 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 15 <SV = 14> <Delay = 0.00>
+ST_15 : Operation 117 [58/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 117 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 16 <SV = 15> <Delay = 0.00>
+ST_16 : Operation 118 [57/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 118 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 17 <SV = 16> <Delay = 0.00>
+ST_17 : Operation 119 [56/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 119 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 18 <SV = 17> <Delay = 0.00>
+ST_18 : Operation 120 [55/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 120 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 19 <SV = 18> <Delay = 0.00>
+ST_19 : Operation 121 [54/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 121 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 20 <SV = 19> <Delay = 0.00>
+ST_20 : Operation 122 [53/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 122 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 21 <SV = 20> <Delay = 0.00>
+ST_21 : Operation 123 [52/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 123 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 22 <SV = 21> <Delay = 0.00>
+ST_22 : Operation 124 [51/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 124 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 23 <SV = 22> <Delay = 0.00>
+ST_23 : Operation 125 [50/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 125 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 24 <SV = 23> <Delay = 0.00>
+ST_24 : Operation 126 [49/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 126 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 25 <SV = 24> <Delay = 0.00>
+ST_25 : Operation 127 [48/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 127 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 26 <SV = 25> <Delay = 0.00>
+ST_26 : Operation 128 [47/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 128 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 27 <SV = 26> <Delay = 0.00>
+ST_27 : Operation 129 [46/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 129 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 28 <SV = 27> <Delay = 0.00>
+ST_28 : Operation 130 [45/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 130 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 29 <SV = 28> <Delay = 0.00>
+ST_29 : Operation 131 [44/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 131 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 30 <SV = 29> <Delay = 0.00>
+ST_30 : Operation 132 [43/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 132 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 31 <SV = 30> <Delay = 0.00>
+ST_31 : Operation 133 [42/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 133 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 32 <SV = 31> <Delay = 0.00>
+ST_32 : Operation 134 [41/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 134 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 33 <SV = 32> <Delay = 0.00>
+ST_33 : Operation 135 [40/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 135 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 34 <SV = 33> <Delay = 0.00>
+ST_34 : Operation 136 [39/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 136 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 35 <SV = 34> <Delay = 0.00>
+ST_35 : Operation 137 [38/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 137 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 36 <SV = 35> <Delay = 0.00>
+ST_36 : Operation 138 [37/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 138 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 37 <SV = 36> <Delay = 0.00>
+ST_37 : Operation 139 [36/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 139 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 38 <SV = 37> <Delay = 0.00>
+ST_38 : Operation 140 [35/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 140 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 39 <SV = 38> <Delay = 0.00>
+ST_39 : Operation 141 [34/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 141 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 40 <SV = 39> <Delay = 0.00>
+ST_40 : Operation 142 [33/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 142 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 41 <SV = 40> <Delay = 0.00>
+ST_41 : Operation 143 [32/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 143 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 42 <SV = 41> <Delay = 0.00>
+ST_42 : Operation 144 [31/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 144 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 43 <SV = 42> <Delay = 0.00>
+ST_43 : Operation 145 [30/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 145 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 44 <SV = 43> <Delay = 0.00>
+ST_44 : Operation 146 [29/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 146 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 45 <SV = 44> <Delay = 0.00>
+ST_45 : Operation 147 [28/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 147 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 46 <SV = 45> <Delay = 0.00>
+ST_46 : Operation 148 [27/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 148 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 47 <SV = 46> <Delay = 0.00>
+ST_47 : Operation 149 [26/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 149 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 48 <SV = 47> <Delay = 0.00>
+ST_48 : Operation 150 [25/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 150 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 49 <SV = 48> <Delay = 0.00>
+ST_49 : Operation 151 [24/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 151 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 50 <SV = 49> <Delay = 0.00>
+ST_50 : Operation 152 [23/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 152 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 51 <SV = 50> <Delay = 0.00>
+ST_51 : Operation 153 [22/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 153 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 52 <SV = 51> <Delay = 0.00>
+ST_52 : Operation 154 [21/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 154 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 53 <SV = 52> <Delay = 0.00>
+ST_53 : Operation 155 [20/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 155 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 54 <SV = 53> <Delay = 0.00>
+ST_54 : Operation 156 [19/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 156 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 55 <SV = 54> <Delay = 0.00>
+ST_55 : Operation 157 [18/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 157 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 56 <SV = 55> <Delay = 0.00>
+ST_56 : Operation 158 [17/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 158 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 57 <SV = 56> <Delay = 0.00>
+ST_57 : Operation 159 [16/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 159 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 58 <SV = 57> <Delay = 0.00>
+ST_58 : Operation 160 [15/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 160 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 59 <SV = 58> <Delay = 0.00>
+ST_59 : Operation 161 [14/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 161 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 60 <SV = 59> <Delay = 0.00>
+ST_60 : Operation 162 [13/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 162 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 61 <SV = 60> <Delay = 0.00>
+ST_61 : Operation 163 [12/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 163 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 62 <SV = 61> <Delay = 0.00>
+ST_62 : Operation 164 [11/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 164 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 63 <SV = 62> <Delay = 0.00>
+ST_63 : Operation 165 [10/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 165 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 64 <SV = 63> <Delay = 0.00>
+ST_64 : Operation 166 [9/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 166 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 65 <SV = 64> <Delay = 0.00>
+ST_65 : Operation 167 [8/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 167 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 66 <SV = 65> <Delay = 0.00>
+ST_66 : Operation 168 [7/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 168 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 67 <SV = 66> <Delay = 0.00>
+ST_67 : Operation 169 [6/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 169 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 68 <SV = 67> <Delay = 0.00>
+ST_68 : Operation 170 [5/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 170 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 69 <SV = 68> <Delay = 0.00>
+ST_69 : Operation 171 [4/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 171 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 70 <SV = 69> <Delay = 0.00>
+ST_70 : Operation 172 [3/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 172 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 71 <SV = 70> <Delay = 0.00>
+ST_71 : Operation 173 [2/71] (7.30ns)   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 173 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 72 <SV = 71> <Delay = 7.30>
+ST_72 : Operation 174 [1/71] ( I:7.30ns O:7.30ns )   --->   "%empty_33 = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i32, i32 %gmem0_addr, i64 %zext_ln68" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 174 'readreq' 'empty_33' <Predicate = (first_iter_0)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_72 : Operation 175 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc.i"   --->   Operation 175 'br' 'br_ln0' <Predicate = (first_iter_0)> <Delay = 0.00>
+
+State 73 <SV = 72> <Delay = 7.30>
+ST_73 : Operation 176 [1/1] ( I:7.30ns O:7.30ns )   --->   "%gmem0_addr_read = read i32 @_ssdm_op_Read.m_axi.i32.p1i32, i32 %gmem0_addr" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:70]   --->   Operation 176 'read' 'gmem0_addr_read' <Predicate = (icmp_ln68_2)> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_73 : Operation 181 [1/1] (0.42ns)   --->   "%ret_ln0 = ret"   --->   Operation 181 'ret' 'ret_ln0' <Predicate = (!icmp_ln68_2)> <Delay = 0.42>
+
+State 74 <SV = 73> <Delay = 1.83>
+ST_74 : Operation 177 [1/1] (0.00ns)   --->   "%specpipeline_ln68 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, i32 4294967295, void @empty_3" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 177 'specpipeline' 'specpipeline_ln68' <Predicate = (icmp_ln68_2)> <Delay = 0.00>
+ST_74 : Operation 178 [1/1] (0.00ns)   --->   "%speclooptripcount_ln69 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 4096, i64 4096, i64 4096" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:69]   --->   Operation 178 'speclooptripcount' 'speclooptripcount_ln69' <Predicate = (icmp_ln68_2)> <Delay = 0.00>
+ST_74 : Operation 179 [1/1] (0.00ns)   --->   "%specloopname_ln68 = specloopname void @_ssdm_op_SpecLoopName, void @empty_12" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68]   --->   Operation 179 'specloopname' 'specloopname_ln68' <Predicate = (icmp_ln68_2)> <Delay = 0.00>
+ST_74 : Operation 180 [1/1] ( I:1.83ns O:1.83ns )   --->   "%write_ln70 = write void @_ssdm_op_Write.ap_fifo.volatile.i32P0A, i32 %inStream1, i32 %gmem0_addr_read" [/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:70]   --->   Operation 180 'write' 'write_ln70' <Predicate = (icmp_ln68_2)> <Delay = 1.83> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 1.83> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 2> <FIFO>
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+STG Binding: 
+---------------- STG Properties BEGIN ----------------
+- Is combinational: 0
+- Is one-state seq: 0
+- Is datapath-only: 0
+- Is pipelined: 0
+- Is top level: 0
+Port [ Return ] is wired: 1; IO mode=ap_ctrl_hs:ce=0
+Port [ gmem0]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=4; pingpong=0; private_global=0; IO mode=m_axi:ce=0
+Port [ in_r]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ size]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ size_c1]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=3; pingpong=0; private_global=0; IO mode=ap_fifo:ce=0
+Port [ inStream1]:  wired=1; compound=1; hidden=0; nouse=0; global=1; static=1; extern=0; dir=1; type=3; pingpong=0; private_global=0; IO mode=ap_fifo:ce=0
+---------------- STG Properties END ------------------
+
+---------------- Datapath Model BEGIN ----------------
+
+<LifeTime>
+<method=bitvector/>
+i                      (alloca           ) [ 010000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specinterface_ln0      (specinterface    ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+size_read              (read             ) [ 011000000000000000000000000000000000000000000000000000000000000000000000000]
+in_read                (read             ) [ 011000000000000000000000000000000000000000000000000000000000000000000000000]
+icmp_ln68              (icmp             ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+trunc_ln68             (trunc            ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+empty                  (select           ) [ 011000000000000000000000000000000000000000000000000000000000000000000000000]
+store_ln0              (store            ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+br_ln68                (br               ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+first_iter_0           (phi              ) [ 011111111111111111111111111111111111111111111111111111111111111111111111100]
+i_load                 (load             ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+br_ln0                 (br               ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+icmp_ln68_2            (icmp             ) [ 011111111111111111111111111111111111111111111111111111111111111111111111111]
+br_ln68                (br               ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+add_ln68               (add              ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+store_ln68             (store            ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+br_ln68                (br               ) [ 010000000000000000000000000000000000000000000000000000000000000000000000000]
+trunc_ln68_2           (partselect       ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+sext_ln68              (sext             ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+gmem0_addr             (getelementptr    ) [ 010111111111111111111111111111111111111111111111111111111111111111111111110]
+zext_ln68              (zext             ) [ 010111111111111111111111111111111111111111111111111111111111111111111111100]
+write_ln65             (write            ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+empty_33               (readreq          ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+br_ln0                 (br               ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+gmem0_addr_read        (read             ) [ 010000000000000000000000000000000000000000000000000000000000000000000000001]
+specpipeline_ln68      (specpipeline     ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+speclooptripcount_ln69 (speclooptripcount) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+specloopname_ln68      (specloopname     ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+write_ln70             (write            ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+ret_ln0                (ret              ) [ 000000000000000000000000000000000000000000000000000000000000000000000000000]
+</LifeTime>
+
+<model>
+
+<comp_list>
+<comp id="0" class="1000" name="gmem0">
+<pin_list>
+<pin id="1" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="gmem0"/><MemPortTyVec>0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="2" class="1000" name="in_r">
+<pin_list>
+<pin id="3" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="in_r"/></StgValue>
+</bind>
+</comp>
+
+<comp id="4" class="1000" name="size">
+<pin_list>
+<pin id="5" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="size"/></StgValue>
+</bind>
+</comp>
+
+<comp id="6" class="1000" name="size_c1">
+<pin_list>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="size_c1"/></StgValue>
+</bind>
+</comp>
+
+<comp id="8" class="1000" name="inStream1">
+<pin_list>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="inStream1"/></StgValue>
+</bind>
+</comp>
+
+<comp id="10" class="1001" name="const_10">
+<pin_list>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1001" name="const_12">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1001" name="const_14">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="ap_fifo_str"/></StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1001" name="const_16">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1001" name="const_18">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_str"/></StgValue>
+</bind>
+</comp>
+
+<comp id="20" class="1001" name="const_20">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1001" name="const_22">
+<pin_list>
+<pin id="23" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="24" class="1001" name="const_24">
+<pin_list>
+<pin id="25" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="ScalarProp_str"/></StgValue>
+</bind>
+</comp>
+
+<comp id="26" class="1001" name="const_26">
+<pin_list>
+<pin id="27" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="28" class="1001" name="const_28">
+<pin_list>
+<pin id="29" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_6"/></StgValue>
+</bind>
+</comp>
+
+<comp id="30" class="1001" name="const_30">
+<pin_list>
+<pin id="31" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_3"/></StgValue>
+</bind>
+</comp>
+
+<comp id="32" class="1001" name="const_32">
+<pin_list>
+<pin id="33" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_1"/></StgValue>
+</bind>
+</comp>
+
+<comp id="34" class="1001" name="const_34">
+<pin_list>
+<pin id="35" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="36" class="1001" name="const_36">
+<pin_list>
+<pin id="37" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_11"/></StgValue>
+</bind>
+</comp>
+
+<comp id="38" class="1001" name="const_38">
+<pin_list>
+<pin id="39" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_10"/></StgValue>
+</bind>
+</comp>
+
+<comp id="40" class="1001" name="const_40">
+<pin_list>
+<pin id="41" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="42" class="1001" name="const_42">
+<pin_list>
+<pin id="43" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i32"/></StgValue>
+</bind>
+</comp>
+
+<comp id="44" class="1001" name="const_44">
+<pin_list>
+<pin id="45" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i64"/></StgValue>
+</bind>
+</comp>
+
+<comp id="46" class="1001" name="const_46">
+<pin_list>
+<pin id="47" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="48" class="1001" name="const_48">
+<pin_list>
+<pin id="49" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="50" class="1001" name="const_50">
+<pin_list>
+<pin id="51" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="52" class="1001" name="const_52">
+<pin_list>
+<pin id="53" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_PartSelect.i62.i64.i32.i32"/></StgValue>
+</bind>
+</comp>
+
+<comp id="54" class="1001" name="const_54">
+<pin_list>
+<pin id="55" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="56" class="1001" name="const_56">
+<pin_list>
+<pin id="57" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Write.ap_fifo.i32P0A"/></StgValue>
+</bind>
+</comp>
+
+<comp id="58" class="1001" name="const_58">
+<pin_list>
+<pin id="59" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_ReadReq.m_axi.p1i32"/></StgValue>
+</bind>
+</comp>
+
+<comp id="60" class="1001" name="const_60">
+<pin_list>
+<pin id="61" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.m_axi.i32.p1i32"/></StgValue>
+</bind>
+</comp>
+
+<comp id="62" class="1001" name="const_62">
+<pin_list>
+<pin id="63" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecPipeline"/></StgValue>
+</bind>
+</comp>
+
+<comp id="64" class="1001" name="const_64">
+<pin_list>
+<pin id="65" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecLoopTripCount"/></StgValue>
+</bind>
+</comp>
+
+<comp id="66" class="1001" name="const_66">
+<pin_list>
+<pin id="67" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="68" class="1001" name="const_68">
+<pin_list>
+<pin id="69" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecLoopName"/></StgValue>
+</bind>
+</comp>
+
+<comp id="70" class="1001" name="const_70">
+<pin_list>
+<pin id="71" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_12"/></StgValue>
+</bind>
+</comp>
+
+<comp id="72" class="1001" name="const_72">
+<pin_list>
+<pin id="73" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Write.ap_fifo.volatile.i32P0A"/></StgValue>
+</bind>
+</comp>
+
+<comp id="74" class="1004" name="i_fu_74">
+<pin_list>
+<pin id="75" dir="0" index="0" bw="1" slack="0"/>
+<pin id="76" dir="1" index="1" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="i/1 "/>
+</bind>
+</comp>
+
+<comp id="78" class="1004" name="size_read_read_fu_78">
+<pin_list>
+<pin id="79" dir="0" index="0" bw="32" slack="0"/>
+<pin id="80" dir="0" index="1" bw="32" slack="0"/>
+<pin id="81" dir="1" index="2" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="size_read/1 "/>
+</bind>
+</comp>
+
+<comp id="84" class="1004" name="in_read_read_fu_84">
+<pin_list>
+<pin id="85" dir="0" index="0" bw="64" slack="0"/>
+<pin id="86" dir="0" index="1" bw="64" slack="0"/>
+<pin id="87" dir="1" index="2" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="in_read/1 "/>
+</bind>
+</comp>
+
+<comp id="90" class="1004" name="write_ln65_write_fu_90">
+<pin_list>
+<pin id="91" dir="0" index="0" bw="0" slack="0"/>
+<pin id="92" dir="0" index="1" bw="32" slack="0"/>
+<pin id="93" dir="0" index="2" bw="32" slack="1"/>
+<pin id="94" dir="1" index="3" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="write(1151) " fcode="write"/>
+<opset="write_ln65/2 "/>
+</bind>
+</comp>
+
+<comp id="97" class="1004" name="write_ln70_write_fu_97">
+<pin_list>
+<pin id="98" dir="0" index="0" bw="0" slack="0"/>
+<pin id="99" dir="0" index="1" bw="32" slack="0"/>
+<pin id="100" dir="0" index="2" bw="32" slack="1"/>
+<pin id="101" dir="1" index="3" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="write(1151) " fcode="write"/>
+<opset="write_ln70/74 "/>
+</bind>
+</comp>
+
+<comp id="104" class="1004" name="grp_readreq_fu_104">
+<pin_list>
+<pin id="105" dir="0" index="0" bw="1" slack="0"/>
+<pin id="106" dir="0" index="1" bw="32" slack="0"/>
+<pin id="107" dir="0" index="2" bw="31" slack="0"/>
+<pin id="108" dir="1" index="3" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="readreq(1154) " fcode="readreq"/>
+<opset="empty_33/2 "/>
+</bind>
+</comp>
+
+<comp id="110" class="1004" name="gmem0_addr_read_read_fu_110">
+<pin_list>
+<pin id="111" dir="0" index="0" bw="32" slack="0"/>
+<pin id="112" dir="0" index="1" bw="32" slack="71"/>
+<pin id="113" dir="1" index="2" bw="32" slack="1"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="gmem0_addr_read/73 "/>
+</bind>
+</comp>
+
+<comp id="115" class="1005" name="first_iter_0_reg_115">
+<pin_list>
+<pin id="116" dir="0" index="0" bw="1" slack="1"/>
+<pin id="117" dir="1" index="1" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<opset="first_iter_0 (phireg) "/>
+</bind>
+</comp>
+
+<comp id="118" class="1004" name="first_iter_0_phi_fu_118">
+<pin_list>
+<pin id="119" dir="0" index="0" bw="1" slack="0"/>
+<pin id="120" dir="0" index="1" bw="0" slack="2147483647"/>
+<pin id="121" dir="0" index="2" bw="1" slack="0"/>
+<pin id="122" dir="0" index="3" bw="0" slack="2147483647"/>
+<pin id="123" dir="1" index="4" bw="1" slack="1"/>
+</pin_list>
+<bind>
+<opcode="phi(47) " fcode="phi"/>
+<opset="first_iter_0/1 "/>
+</bind>
+</comp>
+
+<comp id="127" class="1004" name="icmp_ln68_fu_127">
+<pin_list>
+<pin id="128" dir="0" index="0" bw="32" slack="0"/>
+<pin id="129" dir="0" index="1" bw="1" slack="0"/>
+<pin id="130" dir="1" index="2" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="icmp(45) " fcode="icmp"/>
+<opset="icmp_ln68/1 "/>
+</bind>
+</comp>
+
+<comp id="133" class="1004" name="trunc_ln68_fu_133">
+<pin_list>
+<pin id="134" dir="0" index="0" bw="32" slack="0"/>
+<pin id="135" dir="1" index="1" bw="31" slack="0"/>
+</pin_list>
+<bind>
+<opcode="trunc(33) " fcode="trunc"/>
+<opset="trunc_ln68/1 "/>
+</bind>
+</comp>
+
+<comp id="137" class="1004" name="empty_fu_137">
+<pin_list>
+<pin id="138" dir="0" index="0" bw="1" slack="0"/>
+<pin id="139" dir="0" index="1" bw="31" slack="0"/>
+<pin id="140" dir="0" index="2" bw="1" slack="0"/>
+<pin id="141" dir="1" index="3" bw="31" slack="1"/>
+</pin_list>
+<bind>
+<opcode="select(49) " fcode="select"/>
+<opset="empty/1 "/>
+</bind>
+</comp>
+
+<comp id="145" class="1004" name="store_ln0_store_fu_145">
+<pin_list>
+<pin id="146" dir="0" index="0" bw="1" slack="0"/>
+<pin id="147" dir="0" index="1" bw="32" slack="0"/>
+<pin id="148" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln0/1 "/>
+</bind>
+</comp>
+
+<comp id="150" class="1004" name="i_load_load_fu_150">
+<pin_list>
+<pin id="151" dir="0" index="0" bw="32" slack="0"/>
+<pin id="152" dir="1" index="1" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="load(27) " fcode="load"/>
+<opset="i_load/1 "/>
+</bind>
+</comp>
+
+<comp id="153" class="1004" name="icmp_ln68_2_fu_153">
+<pin_list>
+<pin id="154" dir="0" index="0" bw="32" slack="0"/>
+<pin id="155" dir="0" index="1" bw="32" slack="0"/>
+<pin id="156" dir="1" index="2" bw="1" slack="1"/>
+</pin_list>
+<bind>
+<opcode="icmp(45) " fcode="icmp"/>
+<opset="icmp_ln68_2/1 "/>
+</bind>
+</comp>
+
+<comp id="159" class="1004" name="add_ln68_fu_159">
+<pin_list>
+<pin id="160" dir="0" index="0" bw="32" slack="0"/>
+<pin id="161" dir="0" index="1" bw="1" slack="0"/>
+<pin id="162" dir="1" index="2" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="add(8) " fcode="add"/>
+<opset="add_ln68/1 "/>
+</bind>
+</comp>
+
+<comp id="165" class="1004" name="store_ln68_store_fu_165">
+<pin_list>
+<pin id="166" dir="0" index="0" bw="32" slack="0"/>
+<pin id="167" dir="0" index="1" bw="32" slack="0"/>
+<pin id="168" dir="1" index="2" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="store(28) " fcode="store"/>
+<opset="store_ln68/1 "/>
+</bind>
+</comp>
+
+<comp id="170" class="1004" name="trunc_ln68_2_fu_170">
+<pin_list>
+<pin id="171" dir="0" index="0" bw="62" slack="0"/>
+<pin id="172" dir="0" index="1" bw="64" slack="1"/>
+<pin id="173" dir="0" index="2" bw="3" slack="0"/>
+<pin id="174" dir="0" index="3" bw="7" slack="0"/>
+<pin id="175" dir="1" index="4" bw="62" slack="0"/>
+</pin_list>
+<bind>
+<opcode="partselect(1002) " fcode="partselect"/>
+<opset="trunc_ln68_2/2 "/>
+</bind>
+</comp>
+
+<comp id="179" class="1004" name="sext_ln68_fu_179">
+<pin_list>
+<pin id="180" dir="0" index="0" bw="62" slack="0"/>
+<pin id="181" dir="1" index="1" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="sext(35) " fcode="sext"/>
+<opset="sext_ln68/2 "/>
+</bind>
+</comp>
+
+<comp id="183" class="1004" name="gmem0_addr_fu_183">
+<pin_list>
+<pin id="184" dir="0" index="0" bw="32" slack="0"/>
+<pin id="185" dir="0" index="1" bw="62" slack="0"/>
+<pin id="186" dir="1" index="2" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="getelementptr(29) " fcode="getelementptr"/>
+<opset="gmem0_addr/2 "/>
+</bind>
+</comp>
+
+<comp id="190" class="1004" name="zext_ln68_fu_190">
+<pin_list>
+<pin id="191" dir="0" index="0" bw="31" slack="1"/>
+<pin id="192" dir="1" index="1" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="zext(34) " fcode="zext"/>
+<opset="zext_ln68/2 "/>
+</bind>
+</comp>
+
+<comp id="194" class="1005" name="i_reg_194">
+<pin_list>
+<pin id="195" dir="0" index="0" bw="32" slack="0"/>
+<pin id="196" dir="1" index="1" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opset="i "/>
+</bind>
+</comp>
+
+<comp id="201" class="1005" name="size_read_reg_201">
+<pin_list>
+<pin id="202" dir="0" index="0" bw="32" slack="1"/>
+<pin id="203" dir="1" index="1" bw="32" slack="1"/>
+</pin_list>
+<bind>
+<opset="size_read "/>
+</bind>
+</comp>
+
+<comp id="206" class="1005" name="in_read_reg_206">
+<pin_list>
+<pin id="207" dir="0" index="0" bw="64" slack="1"/>
+<pin id="208" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="in_read "/>
+</bind>
+</comp>
+
+<comp id="211" class="1005" name="empty_reg_211">
+<pin_list>
+<pin id="212" dir="0" index="0" bw="31" slack="1"/>
+<pin id="213" dir="1" index="1" bw="31" slack="1"/>
+</pin_list>
+<bind>
+<opset="empty "/>
+</bind>
+</comp>
+
+<comp id="216" class="1005" name="icmp_ln68_2_reg_216">
+<pin_list>
+<pin id="217" dir="0" index="0" bw="1" slack="1"/>
+<pin id="218" dir="1" index="1" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<opset="icmp_ln68_2 "/>
+</bind>
+</comp>
+
+<comp id="220" class="1005" name="gmem0_addr_reg_220">
+<pin_list>
+<pin id="221" dir="0" index="0" bw="32" slack="1"/>
+<pin id="222" dir="1" index="1" bw="32" slack="1"/>
+</pin_list>
+<bind>
+<opset="gmem0_addr "/>
+</bind>
+</comp>
+
+<comp id="226" class="1005" name="zext_ln68_reg_226">
+<pin_list>
+<pin id="227" dir="0" index="0" bw="64" slack="1"/>
+<pin id="228" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="zext_ln68 "/>
+</bind>
+</comp>
+
+<comp id="231" class="1005" name="gmem0_addr_read_reg_231">
+<pin_list>
+<pin id="232" dir="0" index="0" bw="32" slack="1"/>
+<pin id="233" dir="1" index="1" bw="32" slack="1"/>
+</pin_list>
+<bind>
+<opset="gmem0_addr_read "/>
+</bind>
+</comp>
+
+</comp_list>
+
+<net_list>
+<net id="77"><net_src comp="10" pin="0"/><net_sink comp="74" pin=0"/></net>
+
+<net id="82"><net_src comp="42" pin="0"/><net_sink comp="78" pin=0"/></net>
+
+<net id="83"><net_src comp="4" pin="0"/><net_sink comp="78" pin=1"/></net>
+
+<net id="88"><net_src comp="44" pin="0"/><net_sink comp="84" pin=0"/></net>
+
+<net id="89"><net_src comp="2" pin="0"/><net_sink comp="84" pin=1"/></net>
+
+<net id="95"><net_src comp="56" pin="0"/><net_sink comp="90" pin=0"/></net>
+
+<net id="96"><net_src comp="6" pin="0"/><net_sink comp="90" pin=1"/></net>
+
+<net id="102"><net_src comp="72" pin="0"/><net_sink comp="97" pin=0"/></net>
+
+<net id="103"><net_src comp="8" pin="0"/><net_sink comp="97" pin=1"/></net>
+
+<net id="109"><net_src comp="58" pin="0"/><net_sink comp="104" pin=0"/></net>
+
+<net id="114"><net_src comp="60" pin="0"/><net_sink comp="110" pin=0"/></net>
+
+<net id="124"><net_src comp="48" pin="0"/><net_sink comp="118" pin=0"/></net>
+
+<net id="125"><net_src comp="50" pin="0"/><net_sink comp="118" pin=2"/></net>
+
+<net id="126"><net_src comp="118" pin="4"/><net_sink comp="115" pin=0"/></net>
+
+<net id="131"><net_src comp="78" pin="2"/><net_sink comp="127" pin=0"/></net>
+
+<net id="132"><net_src comp="16" pin="0"/><net_sink comp="127" pin=1"/></net>
+
+<net id="136"><net_src comp="78" pin="2"/><net_sink comp="133" pin=0"/></net>
+
+<net id="142"><net_src comp="127" pin="2"/><net_sink comp="137" pin=0"/></net>
+
+<net id="143"><net_src comp="133" pin="1"/><net_sink comp="137" pin=1"/></net>
+
+<net id="144"><net_src comp="46" pin="0"/><net_sink comp="137" pin=2"/></net>
+
+<net id="149"><net_src comp="16" pin="0"/><net_sink comp="145" pin=0"/></net>
+
+<net id="157"><net_src comp="150" pin="1"/><net_sink comp="153" pin=0"/></net>
+
+<net id="158"><net_src comp="78" pin="2"/><net_sink comp="153" pin=1"/></net>
+
+<net id="163"><net_src comp="150" pin="1"/><net_sink comp="159" pin=0"/></net>
+
+<net id="164"><net_src comp="10" pin="0"/><net_sink comp="159" pin=1"/></net>
+
+<net id="169"><net_src comp="159" pin="2"/><net_sink comp="165" pin=0"/></net>
+
+<net id="176"><net_src comp="52" pin="0"/><net_sink comp="170" pin=0"/></net>
+
+<net id="177"><net_src comp="20" pin="0"/><net_sink comp="170" pin=2"/></net>
+
+<net id="178"><net_src comp="54" pin="0"/><net_sink comp="170" pin=3"/></net>
+
+<net id="182"><net_src comp="170" pin="4"/><net_sink comp="179" pin=0"/></net>
+
+<net id="187"><net_src comp="0" pin="0"/><net_sink comp="183" pin=0"/></net>
+
+<net id="188"><net_src comp="179" pin="1"/><net_sink comp="183" pin=1"/></net>
+
+<net id="189"><net_src comp="183" pin="2"/><net_sink comp="104" pin=1"/></net>
+
+<net id="193"><net_src comp="190" pin="1"/><net_sink comp="104" pin=2"/></net>
+
+<net id="197"><net_src comp="74" pin="1"/><net_sink comp="194" pin=0"/></net>
+
+<net id="198"><net_src comp="194" pin="1"/><net_sink comp="145" pin=1"/></net>
+
+<net id="199"><net_src comp="194" pin="1"/><net_sink comp="150" pin=0"/></net>
+
+<net id="200"><net_src comp="194" pin="1"/><net_sink comp="165" pin=1"/></net>
+
+<net id="204"><net_src comp="78" pin="2"/><net_sink comp="201" pin=0"/></net>
+
+<net id="205"><net_src comp="201" pin="1"/><net_sink comp="90" pin=2"/></net>
+
+<net id="209"><net_src comp="84" pin="2"/><net_sink comp="206" pin=0"/></net>
+
+<net id="210"><net_src comp="206" pin="1"/><net_sink comp="170" pin=1"/></net>
+
+<net id="214"><net_src comp="137" pin="3"/><net_sink comp="211" pin=0"/></net>
+
+<net id="215"><net_src comp="211" pin="1"/><net_sink comp="190" pin=0"/></net>
+
+<net id="219"><net_src comp="153" pin="2"/><net_sink comp="216" pin=0"/></net>
+
+<net id="223"><net_src comp="183" pin="2"/><net_sink comp="220" pin=0"/></net>
+
+<net id="224"><net_src comp="220" pin="1"/><net_sink comp="104" pin=1"/></net>
+
+<net id="225"><net_src comp="220" pin="1"/><net_sink comp="110" pin=1"/></net>
+
+<net id="229"><net_src comp="190" pin="1"/><net_sink comp="226" pin=0"/></net>
+
+<net id="230"><net_src comp="226" pin="1"/><net_sink comp="104" pin=2"/></net>
+
+<net id="234"><net_src comp="110" pin="2"/><net_sink comp="231" pin=0"/></net>
+
+<net id="235"><net_src comp="231" pin="1"/><net_sink comp="97" pin=2"/></net>
+
+</net_list>
+
+</model> 
+---------------- Datapath Model END ------------------
+
+* FSMD analyzer results:
+  - Output states:
+	Port: size_c1 | {2 }
+	Port: inStream1 | {74 }
+ - Input state : 
+	Port: read_input : gmem0 | {2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 }
+	Port: read_input : in_r | {1 }
+	Port: read_input : size | {1 }
+  - Chain level:
+	State 1
+		empty : 1
+		store_ln0 : 1
+		first_iter_0 : 1
+		i_load : 1
+		br_ln0 : 2
+		icmp_ln68_2 : 2
+		br_ln68 : 3
+		add_ln68 : 2
+		store_ln68 : 3
+	State 2
+		sext_ln68 : 1
+		gmem0_addr : 2
+		empty_33 : 3
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+	State 18
+	State 19
+	State 20
+	State 21
+	State 22
+	State 23
+	State 24
+	State 25
+	State 26
+	State 27
+	State 28
+	State 29
+	State 30
+	State 31
+	State 32
+	State 33
+	State 34
+	State 35
+	State 36
+	State 37
+	State 38
+	State 39
+	State 40
+	State 41
+	State 42
+	State 43
+	State 44
+	State 45
+	State 46
+	State 47
+	State 48
+	State 49
+	State 50
+	State 51
+	State 52
+	State 53
+	State 54
+	State 55
+	State 56
+	State 57
+	State 58
+	State 59
+	State 60
+	State 61
+	State 62
+	State 63
+	State 64
+	State 65
+	State 66
+	State 67
+	State 68
+	State 69
+	State 70
+	State 71
+	State 72
+	State 73
+	State 74
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+
+* Functional unit list:
+|----------|-----------------------------|---------|---------|
+| Operation|       Functional Unit       |    FF   |   LUT   |
+|----------|-----------------------------|---------|---------|
+|   icmp   |       icmp_ln68_fu_127      |    0    |    39   |
+|          |      icmp_ln68_2_fu_153     |    0    |    39   |
+|----------|-----------------------------|---------|---------|
+|    add   |       add_ln68_fu_159       |    0    |    39   |
+|----------|-----------------------------|---------|---------|
+|  select  |         empty_fu_137        |    0    |    31   |
+|----------|-----------------------------|---------|---------|
+|          |     size_read_read_fu_78    |    0    |    0    |
+|   read   |      in_read_read_fu_84     |    0    |    0    |
+|          | gmem0_addr_read_read_fu_110 |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|   write  |    write_ln65_write_fu_90   |    0    |    0    |
+|          |    write_ln70_write_fu_97   |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|  readreq |      grp_readreq_fu_104     |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|   trunc  |      trunc_ln68_fu_133      |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|partselect|     trunc_ln68_2_fu_170     |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|   sext   |       sext_ln68_fu_179      |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|   zext   |       zext_ln68_fu_190      |    0    |    0    |
+|----------|-----------------------------|---------|---------|
+|   Total  |                             |    0    |   148   |
+|----------|-----------------------------|---------|---------|
+
+Memories:
+N/A
+
+* Register list:
++-----------------------+--------+
+|                       |   FF   |
++-----------------------+--------+
+|     empty_reg_211     |   31   |
+|  first_iter_0_reg_115 |    1   |
+|gmem0_addr_read_reg_231|   32   |
+|   gmem0_addr_reg_220  |   32   |
+|       i_reg_194       |   32   |
+|  icmp_ln68_2_reg_216  |    1   |
+|    in_read_reg_206    |   64   |
+|   size_read_reg_201   |   32   |
+|   zext_ln68_reg_226   |   64   |
++-----------------------+--------+
+|         Total         |   289  |
++-----------------------+--------+
+
+* Multiplexer (MUX) list: 
+|--------------------|------|------|------|--------||---------||---------||---------|
+|        Comp        |  Pin | Size |  BW  | S x BW ||  Delay  ||    FF   ||   LUT   |
+|--------------------|------|------|------|--------||---------||---------||---------|
+| grp_readreq_fu_104 |  p1  |   2  |  32  |   64   ||    0    ||    9    |
+| grp_readreq_fu_104 |  p2  |   2  |  31  |   62   ||    0    ||    9    |
+|--------------------|------|------|------|--------||---------||---------||---------|
+|        Total       |      |      |      |   126  ||  0.854  ||    0    ||    18   |
+|--------------------|------|------|------|--------||---------||---------||---------|
+
+
+
+* Summary:
++-----------+--------+--------+--------+
+|           |  Delay |   FF   |   LUT  |
++-----------+--------+--------+--------+
+|  Function |    -   |    0   |   148  |
+|   Memory  |    -   |    -   |    -   |
+|Multiplexer|    0   |    0   |   18   |
+|  Register |    -   |   289  |    -   |
++-----------+--------+--------+--------+
+|   Total   |    0   |   289  |   166  |
++-----------+--------+--------+--------+

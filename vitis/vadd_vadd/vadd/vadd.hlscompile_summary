@@ -1,0 +1,245 @@
+<ENTRY>
+{
+ "thisFile": "/home/ws/vitis/vadd_vadd/vadd/vadd.hlscompile_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Tue Sep 22 07:19:12 2026",
+ "timestampMillis": "1790061552204",
+ "buildStep": {
+  "cmdId": "6402d6a6-d505-4a41-af50-4333fa56f156",
+  "name": "v++",
+  "logFile": "/home/ws/vitis/vadd_vadd/vadd/logs/vadd.steps.log",
+  "commandLine": "/opt/Xilinx/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/ws/vitis/vadd_vadd/hls_config.cfg --work_dir vadd ",
+  "args": [
+   "-c",
+   "--mode",
+   "hls",
+   "--config",
+   "/home/ws/vitis/vadd_vadd/hls_config.cfg",
+   "--work_dir",
+   "vadd"
+  ],
+  "iniFiles": [
+   {
+    "path": "/home/ws/vitis/vadd_vadd/hls_config.cfg",
+    "content": "part=xck26-sfvc784-2LV-c\n\n[hls]\nflow_target=vitis\npackage.output.format=xo\npackage.output.syn=true\nsyn.top=vadd\nsyn.file=/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+   }
+  ],
+  "cwd": "/home/ws/vitis/vadd_vadd"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Sep 22 07:19:12 2026",
+ "timestampMillis": "1790061552204",
+ "status": {
+  "cmdId": "6402d6a6-d505-4a41-af50-4333fa56f156",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557743",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_COMPILE",
+  "target": "TT_HW",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "vadd",
+     "file": "/home/ws/vitis/vadd_vadd/vadd/vadd.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557743",
+ "buildStep": {
+  "cmdId": "654450c9-adc8-4b83-926e-9ece6ffe6a5e",
+  "name": "",
+  "logFile": "/home/ws/vitis/vadd_vadd/vadd/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/ws/vitis/vadd_vadd"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557743",
+ "status": {
+  "cmdId": "654450c9-adc8-4b83-926e-9ece6ffe6a5e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557744",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls/hls_data.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557744",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls/syn/report/csynth.rpt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:17 2026",
+ "timestampMillis": "1790061557744",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls/syn/report/csynth.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "HLS_SYNTHESIS",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:31 2026",
+ "timestampMillis": "1790061571972",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:31 2026",
+ "timestampMillis": "1790061571973",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:31 2026",
+ "timestampMillis": "1790061571973",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_SCHEDULE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Sep 22 07:19:31 2026",
+ "timestampMillis": "1790061571973",
+ "status": {
+  "cmdId": "654450c9-adc8-4b83-926e-9ece6ffe6a5e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Tue Sep 22 07:19:55 2026",
+ "timestampMillis": "1790061595831",
+ "status": {
+  "cmdId": "6402d6a6-d505-4a41-af50-4333fa56f156",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:55 2026",
+ "timestampMillis": "1790061595867",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/reports/v++_compile_vadd_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Tue Sep 22 07:19:55 2026",
+ "timestampMillis": "1790061595867",
+ "report": {
+  "path": "/home/ws/vitis/vadd_vadd/vadd/reports/.db/v++_compile_vadd_guidance.pb3",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

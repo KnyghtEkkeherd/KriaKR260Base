@@ -1,0 +1,192 @@
+
+
+================================================================
+== Synthesis Summary Report of 'vadd'
+================================================================
++ General Information: 
+    * Date:           Tue Sep 22 07:19:30 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        vadd
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: zynquplus
+    * Target device:  xck26-sfvc784-2LV-c
+    
+
+* Performance & Resource Estimates: 
++----------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+----+-----------+-----------+-----+
+|              Modules             | Issue|               | Iteration|         | Trip |          |       Latency       |      |        |    |           |           |     |
+|              & Loops             | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|  BRAM  | DSP|     FF    |    LUT    | URAM|
++----------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+----+-----------+-----------+-----+
+|+ vadd*                           |     -|              -|         -|     4171|     -|  dataflow|     4242|  4.242e+04|  0.00|  4 (1%)|   -|  3442 (1%)|  3867 (3%)|    -|
+| + entry_proc                     |     -|              -|         -|        0|     -|        no|        0|      0.000|  5.46|       -|   -|    3 (~0%)|   29 (~0%)|    -|
+| + read_input                     |     -|              -|         -|     4097|     -|    rewind|     4170|  4.170e+04|  0.00|       -|   -|  405 (~0%)|  281 (~0%)|    -|
+|  o mem_rd                        |     -|              -|        74|        1|  4096|       yes|     4168|  4.168e+04|  7.30|       -|   -|          -|          -|    -|
+| + read_input_1                   |     -|              -|         -|     4097|     -|    rewind|     4170|  4.170e+04|  0.00|       -|   -|  371 (~0%)|  260 (~0%)|    -|
+|  o mem_rd                        |     -|              -|        74|        1|  4096|       yes|     4168|  4.168e+04|  7.30|       -|   -|          -|          -|    -|
+| + compute_add                    |     -|              -|         -|     4097|     -|    rewind|     4098|  4.098e+04|  2.61|       -|   -|   70 (~0%)|  223 (~0%)|    -|
+|  o execute                       |     -|              -|         2|        1|  4096|       yes|     4096|  4.096e+04|  7.30|       -|   -|          -|          -|    -|
+| + write_result                   |     -|              -|         -|     4170|     -|        no|     4170|  4.170e+04|  0.00|       -|   -|  268 (~0%)|  781 (~0%)|    -|
+|  + write_result_Pipeline_mem_wr  |     -|              -|         -|     4099|     -|       yes|     4099|  4.099e+04|  0.00|       -|   -|   69 (~0%)|  141 (~0%)|    -|
+|   o mem_wr                       |     -|              -|         3|        1|  4096|       yes|     4097|  4.097e+04|  7.30|       -|   -|          -|          -|    -|
++----------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+--------+----+-----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_WRITE | 32 -> 32   | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | READ_ONLY  | 32 -> 32   | 64            | 64      | slave  | 0        | 512       | 16           | 16           | 16          | 16          | BRAM=2            |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | in1_1    | 0x10   | 32    | W      | Data signal of in1               |                                                                                    |
+| s_axi_control | in1_2    | 0x14   | 32    | W      | Data signal of in1               |                                                                                    |
+| s_axi_control | in2_1    | 0x1c   | 32    | W      | Data signal of in2               |                                                                                    |
+| s_axi_control | in2_2    | 0x20   | 32    | W      | Data signal of in2               |                                                                                    |
+| s_axi_control | out_r_1  | 0x28   | 32    | W      | Data signal of out_r             |                                                                                    |
+| s_axi_control | out_r_2  | 0x2c   | 32    | W      | Data signal of out_r             |                                                                                    |
+| s_axi_control | size     | 0x34   | 32    | W      | Data signal of size              |                                                                                    |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| in1      | inout     | unsigned int* |
+| in2      | in        | unsigned int* |
+| out      | inout     | unsigned int* |
+| size     | in        | int           |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+-----------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                           |
++----------+---------------+-----------+----------+-----------------------------------+
+| in1      | m_axi_gmem0   | interface |          | channel=0                         |
+| in1      | s_axi_control | register  | offset   | name=in1_1 offset=0x10 range=32   |
+| in1      | s_axi_control | register  | offset   | name=in1_2 offset=0x14 range=32   |
+| in2      | m_axi_gmem1   | interface |          | channel=0                         |
+| in2      | s_axi_control | register  | offset   | name=in2_1 offset=0x1c range=32   |
+| in2      | s_axi_control | register  | offset   | name=in2_2 offset=0x20 range=32   |
+| out      | m_axi_gmem0   | interface |          | channel=0                         |
+| out      | s_axi_control | register  | offset   | name=out_r_1 offset=0x28 range=32 |
+| out      | s_axi_control | register  | offset   | name=out_r_2 offset=0x2c range=32 |
+| size     | s_axi_control | register  |          | name=size offset=0x34 range=32    |
++----------+---------------+-----------+----------+-----------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+--------+--------------------------------------------------------------------+
+| HW Interface | Direction | Length   | Width | Loop   | Loop Location                                                      |
++--------------+-----------+----------+-------+--------+--------------------------------------------------------------------+
+| m_axi_gmem0  | read      | variable | 32    | mem_rd | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5 |
+| m_axi_gmem0  | write     | variable | 32    | mem_wr | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5 |
+| m_axi_gmem1  | read      | variable | 32    | mem_rd | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5 |
++--------------+-----------+----------+-------+--------+--------------------------------------------------------------------+
+
+* All M_AXI Variable Accesses
++-------------------+----------+---------------------------------------------------------------------+-----------+--------------+----------+--------+--------------------------------------------------------------------+------------+------------------------------------------------+
+| HW Interface      | Variable | Access Location                                                     | Direction | Burst Status | Length   | Loop   | Loop Location                                                      | Resolution | Problem                                        |
++-------------------+----------+---------------------------------------------------------------------+-----------+--------------+----------+--------+--------------------------------------------------------------------+------------+------------------------------------------------+
+| m_axi_gmem0       | out      | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:91:16 | write     | Widen Fail   |          | mem_wr | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0       | out      | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:91:16 | write     | Inferred     | variable | mem_wr | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:89:5 |            |                                                |
+| m_axi_gmem0,gmem1 | in       | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:70:18 | read      | Widen Fail   |          | mem_rd | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0,gmem1 | in       | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:70:18 | read      | Inferred     | variable | mem_rd | /opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp:68:5 |            |                                                |
++-------------------+----------+---------------------------------------------------------------------+-----------+--------------+----------+--------+--------------------------------------------------------------------+------------+------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++----------------------------------+-----+--------+-------------+--------+----------+---------+
+| Name                             | DSP | Pragma | Variable    | Op     | Impl     | Latency |
++----------------------------------+-----+--------+-------------+--------+----------+---------+
+| + vadd                           | 0   |        |             |        |          |         |
+|  + read_input                    | 0   |        |             |        |          |         |
+|    icmp_ln68_fu_127_p2           |     |        | icmp_ln68   | setgt  | auto     | 0       |
+|    empty_fu_137_p3               |     |        | empty       | select | auto_sel | 0       |
+|    icmp_ln68_2_fu_153_p2         |     |        | icmp_ln68_2 | setlt  | auto     | 0       |
+|    add_ln68_fu_159_p2            |     |        | add_ln68    | add    | fabric   | 0       |
+|  + read_input_1                  | 0   |        |             |        |          |         |
+|    icmp_ln68_fu_112_p2           |     |        | icmp_ln68   | setgt  | auto     | 0       |
+|    empty_fu_122_p3               |     |        | empty       | select | auto_sel | 0       |
+|    icmp_ln68_1_fu_142_p2         |     |        | icmp_ln68_1 | setlt  | auto     | 0       |
+|    add_ln68_fu_148_p2            |     |        | add_ln68    | add    | fabric   | 0       |
+|  + compute_add                   | 0   |        |             |        |          |         |
+|    icmp_ln80_fu_122_p2           |     |        | icmp_ln80   | setlt  | auto     | 0       |
+|    add_ln80_fu_128_p2            |     |        | add_ln80    | add    | fabric   | 0       |
+|    outStream_din                 |     |        | add_ln82    | add    | fabric   | 0       |
+|  + write_result                  | 0   |        |             |        |          |         |
+|    icmp_ln89_fu_87_p2            |     |        | icmp_ln89   | setgt  | auto     | 0       |
+|    empty_fu_107_p3               |     |        | empty       | select | auto_sel | 0       |
+|   + write_result_Pipeline_mem_wr | 0   |        |             |        |          |         |
+|     icmp_ln89_fu_102_p2          |     |        | icmp_ln89   | setlt  | auto     | 0       |
+|     add_ln89_fu_108_p2           |     |        | add_ln89    | add    | fabric   | 0       |
++----------------------------------+-----+--------+-------------+--------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+--------------+-------------+------+------+--------+--------+-----------+------+---------+------------------+
+| Name              | Usage        | Type        | BRAM | URAM | CE_REG | Pragma | Variable  | Impl | Latency | Bitwidth, Depth, |
+|                   |              |             |      |      |        |        |           |      |         | Banks            |
++-------------------+--------------+-------------+------+------+--------+--------+-----------+------+---------+------------------+
+| + vadd            |              |             | 4    | 0    |        |        |           |      |         |                  |
+|   control_s_axi_U | interface    | s_axilite   |      |      |        |        |           |      |         |                  |
+|   gmem0_m_axi_U   | interface    | m_axi       | 2    |      |        |        |           |      |         |                  |
+|   gmem1_m_axi_U   | interface    | m_axi       | 2    |      |        |        |           |      |         |                  |
+|   out_r_c_U       | fifo channel | scalar prop |      |      | N      |        | out_r_c   | srl  | 0       | 64, 4, 1         |
+|   size_c1_U       | fifo channel | scalar prop |      |      | N      |        | size_c1   | srl  | 0       | 32, 2, 1         |
+|   inStream1_U     | fifo channel | stream      |      |      | N      |        | inStream1 | srl  | 0       | 32, 2, 1         |
+|   inStream2_U     | fifo channel | stream      |      |      | N      |        | inStream2 | srl  | 0       | 32, 2, 1         |
+|   size_c_U        | fifo channel | scalar prop |      |      | N      |        | size_c    | srl  | 0       | 32, 2, 1         |
+|   outStream_U     | fifo channel | stream      |      |      | N      |        | outStream | srl  | 0       | 32, 2, 1         |
++-------------------+--------------+-------------+------+------+--------+--------+-----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+  No pragmas found
+

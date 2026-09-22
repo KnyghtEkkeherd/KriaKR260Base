@@ -1,0 +1,48 @@
+{
+  "name": "vadd_host",
+  "type": "HOST",
+  "platform": "kr260_pfm",
+  "domain": "linux_psu_cortexa53",
+  "cpuInstance": "cortex-a53",
+  "cpuType": "cortex-a53",
+  "os": "linux",
+  "sysroot": "/home/ws/PetaLinux/sysroots/cortexa72-cortexa53-amd-linux",
+  "configuration": {
+    "componentType": "HOST",
+    "hostToolchainConfigurations": [
+      {
+        "configId": "default",
+        "compilerSymbols": [],
+        "compilerIncludes": [
+          "../vadd_common/src"
+        ],
+        "compilerOptions": [
+          "-std\u003dc++17"
+        ],
+        "linkerLibraries": [
+          "uuid",
+          "xrt_coreutil"
+        ],
+        "linkerLibraryPaths": [],
+        "linkerOptions": [],
+        "x86CompilerSymbols": [],
+        "x86CompilerIncludes": [
+          "../vadd_common/src"
+        ],
+        "x86CompilerOptions": [
+          "-std\u003dc++17"
+        ],
+        "x86LinkerLibraries": [
+          "uuid",
+          "xrt_coreutil"
+        ],
+        "x86LinkerLibraryPaths": [],
+        "x86LinkerOptions": []
+      }
+    ]
+  },
+  "domainRealName": "linux_psu_cortexa53",
+  "useSysrootToolchain": false,
+  "applicationFlow": "EMBEDDED_ACCEL",
+  "templateFlow": "VITIS"
+}

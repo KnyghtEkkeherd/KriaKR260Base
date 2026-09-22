@@ -1,0 +1,15 @@
+[
+  {
+    "directory": "/home/ws/vitis/vadd_vadd",
+    "arguments": [
+      "/opt/Xilinx/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/opt/Xilinx/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls",
+      "-hls-syn-headers-dir=/opt/Xilinx/2026.1/Vitis/common/technology/autopilot",
+      "-fhlstoplevel=vadd",
+      "-c",
+      "/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+    ],
+    "file": "/opt/Xilinx/2026.1/Vitis/installed_examples/vadd/src/vadd.cpp"
+  }
+]

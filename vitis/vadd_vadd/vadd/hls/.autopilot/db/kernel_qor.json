@@ -1,0 +1,170 @@
+{
+    "name": "vadd",
+    "type": "function",
+    "pipelined": "yes",
+    "dataflowed": "yes",
+    "original_ti": 4171,
+    "original_tl": 4242,
+    "calculated_ti": -1,
+    "calculated_tl": -1,
+    "assume_ti": -1,
+    "assume_tl": -1,
+    "CIs": [
+        {
+            "ID": 0,
+            "name": "entry_proc",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 0,
+            "original_tl": 0,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": []
+        },
+        {
+            "ID": 1,
+            "name": "read_input",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 4097,
+            "original_tl": 4170,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "mem_rd",
+                    "type": "loop",
+                    "trip_count": 4096,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 4096,
+                    "original_tl": 4169,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 2,
+            "name": "read_input_1",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 4097,
+            "original_tl": 4170,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "mem_rd",
+                    "type": "loop",
+                    "trip_count": 4096,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 4096,
+                    "original_tl": 4169,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 3,
+            "name": "compute_add",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 4097,
+            "original_tl": 4098,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "execute",
+                    "type": "loop",
+                    "trip_count": 4096,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 4096,
+                    "original_tl": 4097,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 4,
+            "name": "write_result",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 4170,
+            "original_tl": 4170,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 0,
+                    "name": "write_result_Pipeline_mem_wr",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 4099,
+                    "original_tl": 4099,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "mem_wr",
+                            "type": "loop",
+                            "trip_count": 4096,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 4096,
+                            "original_tl": 4098,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": []
+        }
+    ],
+    "loops": []
+}

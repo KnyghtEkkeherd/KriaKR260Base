@@ -1,3 +1,7 @@
 *.tar.gz
 xilinx-zynqmp-common-v2026.1/
 .directory
+Xilinx.lic
+PetaLinux/
+*.log
+*.jou
