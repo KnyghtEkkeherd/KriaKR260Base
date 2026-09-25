@@ -8,9 +8,9 @@
 # 
 
 if [ -z "$PATH" ]; then
-  PATH=/run/media/wiktork/Data/Vitis/2026.1/Vitis/bin:/run/media/wiktork/Data/Vitis/2026.1/Vivado/ids_lite/ISE/bin/lin64:/run/media/wiktork/Data/Vitis/2026.1/Vivado/bin
+  PATH=/opt/Xilinx/2026.1/Vitis/bin:/opt/Xilinx/2026.1/Vivado/bin
 else
-  PATH=/run/media/wiktork/Data/Vitis/2026.1/Vitis/bin:/run/media/wiktork/Data/Vitis/2026.1/Vivado/ids_lite/ISE/bin/lin64:/run/media/wiktork/Data/Vitis/2026.1/Vivado/bin:$PATH
+  PATH=/opt/Xilinx/2026.1/Vitis/bin:/opt/Xilinx/2026.1/Vivado/bin:$PATH
 fi
 export PATH
 
@@ -21,7 +21,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/wiktork/Code/atmos_ws/vivado/kr260/kr260.runs/impl_1'
+HD_PWD='/home/ws/vivado/kr260/kr260.runs/impl_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
@@ -39,6 +39,6 @@ EAStep()
 
 # pre-commands:
 /bin/touch .init_design.begin.rst
-EAStep vivado -log kria_bd_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source kria_bd_wrapper.tcl -notrace
+EAStep vivado -log kr_bd_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source kr_bd_wrapper.tcl -notrace
 
 

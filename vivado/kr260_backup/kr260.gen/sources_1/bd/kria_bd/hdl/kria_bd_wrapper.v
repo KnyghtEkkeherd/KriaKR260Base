@@ -1,0 +1,19 @@
+//Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+//Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+//--------------------------------------------------------------------------------
+//Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+//Date        : Wed Sep 23 21:36:39 2026
+//Host        : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
+//Command     : generate_target kria_bd_wrapper.bd
+//Design      : kria_bd_wrapper
+//Purpose     : IP block netlist
+//--------------------------------------------------------------------------------
+`timescale 1 ps / 1 ps
+
+module kria_bd_wrapper
+   ();
+
+
+  kria_bd kria_bd_i
+       ();
+endmodule

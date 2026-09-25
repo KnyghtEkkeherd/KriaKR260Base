@@ -1,98 +1,70 @@
-/**
-* Copyright (C) 2019-2021 Xilinx, Inc
-* SPDX-License-Identifier: MIT
-*
-* Licensed under the Apache License, Version 2.0 (the "License"). You may
-* not use this file except in compliance with the License. A copy of the
-* License is located at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-* WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
-* License for the specific language governing permissions and limitations
-* under the License.
-*/
-
-#include "cmdlineparser.h"
 #include <iostream>
+#include <vector>
 #include <cstring>
 
-// XRT includes
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
 
 #include "xrt/xrt_bo.h"
 #include "xrt/xrt_device.h"
 #include "xrt/xrt_kernel.h"
-#define DATA_SIZE 4096
 
 int main(int argc, char** argv) {
-    // Command Line Parser
-    sda::utils::CmdLineParser parser;
 
-    // Switches
-    //**************//"<Full Arg>",  "<Short Arg>", "<Description>", "<Default>"
-    parser.addSwitch("--xclbin_file", "-x", "input binary file string", "");
-    parser.addSwitch("--device_id", "-d", "device index", "0");
-    parser.parse(argc, argv);
-
-    // Read settings
-    std::string binaryFile = parser.value("xclbin_file");
-    int device_index = stoi(parser.value("device_id"));
-
-    if (argc < 3) {
-        parser.printHelp();
+    if (argc != 3) {
+        std::cout << "Usage: " << argv[0] << " <xclbin> <image_path>\n";
         return EXIT_FAILURE;
     }
 
-    std::cout << "Open the device" << device_index << std::endl;
-    auto device = xrt::device(device_index);
-    std::cout << "Load the xclbin " << binaryFile << std::endl;
-    auto uuid = device.load_xclbin(binaryFile);
+    std::string xclbin_path = argv[1];
+    std::string image_path  = argv[2];
 
-    size_t vector_size_bytes = sizeof(int) * DATA_SIZE;
+    // --- Load the test image as 8-bit grayscale ---
+    int width, height, channels;
+    unsigned char* img_data = stbi_load(image_path.c_str(), &width, &height, &channels, 1);
 
-    auto krnl = xrt::kernel(device, uuid, "vadd");
-
-    std::cout << "Allocate Buffer in Global Memory\n";
-    auto bo0 = xrt::bo(device, vector_size_bytes, krnl.group_id(0));
-    auto bo1 = xrt::bo(device, vector_size_bytes, krnl.group_id(1));
-    auto bo_out = xrt::bo(device, vector_size_bytes, krnl.group_id(2));
-
-    // Map the contents of the buffer object into host memory
-    auto bo0_map = bo0.map<int*>();
-    auto bo1_map = bo1.map<int*>();
-    auto bo_out_map = bo_out.map<int*>();
-    std::fill(bo0_map, bo0_map + DATA_SIZE, 0);
-    std::fill(bo1_map, bo1_map + DATA_SIZE, 0);
-    std::fill(bo_out_map, bo_out_map + DATA_SIZE, 0);
-
-    // Create the test data
-    int bufReference[DATA_SIZE];
-    for (int i = 0; i < DATA_SIZE; ++i) {
-        bo0_map[i] = i;
-        bo1_map[i] = i;
-        bufReference[i] = bo0_map[i] + bo1_map[i];
+    if (!img_data) {
+        std::cerr << "ERROR: Could not load image: " << image_path << "\n";
+        return EXIT_FAILURE;
     }
+    std::cout << "Loaded image: " << width << "x" << height
+              << " (" << channels << " channels, converted to 1)\n";
 
-    // Synchronize buffer content with device side
-    std::cout << "synchronize input buffer data to device global memory\n";
+    size_t img_size_bytes = static_cast<size_t>(width) * height;
 
-    bo0.sync(XCL_BO_SYNC_BO_TO_DEVICE);
-    bo1.sync(XCL_BO_SYNC_BO_TO_DEVICE);
+    // --- Set up XRT device and kernel ---
+    auto device = xrt::device(0);
+    auto uuid   = device.load_xclbin(xclbin_path);
+    auto kernel = xrt::kernel(device, uuid, "depth_kernel");
 
-    std::cout << "Execution of the kernel\n";
-    auto run = krnl(bo0, bo1, bo_out, DATA_SIZE);
+    // --- Allocate buffers ---
+    auto bo_in  = xrt::bo(device, img_size_bytes, kernel.group_id(0));
+    auto bo_out = xrt::bo(device, img_size_bytes, kernel.group_id(1));
+
+    // --- Copy image into input buffer ---
+    auto bo_in_map = bo_in.map<unsigned char*>();
+    std::memcpy(bo_in_map, img_data, img_size_bytes);
+    stbi_image_free(img_data);
+
+    bo_in.sync(XCL_BO_SYNC_BO_TO_DEVICE);
+
+    // --- Run kernel ---
+    std::cout << "Running kernel...\n";
+    auto run = kernel(bo_in, bo_out, width, height);
     run.wait();
 
-    // Get the output;
-    std::cout << "Get the output data from the device" << std::endl;
+    // --- Read back result ---
     bo_out.sync(XCL_BO_SYNC_BO_FROM_DEVICE);
+    auto bo_out_map = bo_out.map<unsigned char*>();
 
-    // Validate our results
-    if (std::memcmp(bo_out_map, bufReference, DATA_SIZE))
-        throw std::runtime_error("Value read back does not match reference");
+    std::cout << "Sample check - in[0]=" << (int)bo_in_map[0]
+              << " out[0]=" << (int)bo_out_map[0] << "\n";
 
-    std::cout << "TEST PASSED\n";
-    return 0;
+    stbi_write_png("output.png", width, height, 1, bo_out_map, width);
+    std::cout << "Wrote output.png\n";
+
+    std::cout << "Done.\n";
+    return EXIT_SUCCESS;
 }

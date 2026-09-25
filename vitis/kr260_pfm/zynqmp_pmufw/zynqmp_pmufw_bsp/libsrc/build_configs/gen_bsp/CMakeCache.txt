@@ -378,15 +378,6 @@ avbuf_IS_TOP_LEVEL:STATIC=OFF
 avbuf_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/avbuf/src
 
 //Value Computed by CMake
-axidma_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/axidma/src
-
-//Value Computed by CMake
-axidma_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-axidma_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/axidma/src
-
-//Value Computed by CMake
 axipmon_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/axipmon/src
 
 //Value Computed by CMake
@@ -598,15 +589,6 @@ ttcps_IS_TOP_LEVEL:STATIC=OFF
 ttcps_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/ttcps/src
 
 //Value Computed by CMake
-usbpsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/usbpsu/src
-
-//Value Computed by CMake
-usbpsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-usbpsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/usbpsu/src
-
-//Value Computed by CMake
 video_common_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src
 
 //Value Computed by CMake
@@ -794,7 +776,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=37
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=35
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

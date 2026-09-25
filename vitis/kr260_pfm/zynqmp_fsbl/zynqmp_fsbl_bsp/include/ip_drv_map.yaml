@@ -1,9 +1,3 @@
-axi_dma_0:
-- axi_dma
-- axidma
-axi_dma_1:
-- axi_dma
-- axidma
 axi_intc_0:
 - axi_intc
 - intc
@@ -292,12 +286,6 @@ psu_ttc_8:
 psu_ttc_9:
 - psu_ttc
 - ttcps
-psu_usb_0:
-- psu_usb
-- None
-psu_usb_xhci_0:
-- psu_usb_xhci
-- usbpsu
 psu_wdt_0:
 - psu_wdt
 - wdtps

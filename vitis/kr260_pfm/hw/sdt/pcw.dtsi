@@ -336,7 +336,6 @@
 			xlnx,name = "psu_afi_1";
 		};
 		psu_afi_0: psu_afi@fd360000 {
-			xlnx,is-cache-coherent = <0>;
 			compatible = "xlnx,psu-afi-1.0";
 			status = "okay";
 			xlnx,ip-name = "psu_afi";
@@ -889,24 +888,6 @@
 		xlnx,num-monitor-slots = <1>;
 		xlnx,fifo-axis-depth = <32>;
 		xlnx,name = "psu_apm_1";
-	};
-	&usb0 {
-		xlnx,is-cache-coherent = <0>;
-		status = "okay";
-		xlnx,usb-polarity = <0>;
-		xlnx,ip-name = "psu_usb";
-		xlnx,usb-reset-mode = <0>;
-		xlnx,usb-board-interface = "custom";
-		xlnx,tz-nonsecure = <1>;
-		xlnx,name = "psu_usb_0";
-	};
-	&dwc3_0 {
-		xlnx,is-cache-coherent = <0>;
-		status = "okay";
-		xlnx,ip-name = "psu_usb_xhci";
-		xlnx,enable-superspeed = <1>;
-		xlnx,usb-board-interface = "custom";
-		xlnx,name = "psu_usb_xhci_0";
 	};
 	&lpd_xppu {
 		status = "okay";

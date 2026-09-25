@@ -2,7 +2,6 @@ create libxil.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/zdma/src/libzdma.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/libwdtps.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/libvideo_common.a
-addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/usbpsu/src/libusbpsu.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src/libsysmonpsu.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src/libspips.a
@@ -20,7 +19,6 @@ addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/coresightps_dcc/src/libcoresightps_dcc.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/clockps/src/libclockps.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/axipmon/src/libaxipmon.a
-addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/axidma/src/libaxidma.a
 addlib /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/avbuf/src/libavbuf.a
 save
 end

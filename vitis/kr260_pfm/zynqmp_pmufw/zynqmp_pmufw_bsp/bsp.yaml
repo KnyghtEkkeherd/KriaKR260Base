@@ -158,14 +158,6 @@ include_folder: include
 lib_folder: lib
 libsrc_folder: libsrc
 drv_info:
-  axi_dma_0:
-    driver: axidma
-    ip_name: axi_dma
-    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/axidma_v9_21
-  axi_dma_1:
-    driver: axidma
-    ip_name: axi_dma
-    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/axidma_v9_21
   axi_intc_0:
     driver: intc
     ip_name: axi_intc
@@ -414,11 +406,6 @@ drv_info:
     driver: ttcps
     ip_name: psu_ttc
     path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/ttcps_v3_23
-  psu_usb_0: None
-  psu_usb_xhci_0:
-    driver: usbpsu
-    ip_name: psu_usb_xhci
-    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/usbpsu_v1_19
   psu_wdt_0:
     driver: wdtps
     ip_name: psu_wdt

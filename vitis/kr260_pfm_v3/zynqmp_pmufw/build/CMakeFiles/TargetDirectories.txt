@@ -1,0 +1,4 @@
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/build/CMakeFiles/pmufw.elf.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/build/CMakeFiles/print_build_info.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/build/CMakeFiles/edit_cache.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/build/CMakeFiles/rebuild_cache.dir

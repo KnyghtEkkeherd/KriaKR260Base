@@ -7,4 +7,4 @@
 # Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 #
 
-vivado -log kria_bd_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source kria_bd_wrapper.tcl -notrace
+vivado -log kr_bd_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source kr_bd_wrapper.tcl -notrace

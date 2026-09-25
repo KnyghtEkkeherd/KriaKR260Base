@@ -13,9 +13,9 @@ var WshShell = new ActiveXObject( "WScript.Shell" );
 var ProcEnv = WshShell.Environment( "Process" );
 var PathVal = ProcEnv("PATH");
 if ( PathVal.length == 0 ) {
-  PathVal = "/run/media/wiktork/Data/Vitis/2026.1/Vitis/bin:/run/media/wiktork/Data/Vitis/2026.1/Vivado/ids_lite/ISE/bin/lin64;/run/media/wiktork/Data/Vitis/2026.1/Vivado/bin;";
+  PathVal = "/opt/Xilinx/2026.1/Vitis/bin;/opt/Xilinx/2026.1/Vivado/bin;";
 } else {
-  PathVal = "/run/media/wiktork/Data/Vitis/2026.1/Vitis/bin:/run/media/wiktork/Data/Vitis/2026.1/Vivado/ids_lite/ISE/bin/lin64;/run/media/wiktork/Data/Vitis/2026.1/Vivado/bin;" + PathVal;
+  PathVal = "/opt/Xilinx/2026.1/Vitis/bin;/opt/Xilinx/2026.1/Vivado/bin;" + PathVal;
 }
 
 ProcEnv("PATH") = PathVal;
@@ -28,7 +28,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 ISEStep( "vivado",
-         "-log kria_bd_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source kria_bd_wrapper.tcl" );
+         "-log kr_bd_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr_bd_wrapper.tcl" );
 
 
 

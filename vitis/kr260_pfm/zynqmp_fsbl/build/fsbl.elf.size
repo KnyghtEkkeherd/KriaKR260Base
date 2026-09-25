@@ -1,2 +1,2 @@
    text	   data	    bss	    dec	    hex	filename
-  78532	   3528	  83664	 165724	  2875c	fsbl.elf
+  77532	   3528	  83600	 164660	  28334	fsbl.elf

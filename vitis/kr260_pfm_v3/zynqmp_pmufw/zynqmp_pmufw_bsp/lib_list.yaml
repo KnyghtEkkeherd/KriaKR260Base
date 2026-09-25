@@ -1,0 +1,119 @@
+psu_pmu_0:
+  standalone:
+    libmetal:
+      description: Provide runtime primitives APIs across heterogenous processors.
+      depends_libs:
+      - xiltimer
+      - libmetal_xlnx_extension
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/ThirdParty/sw_services/libmetal_v2_10
+      examples: {}
+    libmetal_xlnx_extension:
+      description: Provide runtime primitives APIs across heterogenous processors.
+      depends_libs:
+      - xiltimer
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/ThirdParty/sw_services/libmetal_xlnx_extension
+      examples: {}
+    xilffs:
+      description: Generic Fat File System Library.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilffs_v5_6
+      examples:
+        xilffs_polled_example.c: []
+    xilfpga:
+      description: XilFPGA library provides an interface to the Linux or bare-metal users for configuring the PL over PCAP from PS.
+      depends_libs:
+      - xilsecure
+      - xilmailbox
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilfpga_v6_10
+      examples:
+        xfpga_partialbitstream_load_example.c: []
+        xfpga_readback_example.c: []
+        xfpga_reg_readback_example.c: []
+        xfpga_load_bitstream_example.c: []
+    xilmailbox:
+      description: Xilinx IPI Mailbox Library.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilmailbox_v1_13
+      examples: {}
+    xilsecure:
+      description: Xilinx Secure Library provides interface to AES, RSA and SHA hardware engines on ZynqMP Soc and Versal.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilsecure_v5_7
+      examples: {}
+    xilskey:
+      description: Xilinx Secure Key Library supports programming efuse and bbram.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilskey_v7_9
+      examples: {}
+    xiltimer:
+      description: Xiltimer library provides generic timer interface for the timer IP's.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xiltimer_v2_4
+      examples: {}
+  freertos:
+    libmetal:
+      description: Provide runtime primitives APIs across heterogenous processors.
+      depends_libs:
+      - xiltimer
+      - libmetal_xlnx_extension
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/ThirdParty/sw_services/libmetal_v2_10
+      examples: {}
+    libmetal_xlnx_extension:
+      description: Provide runtime primitives APIs across heterogenous processors.
+      depends_libs:
+      - xiltimer
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/ThirdParty/sw_services/libmetal_xlnx_extension
+      examples: {}
+    xilffs:
+      description: Generic Fat File System Library.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilffs_v5_6
+      examples:
+        xilffs_polled_example.c: []
+    xilfpga:
+      description: XilFPGA library provides an interface to the Linux or bare-metal users for configuring the PL over PCAP from PS.
+      depends_libs:
+      - xilsecure
+      - xilmailbox
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilfpga_v6_10
+      examples:
+        xfpga_partialbitstream_load_example.c: []
+        xfpga_readback_example.c: []
+        xfpga_reg_readback_example.c: []
+        xfpga_load_bitstream_example.c: []
+    xilmailbox:
+      description: Xilinx IPI Mailbox Library.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilmailbox_v1_13
+      examples: {}
+    xilsecure:
+      description: Xilinx Secure Library provides interface to AES, RSA and SHA hardware engines on ZynqMP Soc and Versal.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilsecure_v5_7
+      examples: {}
+    xilskey:
+      description: Xilinx Secure Key Library supports programming efuse and bbram.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xilskey_v7_9
+      examples: {}
+    xiltimer:
+      description: Xiltimer library provides generic timer interface for the timer IP's.
+      depends_libs: []
+      path:
+      - /opt/Xilinx/2026.1/Vitis/data/embeddedsw/lib/sw_services/xiltimer_v2_4
+      examples: {}

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'depth_kernel_Pipeline_VITIS_LOOP_17_1'" level="0">
-<item name = "Date">Tue Sep 22 14:54:35 2026
+<item name = "Date">Thu Sep 24 20:00:06 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">vadd</item>

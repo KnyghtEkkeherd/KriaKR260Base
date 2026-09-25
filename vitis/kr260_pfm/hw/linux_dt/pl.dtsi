@@ -12,6 +12,15 @@
                 clock-div = <0x3e8>;
         };
 
+        clocking1: clocking1 {
+                clocks = <&zynqmp_clk 0x48>;
+                clock-output-names = "fabric_clk";
+                #clock-cells = <0x0>;
+                assigned-clock-rates = <0x5f5dd19>;
+                assigned-clocks = <&zynqmp_clk 0x48>;
+                compatible = "xlnx,fclk";
+        };
+
         clocking0: clocking0 {
                 clocks = <&zynqmp_clk 0x47>;
                 clock-output-names = "fabric_clk";
@@ -33,9 +42,9 @@
 
 &amba {
 
-        axi_intc_0: interrupt-controller@a0010000 {
+        axi_intc_0: interrupt-controller@80000000 {
                 xlnx,name = "axi_intc_0";
-                xlnx,async-intr = <0xfffffffc>;
+                xlnx,async-intr = <0xffffffff>;
                 interrupt-names = "irq";
                 interrupt-controller;
                 xlnx,ivar-rst-val = <0x10>;
@@ -53,13 +62,13 @@
                 xlnx,has-cie = <0x1>;
                 xlnx,enable-async = <0x0>;
                 xlnx,has-sie = <0x1>;
-                xlnx,num-intr-inputs = <0x2>;
+                xlnx,num-intr-inputs = <0x1>;
                 xlnx,irq-connection = <0x1>;
                 xlnx,num-sw-intr = <0x0>;
                 xlnx,s-axi-aclk-freq-mhz = <0xbebba30>;
                 clocks = <&misc_clk_0>;
                 xlnx,addr-width = <0x20>;
-                reg = <0x0 0xa0010000 0x0 0x10000>;
+                reg = <0x0 0x80000000 0x0 0x10000>;
                 xlnx,has-ilr = <0x0>;
                 xlnx,ip-name = "axi_intc";
                 xlnx,en-cascade-mode = <0x0>;
@@ -67,136 +76,16 @@
                 xlnx,irq-active = <0x1>;
                 xlnx,ivar-reset-value = <0x10>;
                 xlnx,kind-of-lvl = <0xffffffff>;
-                xlnx,disable-synchronizers = <0x0>;
+                xlnx,disable-synchronizers = <0x1>;
                 compatible = "xlnx,axi-intc-4.1", "xlnx,xps-intc-1.00.a";
                 xlnx,has-ivr = <0x1>;
                 xlnx,irq-is-level = <0x1>;
                 xlnx,kind-of-edge = <0xffffffff>;
-                xlnx,kind-of-intr = <0x0>;
+                xlnx,kind-of-intr = <0x1>;
                 xlnx,edk-special = "INTR_CTRL";
                 xlnx,sense-of-irq-edge-type = "Rising";
                 interrupts = <0x0 0x59 0x4>;
                 #interrupt-cells = <0x2>;
-        };
-
-        axi_dma_0: dma@a0000000 {
-                xlnx,name = "axi_dma_0";
-                xlnx,include-mm2s-dre = <0x0>;
-                xlnx,include-mm2s = <0x1>;
-                interrupt-names = "mm2s_introut";
-                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "m_axi_sg_aclk", "s_axi_lite_aclk";
-                xlnx,include-mm2s-sf = <0x1>;
-                xlnx,enable-multi-channel = <0x0>;
-                xlnx,num-mm2s-channels = <0x1>;
-                xlnx,m-axi-s2mm-data-width = <0x20>;
-                xlnx,s2mm-burst-size = <0x10>;
-                xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,m-axis-mm2s-tdata-width = <0x20>;
-                xlnx,sg-use-stsapp-length = <0x0>;
-                xlnx,include-sg;
-                xlnx,addrwidth = <0x20>;
-                xlnx,mm2s-data-width = <0x20>;
-                xlnx,increase-throughput = <0x0>;
-                xlnx,micro-dma = <0x0>;
-                xlnx,s-axis-s2mm-tdata-width = <0x20>;
-                clocks = <&misc_clk_0>,
-                 <&misc_clk_0>,
-                 <&misc_clk_0>,
-                 <&misc_clk_0>;
-                xlnx,include-s2mm = <0x1>;
-                xlnx,addr-width = <0x20>;
-                reg = <0x0 0xa0000000 0x0 0x10000>;
-                xlnx,include-s2mm-dre = <0x0>;
-                xlnx,sg-include-stscntrl-strm;
-                xlnx,single-interface = <0x0>;
-                xlnx,ip-name = "axi_dma";
-                #dma-cells = <0x1>;
-                xlnx,include-s2mm-sf = <0x1>;
-                xlnx,prmry-is-aclk-async = <0x0>;
-                xlnx,sg-length-width = <0xe>;
-                interrupt-parent = <&axi_intc_0>;
-                xlnx,dlytmr-resolution = <0x7d>;
-                xlnx,num-s2mm-channels = <0x1>;
-                xlnx,m-axi-mm2s-data-width = <0x20>;
-                xlnx,mm2s-burst-size = <0x10>;
-                xlnx,s2mm-data-width = <0x20>;
-                compatible = "xlnx,axi-dma-7.1", "xlnx,axi-dma-1.00.a";
-                interrupts = <0x0 0x2>;
-
-                dma_channel_a0000000: dma-channel@a0000000 {
-                        dma-channels = <0x1>;
-                        compatible = "xlnx,axi-dma-mm2s-channel";
-                        xlnx,device-id = <0x0>;
-                        xlnx,datawidth = <0x20>;
-                        interrupts = <0x0 0x2>;
-                };
-
-                dma_channel_a0000030: dma-channel@a0000030 {
-                        dma-channels = <0x1>;
-                        compatible = "xlnx,axi-dma-s2mm-channel";
-                        xlnx,device-id = <0x0>;
-                        xlnx,datawidth = <0x20>;
-                };
-        };
-
-        axi_dma_1: dma@a0020000 {
-                xlnx,name = "axi_dma_1";
-                xlnx,include-mm2s-dre = <0x0>;
-                xlnx,include-mm2s = <0x1>;
-                interrupt-names = "mm2s_introut";
-                clock-names = "m_axi_mm2s_aclk", "m_axi_s2mm_aclk", "m_axi_sg_aclk", "s_axi_lite_aclk";
-                xlnx,include-mm2s-sf = <0x1>;
-                xlnx,enable-multi-channel = <0x0>;
-                xlnx,num-mm2s-channels = <0x1>;
-                xlnx,m-axi-s2mm-data-width = <0x20>;
-                xlnx,s2mm-burst-size = <0x10>;
-                xlnx,edk-iptype = "PERIPHERAL";
-                xlnx,m-axis-mm2s-tdata-width = <0x20>;
-                xlnx,sg-use-stsapp-length = <0x0>;
-                xlnx,include-sg;
-                xlnx,addrwidth = <0x20>;
-                xlnx,mm2s-data-width = <0x20>;
-                xlnx,increase-throughput = <0x0>;
-                xlnx,micro-dma = <0x0>;
-                xlnx,s-axis-s2mm-tdata-width = <0x20>;
-                clocks = <&misc_clk_0>,
-                 <&misc_clk_0>,
-                 <&misc_clk_0>,
-                 <&misc_clk_0>;
-                xlnx,include-s2mm = <0x1>;
-                xlnx,addr-width = <0x20>;
-                reg = <0x0 0xa0020000 0x0 0x10000>;
-                xlnx,include-s2mm-dre = <0x0>;
-                xlnx,sg-include-stscntrl-strm;
-                xlnx,single-interface = <0x0>;
-                xlnx,ip-name = "axi_dma";
-                #dma-cells = <0x1>;
-                xlnx,include-s2mm-sf = <0x1>;
-                xlnx,prmry-is-aclk-async = <0x0>;
-                xlnx,sg-length-width = <0xe>;
-                interrupt-parent = <&axi_intc_0>;
-                xlnx,dlytmr-resolution = <0x7d>;
-                xlnx,num-s2mm-channels = <0x1>;
-                xlnx,m-axi-mm2s-data-width = <0x20>;
-                xlnx,mm2s-burst-size = <0x10>;
-                xlnx,s2mm-data-width = <0x20>;
-                compatible = "xlnx,axi-dma-7.1", "xlnx,axi-dma-1.00.a";
-                interrupts = <0x1 0x2>;
-
-                dma_channel_a0020000: dma-channel@a0020000 {
-                        dma-channels = <0x1>;
-                        compatible = "xlnx,axi-dma-mm2s-channel";
-                        xlnx,device-id = <0x1>;
-                        xlnx,datawidth = <0x20>;
-                        interrupts = <0x1 0x2>;
-                };
-
-                dma_channel_a0020030: dma-channel@a0020030 {
-                        dma-channels = <0x1>;
-                        compatible = "xlnx,axi-dma-s2mm-channel";
-                        xlnx,device-id = <0x1>;
-                        xlnx,datawidth = <0x20>;
-                };
         };
 };
 

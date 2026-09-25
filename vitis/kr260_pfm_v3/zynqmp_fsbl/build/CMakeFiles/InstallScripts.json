@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

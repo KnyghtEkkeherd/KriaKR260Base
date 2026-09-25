@@ -1,0 +1,21 @@
+verilog xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
+"../../../bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/sim/kr_bd_zynq_ultra_ps_e_0_0_vip_wrapper.v" \
+"../../../bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_clk_wiz.v" \
+"../../../bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0.v" \
+
+sv xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
+"../../../bd/kr_bd/ip/kr_bd_axi_smc_0/bd_0/ip/ip_0/sim/bd_21aa_sc_ul_0.sv" \
+
+verilog xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
+"../../../bd/kr_bd/ip/kr_bd_axi_smc_0/bd_0/sim/bd_21aa.v" \
+
+sv xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
+"../../../bd/kr_bd/ip/kr_bd_axi_smc_0/sim/kr_bd_axi_smc_0.sv" \
+
+verilog xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
+"../../../bd/kr_bd/sim/kr_bd.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

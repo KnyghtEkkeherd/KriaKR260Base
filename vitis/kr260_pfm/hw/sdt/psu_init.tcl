@@ -388,6 +388,7 @@ set psu_pll_init_data {
 		# PLL Basic Control
 		#(OFFSET, MASK, VALUE)      (0XFD1A002C, 0x00000008U ,0x00000008U)  */
     mask_write 0XFD1A002C 0x00000008 0x00000008
+		# : DPLL FRAC CFG
 		# : ASSERT RESET
 		# Register : DPLL_CTRL @ 0XFD1A002C</p>
 
@@ -435,7 +436,6 @@ set psu_pll_init_data {
     # PD as a clock source for the peripheral clock muxes.
 		#(OFFSET, MASK, VALUE)      (0XFD1A004C, 0x00003F00U ,0x00000200U)  */
     mask_write 0XFD1A004C 0x00003F00 0x00000200
-		# : DPLL FRAC CFG
 		# : VIDEO_PLL INIT
 		# Register : VPLL_CFG @ 0XFD1A003C</p>
 
@@ -539,44 +539,6 @@ set psu_pll_init_data {
 
 set psu_clock_init_data {
 		# : CLOCK CONTROL SLCR REGISTER
-		# Register : USB0_BUS_REF_CTRL @ 0XFF5E0060</p>
-
-		# Clock active signal. Switch to 0 to disable the clock
-		# PSU_CRL_APB_USB0_BUS_REF_CTRL_CLKACT                                            0x1
-
-		# 6 bit divider
-		# PSU_CRL_APB_USB0_BUS_REF_CTRL_DIVISOR1                                          0x1
-
-		# 6 bit divider
-		# PSU_CRL_APB_USB0_BUS_REF_CTRL_DIVISOR0                                          0x4
-
-		# 000 = IOPLL; 010 = RPLL; 011 = DPLL; (This signal may only be toggled af
-    # ter 4 cycles of the old clock and 4 cycles of the new clock. This is not
-    #  usually an issue, but designers must be aware.)
-		# PSU_CRL_APB_USB0_BUS_REF_CTRL_SRCSEL                                            0x0
-
-		# This register controls this reference clock
-		#(OFFSET, MASK, VALUE)      (0XFF5E0060, 0x023F3F07U ,0x02010400U)  */
-    mask_write 0XFF5E0060 0x023F3F07 0x02010400
-		# Register : USB3_DUAL_REF_CTRL @ 0XFF5E004C</p>
-
-		# Clock active signal. Switch to 0 to disable the clock
-		# PSU_CRL_APB_USB3_DUAL_REF_CTRL_CLKACT                                           0x1
-
-		# 6 bit divider
-		# PSU_CRL_APB_USB3_DUAL_REF_CTRL_DIVISOR1                                         0x1
-
-		# 6 bit divider
-		# PSU_CRL_APB_USB3_DUAL_REF_CTRL_DIVISOR0                                         0x32
-
-		# 000 = IOPLL; 010 = RPLL; 011 = DPLL. (This signal may only be toggled af
-    # ter 4 cycles of the old clock and 4 cycles of the new clock. This is not
-    #  usually an issue, but designers must be aware.)
-		# PSU_CRL_APB_USB3_DUAL_REF_CTRL_SRCSEL                                           0x0
-
-		# This register controls this reference clock
-		#(OFFSET, MASK, VALUE)      (0XFF5E004C, 0x023F3F07U ,0x02013200U)  */
-    mask_write 0XFF5E004C 0x023F3F07 0x02013200
 		# Register : QSPI_REF_CTRL @ 0XFF5E0068</p>
 
 		# Clock active signal. Switch to 0 to disable the clock
@@ -10800,6 +10762,36 @@ set psu_mio_init_data {
 		# Configures MIO Pin 34 peripheral interface mapping
 		#(OFFSET, MASK, VALUE)      (0XFF180088, 0x000000FEU ,0x00000000U)  */
     mask_write 0XFF180088 0x000000FE 0x00000000
+		# Register : MIO_PIN_35 @ 0XFF18008C</p>
+
+		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem0, Input, gem0_rgmii_rxd[
+    # 2]- (RX RGMII data)
+		# PSU_IOU_SLCR_MIO_PIN_35_L0_SEL                                                  0
+
+		# Level 1 Mux Select 0= Level 2 Mux Output 1= pcie, Input, pcie_reset_n- (
+    # PCIE Reset signal)
+		# PSU_IOU_SLCR_MIO_PIN_35_L1_SEL                                                  0
+
+		# Level 2 Mux Select 0= Level 3 Mux Output 1= pmu, Output, pmu_gpo[3]- (PM
+    # U GPI) 2= test_scan, Input, test_scan_in[35]- (Test Scan Port) = test_sc
+    # an, Output, test_scan_out[35]- (Test Scan Port) 3= dpaux, Input, dp_hot_
+    # plug_detect- (Dp Aux Hot Plug)
+		# PSU_IOU_SLCR_MIO_PIN_35_L2_SEL                                                  1
+
+		# Level 3 Mux Select 0= gpio1, Input, gpio_1_pin_in[9]- (GPIO bank 1) 0= g
+    # pio1, Output, gpio_1_pin_out[9]- (GPIO bank 1) 1= can0, Output, can0_phy
+    # _tx- (Can TX signal) 2= i2c0, Input, i2c0_sda_input- (SDA signal) 2= i2c
+    # 0, Output, i2c0_sda_out- (SDA signal) 3= swdt0, Output, swdt0_rst_out- (
+    # Watch Dog Timer Output clock) 4= spi1, Input, spi1_n_ss_in- (SPI Master
+    # Selects) 4= spi1, Output, spi1_n_ss_out[0]- (SPI Master Selects) 5= ttc2
+    # , Output, ttc2_wave_out- (TTC Waveform Clock) 6= ua0, Output, ua0_txd- (
+    # UART transmitter serial output) 7= trace, Output, tracedq[13]- (Trace Po
+    # rt Databus)
+		# PSU_IOU_SLCR_MIO_PIN_35_L3_SEL                                                  0
+
+		# Configures MIO Pin 35 peripheral interface mapping
+		#(OFFSET, MASK, VALUE)      (0XFF18008C, 0x000000FEU ,0x00000008U)  */
+    mask_write 0XFF18008C 0x000000FE 0x00000008
 		# Register : MIO_PIN_36 @ 0XFF180090</p>
 
 		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem0, Input, gem0_rgmii_rxd[
@@ -11236,336 +11228,6 @@ set psu_mio_init_data {
 		# Configures MIO Pin 51 peripheral interface mapping
 		#(OFFSET, MASK, VALUE)      (0XFF1800CC, 0x000000FEU ,0x00000000U)  */
     mask_write 0XFF1800CC 0x000000FE 0x00000000
-		# Register : MIO_PIN_52 @ 0XFF1800D0</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_tx_
-    # clk- (TX RGMII clock)
-		# PSU_IOU_SLCR_MIO_PIN_52_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_clk_i
-    # n- (ULPI Clock)
-		# PSU_IOU_SLCR_MIO_PIN_52_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_52_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[0]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[0]- (GPIO bank 2) 1= can1, Output, can1_phy
-    # _tx- (Can TX signal) 2= i2c1, Input, i2c1_scl_input- (SCL signal) 2= i2c
-    # 1, Output, i2c1_scl_out- (SCL signal) 3= pjtag, Input, pjtag_tck- (PJTAG
-    #  TCK) 4= spi0, Input, spi0_sclk_in- (SPI Clock) 4= spi0, Output, spi0_sc
-    # lk_out- (SPI Clock) 5= ttc1, Input, ttc1_clk_in- (TTC Clock) 6= ua1, Out
-    # put, ua1_txd- (UART transmitter serial output) 7= trace, Output, trace_c
-    # lk- (Trace Port Clock)
-		# PSU_IOU_SLCR_MIO_PIN_52_L3_SEL                                                  0
-
-		# Configures MIO Pin 52 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800D0, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800D0 0x000000FE 0x00000004
-		# Register : MIO_PIN_53 @ 0XFF1800D4</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_txd
-    # [0]- (TX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_53_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_dir-
-    # (Data bus direction control)
-		# PSU_IOU_SLCR_MIO_PIN_53_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_53_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[1]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[1]- (GPIO bank 2) 1= can1, Input, can1_phy_
-    # rx- (Can RX signal) 2= i2c1, Input, i2c1_sda_input- (SDA signal) 2= i2c1
-    # , Output, i2c1_sda_out- (SDA signal) 3= pjtag, Input, pjtag_tdi- (PJTAG
-    # TDI) 4= spi0, Output, spi0_n_ss_out[2]- (SPI Master Selects) 5= ttc1, Ou
-    # tput, ttc1_wave_out- (TTC Waveform Clock) 6= ua1, Input, ua1_rxd- (UART
-    # receiver serial input) 7= trace, Output, trace_ctl- (Trace Port Control
-    # Signal)
-		# PSU_IOU_SLCR_MIO_PIN_53_L3_SEL                                                  0
-
-		# Configures MIO Pin 53 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800D4, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800D4 0x000000FE 0x00000004
-		# Register : MIO_PIN_54 @ 0XFF1800D8</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_txd
-    # [1]- (TX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_54_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[2]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[2]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_54_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_54_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[2]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[2]- (GPIO bank 2) 1= can0, Input, can0_phy_
-    # rx- (Can RX signal) 2= i2c0, Input, i2c0_scl_input- (SCL signal) 2= i2c0
-    # , Output, i2c0_scl_out- (SCL signal) 3= pjtag, Output, pjtag_tdo- (PJTAG
-    #  TDO) 4= spi0, Output, spi0_n_ss_out[1]- (SPI Master Selects) 5= ttc0, I
-    # nput, ttc0_clk_in- (TTC Clock) 6= ua0, Input, ua0_rxd- (UART receiver se
-    # rial input) 7= trace, Output, tracedq[0]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_54_L3_SEL                                                  0
-
-		# Configures MIO Pin 54 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800D8, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800D8 0x000000FE 0x00000004
-		# Register : MIO_PIN_55 @ 0XFF1800DC</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_txd
-    # [2]- (TX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_55_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_nxt-
-    # (Data flow control signal from the PHY)
-		# PSU_IOU_SLCR_MIO_PIN_55_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_55_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[3]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[3]- (GPIO bank 2) 1= can0, Output, can0_phy
-    # _tx- (Can TX signal) 2= i2c0, Input, i2c0_sda_input- (SDA signal) 2= i2c
-    # 0, Output, i2c0_sda_out- (SDA signal) 3= pjtag, Input, pjtag_tms- (PJTAG
-    #  TMS) 4= spi0, Input, spi0_n_ss_in- (SPI Master Selects) 4= spi0, Output
-    # , spi0_n_ss_out[0]- (SPI Master Selects) 5= ttc0, Output, ttc0_wave_out-
-    #  (TTC Waveform Clock) 6= ua0, Output, ua0_txd- (UART transmitter serial
-    # output) 7= trace, Output, tracedq[1]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_55_L3_SEL                                                  0
-
-		# Configures MIO Pin 55 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800DC, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800DC 0x000000FE 0x00000004
-		# Register : MIO_PIN_56 @ 0XFF1800E0</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_txd
-    # [3]- (TX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_56_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[0]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[0]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_56_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_56_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[4]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[4]- (GPIO bank 2) 1= can1, Output, can1_phy
-    # _tx- (Can TX signal) 2= i2c1, Input, i2c1_scl_input- (SCL signal) 2= i2c
-    # 1, Output, i2c1_scl_out- (SCL signal) 3= swdt1, Input, swdt1_clk_in- (Wa
-    # tch Dog Timer Input clock) 4= spi0, Input, spi0_mi- (MISO signal) 4= spi
-    # 0, Output, spi0_so- (MISO signal) 5= ttc3, Input, ttc3_clk_in- (TTC Cloc
-    # k) 6= ua1, Output, ua1_txd- (UART transmitter serial output) 7= trace, O
-    # utput, tracedq[2]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_56_L3_SEL                                                  0
-
-		# Configures MIO Pin 56 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800E0, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800E0 0x000000FE 0x00000004
-		# Register : MIO_PIN_57 @ 0XFF1800E4</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Output, gem2_rgmii_tx_
-    # ctl- (TX RGMII control)
-		# PSU_IOU_SLCR_MIO_PIN_57_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[1]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[1]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_57_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_57_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[5]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[5]- (GPIO bank 2) 1= can1, Input, can1_phy_
-    # rx- (Can RX signal) 2= i2c1, Input, i2c1_sda_input- (SDA signal) 2= i2c1
-    # , Output, i2c1_sda_out- (SDA signal) 3= swdt1, Output, swdt1_rst_out- (W
-    # atch Dog Timer Output clock) 4= spi0, Output, spi0_mo- (MOSI signal) 4=
-    # spi0, Input, spi0_si- (MOSI signal) 5= ttc3, Output, ttc3_wave_out- (TTC
-    #  Waveform Clock) 6= ua1, Input, ua1_rxd- (UART receiver serial input) 7=
-    #  trace, Output, tracedq[3]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_57_L3_SEL                                                  0
-
-		# Configures MIO Pin 57 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800E4, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800E4 0x000000FE 0x00000004
-		# Register : MIO_PIN_58 @ 0XFF1800E8</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rx_c
-    # lk- (RX RGMII clock)
-		# PSU_IOU_SLCR_MIO_PIN_58_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Output, usb0_ulpi_stp-
-    #  (Asserted to end or interrupt transfers)
-		# PSU_IOU_SLCR_MIO_PIN_58_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_58_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[6]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[6]- (GPIO bank 2) 1= can0, Input, can0_phy_
-    # rx- (Can RX signal) 2= i2c0, Input, i2c0_scl_input- (SCL signal) 2= i2c0
-    # , Output, i2c0_scl_out- (SCL signal) 3= pjtag, Input, pjtag_tck- (PJTAG
-    # TCK) 4= spi1, Input, spi1_sclk_in- (SPI Clock) 4= spi1, Output, spi1_scl
-    # k_out- (SPI Clock) 5= ttc2, Input, ttc2_clk_in- (TTC Clock) 6= ua0, Inpu
-    # t, ua0_rxd- (UART receiver serial input) 7= trace, Output, tracedq[4]- (
-    # Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_58_L3_SEL                                                  0
-
-		# Configures MIO Pin 58 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800E8, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800E8 0x000000FE 0x00000004
-		# Register : MIO_PIN_59 @ 0XFF1800EC</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rxd[
-    # 0]- (RX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_59_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[3]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[3]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_59_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_59_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[7]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[7]- (GPIO bank 2) 1= can0, Output, can0_phy
-    # _tx- (Can TX signal) 2= i2c0, Input, i2c0_sda_input- (SDA signal) 2= i2c
-    # 0, Output, i2c0_sda_out- (SDA signal) 3= pjtag, Input, pjtag_tdi- (PJTAG
-    #  TDI) 4= spi1, Output, spi1_n_ss_out[2]- (SPI Master Selects) 5= ttc2, O
-    # utput, ttc2_wave_out- (TTC Waveform Clock) 6= ua0, Output, ua0_txd- (UAR
-    # T transmitter serial output) 7= trace, Output, tracedq[5]- (Trace Port D
-    # atabus)
-		# PSU_IOU_SLCR_MIO_PIN_59_L3_SEL                                                  0
-
-		# Configures MIO Pin 59 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800EC, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800EC 0x000000FE 0x00000004
-		# Register : MIO_PIN_60 @ 0XFF1800F0</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rxd[
-    # 1]- (RX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_60_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[4]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[4]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_60_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_60_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[8]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[8]- (GPIO bank 2) 1= can1, Output, can1_phy
-    # _tx- (Can TX signal) 2= i2c1, Input, i2c1_scl_input- (SCL signal) 2= i2c
-    # 1, Output, i2c1_scl_out- (SCL signal) 3= pjtag, Output, pjtag_tdo- (PJTA
-    # G TDO) 4= spi1, Output, spi1_n_ss_out[1]- (SPI Master Selects) 5= ttc1,
-    # Input, ttc1_clk_in- (TTC Clock) 6= ua1, Output, ua1_txd- (UART transmitt
-    # er serial output) 7= trace, Output, tracedq[6]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_60_L3_SEL                                                  0
-
-		# Configures MIO Pin 60 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800F0, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800F0 0x000000FE 0x00000004
-		# Register : MIO_PIN_61 @ 0XFF1800F4</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rxd[
-    # 2]- (RX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_61_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[5]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[5]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_61_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_61_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[9]- (GPIO bank 2) 0= g
-    # pio2, Output, gpio_2_pin_out[9]- (GPIO bank 2) 1= can1, Input, can1_phy_
-    # rx- (Can RX signal) 2= i2c1, Input, i2c1_sda_input- (SDA signal) 2= i2c1
-    # , Output, i2c1_sda_out- (SDA signal) 3= pjtag, Input, pjtag_tms- (PJTAG
-    # TMS) 4= spi1, Input, spi1_n_ss_in- (SPI Master Selects) 4= spi1, Output,
-    #  spi1_n_ss_out[0]- (SPI Master Selects) 5= ttc1, Output, ttc1_wave_out-
-    # (TTC Waveform Clock) 6= ua1, Input, ua1_rxd- (UART receiver serial input
-    # ) 7= trace, Output, tracedq[7]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_61_L3_SEL                                                  0
-
-		# Configures MIO Pin 61 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800F4, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800F4 0x000000FE 0x00000004
-		# Register : MIO_PIN_62 @ 0XFF1800F8</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rxd[
-    # 3]- (RX RGMII data)
-		# PSU_IOU_SLCR_MIO_PIN_62_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[6]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[6]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_62_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_62_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[10]- (GPIO bank 2) 0=
-    # gpio2, Output, gpio_2_pin_out[10]- (GPIO bank 2) 1= can0, Input, can0_ph
-    # y_rx- (Can RX signal) 2= i2c0, Input, i2c0_scl_input- (SCL signal) 2= i2
-    # c0, Output, i2c0_scl_out- (SCL signal) 3= swdt0, Input, swdt0_clk_in- (W
-    # atch Dog Timer Input clock) 4= spi1, Input, spi1_mi- (MISO signal) 4= sp
-    # i1, Output, spi1_so- (MISO signal) 5= ttc0, Input, ttc0_clk_in- (TTC Clo
-    # ck) 6= ua0, Input, ua0_rxd- (UART receiver serial input) 7= trace, Outpu
-    # t, tracedq[8]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_62_L3_SEL                                                  0
-
-		# Configures MIO Pin 62 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800F8, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800F8 0x000000FE 0x00000004
-		# Register : MIO_PIN_63 @ 0XFF1800FC</p>
-
-		# Level 0 Mux Select 0= Level 1 Mux Output 1= gem2, Input, gem2_rgmii_rx_c
-    # tl- (RX RGMII control )
-		# PSU_IOU_SLCR_MIO_PIN_63_L0_SEL                                                  0
-
-		# Level 1 Mux Select 0= Level 2 Mux Output 1= usb0, Input, usb0_ulpi_rx_da
-    # ta[7]- (ULPI data bus) 1= usb0, Output, usb0_ulpi_tx_data[7]- (ULPI data
-    #  bus)
-		# PSU_IOU_SLCR_MIO_PIN_63_L1_SEL                                                  1
-
-		# Level 2 Mux Select 0= Level 3 Mux Output 1= Not Used 2= Not Used 3= Not
-    # Used
-		# PSU_IOU_SLCR_MIO_PIN_63_L2_SEL                                                  0
-
-		# Level 3 Mux Select 0= gpio2, Input, gpio_2_pin_in[11]- (GPIO bank 2) 0=
-    # gpio2, Output, gpio_2_pin_out[11]- (GPIO bank 2) 1= can0, Output, can0_p
-    # hy_tx- (Can TX signal) 2= i2c0, Input, i2c0_sda_input- (SDA signal) 2= i
-    # 2c0, Output, i2c0_sda_out- (SDA signal) 3= swdt0, Output, swdt0_rst_out-
-    #  (Watch Dog Timer Output clock) 4= spi1, Output, spi1_mo- (MOSI signal)
-    # 4= spi1, Input, spi1_si- (MOSI signal) 5= ttc0, Output, ttc0_wave_out- (
-    # TTC Waveform Clock) 6= ua0, Output, ua0_txd- (UART transmitter serial ou
-    # tput) 7= trace, Output, tracedq[9]- (Trace Port Databus)
-		# PSU_IOU_SLCR_MIO_PIN_63_L3_SEL                                                  0
-
-		# Configures MIO Pin 63 peripheral interface mapping
-		#(OFFSET, MASK, VALUE)      (0XFF1800FC, 0x000000FEU ,0x00000004U)  */
-    mask_write 0XFF1800FC 0x000000FE 0x00000004
 		# Register : MIO_MST_TRI0 @ 0XFF180204</p>
 
 		# Master Tri-state Enable for pin 0, active high
@@ -11729,45 +11391,9 @@ set psu_mio_init_data {
 		# Master Tri-state Enable for pin 51, active high
 		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_51_TRI                                            0
 
-		# Master Tri-state Enable for pin 52, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_52_TRI                                            1
-
-		# Master Tri-state Enable for pin 53, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_53_TRI                                            1
-
-		# Master Tri-state Enable for pin 54, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_54_TRI                                            0
-
-		# Master Tri-state Enable for pin 55, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_55_TRI                                            1
-
-		# Master Tri-state Enable for pin 56, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_56_TRI                                            0
-
-		# Master Tri-state Enable for pin 57, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_57_TRI                                            0
-
-		# Master Tri-state Enable for pin 58, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_58_TRI                                            0
-
-		# Master Tri-state Enable for pin 59, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_59_TRI                                            0
-
-		# Master Tri-state Enable for pin 60, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_60_TRI                                            0
-
-		# Master Tri-state Enable for pin 61, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_61_TRI                                            0
-
-		# Master Tri-state Enable for pin 62, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_62_TRI                                            0
-
-		# Master Tri-state Enable for pin 63, active high
-		# PSU_IOU_SLCR_MIO_MST_TRI1_PIN_63_TRI                                            0
-
 		# MIO pin Tri-state Enables, 63:32
-		#(OFFSET, MASK, VALUE)      (0XFF180208, 0xFFFFFFFFU ,0x00B00000U)  */
-    mask_write 0XFF180208 0xFFFFFFFF 0x00B00000
+		#(OFFSET, MASK, VALUE)      (0XFF180208, 0x000FFFFFU ,0x00000000U)  */
+    mask_write 0XFF180208 0x000FFFFF 0x00000000
 		# Register : bank0_ctrl0 @ 0XFF180138</p>
 
 		# Each bit applies to a single IO. Bit 0 for MIO[0].
@@ -13427,14 +13053,6 @@ set psu_peripherals_init_data {
     mask_write 0XFF180390 0x00000004 0x00000004
 		# : NAND
 		# : USB RESET
-		# Register : RST_LPD_TOP @ 0XFF5E023C</p>
-
-		# USB 0 reset for control registers
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_APB_RESET                                          0
-
-		# Software control register for the LPD block.
-		#(OFFSET, MASK, VALUE)      (0XFF5E023C, 0x00000400U ,0x00000000U)  */
-    mask_write 0XFF5E023C 0x00000400 0x00000000
 		# : SD
 		# : CAN
 		# : I2C
@@ -13595,51 +13213,6 @@ set psu_peripherals_init_data {
 		#(OFFSET, MASK, VALUE)      (0XFF260000, 0x00000001U ,0x00000001U)  */
     mask_write 0XFF260000 0x00000001 0x00000001
 		# : TTC SRC SELECT
-		# : USB RESET
-		# : USB RESET WITH BOOT PIN MODE
-		# : BOOT PIN HIGH
-		# Register : BOOT_PIN_CTRL @ 0XFF5E0250</p>
-
-		# Value driven onto the mode pins, when out_en = 1
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_VAL                                               0X2
-
-		# When 0, the pins will be inputs from the board to the PS. When 1, the PS
-    #  will drive these pins
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_EN                                                0X2
-
-		# Used to control the mode pins after boot.
-		#(OFFSET, MASK, VALUE)      (0XFF5E0250, 0x00000F0FU ,0x00000202U)  */
-    mask_write 0XFF5E0250 0x00000F0F 0x00000202
-		# : ADD 1US DELAY
-    mask_delay 0x00000000 1
-		# : BOOT PIN LOW
-		# Register : BOOT_PIN_CTRL @ 0XFF5E0250</p>
-
-		# Value driven onto the mode pins, when out_en = 1
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_VAL                                               0X0
-
-		# When 0, the pins will be inputs from the board to the PS. When 1, the PS
-    #  will drive these pins
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_EN                                                0X2
-
-		# Used to control the mode pins after boot.
-		#(OFFSET, MASK, VALUE)      (0XFF5E0250, 0x00000F0FU ,0x00000002U)  */
-    mask_write 0XFF5E0250 0x00000F0F 0x00000002
-		# : ADD 5US DELAY
-    mask_delay 0x00000000 5
-		# : BOOT PIN HIGH
-		# Register : BOOT_PIN_CTRL @ 0XFF5E0250</p>
-
-		# Value driven onto the mode pins, when out_en = 1
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_VAL                                               0X2
-
-		# When 0, the pins will be inputs from the board to the PS. When 1, the PS
-    #  will drive these pins
-		# PSU_CRL_APB_BOOT_PIN_CTRL_OUT_EN                                                0X2
-
-		# Used to control the mode pins after boot.
-		#(OFFSET, MASK, VALUE)      (0XFF5E0250, 0x00000F0FU ,0x00000202U)  */
-    mask_write 0XFF5E0250 0x00000F0F 0x00000202
 		# : GPIO POLARITY INITIALIZATION
 }
 
@@ -14347,126 +13920,9 @@ set psu_apply_master_tz {
 set psu_serdes_init_data {
 		# : SERDES INITIALIZATION
 		# : GT REFERENCE CLOCK SOURCE SELECTION
-		# Register : PLL_REF_SEL0 @ 0XFD410000</p>
-
-		# PLL0 Reference Selection. 0x0 - 5MHz, 0x1 - 9.6MHz, 0x2 - 10MHz, 0x3 - 1
-    # 2MHz, 0x4 - 13MHz, 0x5 - 19.2MHz, 0x6 - 20MHz, 0x7 - 24MHz, 0x8 - 26MHz,
-    #  0x9 - 27MHz, 0xA - 38.4MHz, 0xB - 40MHz, 0xC - 52MHz, 0xD - 100MHz, 0xE
-    #  - 108MHz, 0xF - 125MHz, 0x10 - 135MHz, 0x11 - 150 MHz. 0x12 to 0x1F - R
-    # eserved
-		# PSU_SERDES_PLL_REF_SEL0_PLLREFSEL0                                              0x8
-
-		# PLL0 Reference Selection Register
-		#(OFFSET, MASK, VALUE)      (0XFD410000, 0x0000001FU ,0x00000008U)  */
-    mask_write 0XFD410000 0x0000001F 0x00000008
 		# : GT REFERENCE CLOCK FREQUENCY SELECTION
-		# Register : L0_L0_REF_CLK_SEL @ 0XFD402860</p>
-
-		# Sel of lane 0 ref clock local mux. Set to 1 to select lane 0 slicer outp
-    # ut. Set to 0 to select lane0 ref clock mux output.
-		# PSU_SERDES_L0_L0_REF_CLK_SEL_L0_REF_CLK_LCL_SEL                                 0x0
-
-		# Bit 3 of lane 0 ref clock mux one hot sel. Set to 1 to select lane 3 sli
-    # cer output from ref clock network
-		# PSU_SERDES_L0_L0_REF_CLK_SEL_L0_REF_CLK_SEL_3                                   0x1
-
-		# Lane0 Ref Clock Selection Register
-		#(OFFSET, MASK, VALUE)      (0XFD402860, 0x00000088U ,0x00000008U)  */
-    mask_write 0XFD402860 0x00000088 0x00000008
 		# : ENABLE SPREAD SPECTRUM
-		# Register : L0_TM_PLL_DIG_37 @ 0XFD402094</p>
-
-		# Enable/Disable coarse code satureation limiting logic
-		# PSU_SERDES_L0_TM_PLL_DIG_37_TM_ENABLE_COARSE_SATURATION                         0x1
-
-		# Test mode register 37
-		#(OFFSET, MASK, VALUE)      (0XFD402094, 0x00000010U ,0x00000010U)  */
-    mask_write 0XFD402094 0x00000010 0x00000010
-		# Register : L0_PLL_SS_STEPS_0_LSB @ 0XFD402368</p>
-
-		# Spread Spectrum No of Steps [7:0]
-		# PSU_SERDES_L0_PLL_SS_STEPS_0_LSB_SS_NUM_OF_STEPS_0_LSB                          0x38
-
-		# Spread Spectrum No of Steps bits 7:0
-		#(OFFSET, MASK, VALUE)      (0XFD402368, 0x000000FFU ,0x00000038U)  */
-    mask_write 0XFD402368 0x000000FF 0x00000038
-		# Register : L0_PLL_SS_STEPS_1_MSB @ 0XFD40236C</p>
-
-		# Spread Spectrum No of Steps [10:8]
-		# PSU_SERDES_L0_PLL_SS_STEPS_1_MSB_SS_NUM_OF_STEPS_1_MSB                          0x03
-
-		# Spread Spectrum No of Steps bits 10:8
-		#(OFFSET, MASK, VALUE)      (0XFD40236C, 0x00000007U ,0x00000003U)  */
-    mask_write 0XFD40236C 0x00000007 0x00000003
-		# Register : L0_PLL_SS_STEP_SIZE_0_LSB @ 0XFD402370</p>
-
-		# Step Size for Spread Spectrum [7:0]
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_0_LSB_SS_STEP_SIZE_0_LSB                         0xF4
-
-		# Step Size for Spread Spectrum LSB
-		#(OFFSET, MASK, VALUE)      (0XFD402370, 0x000000FFU ,0x000000F4U)  */
-    mask_write 0XFD402370 0x000000FF 0x000000F4
-		# Register : L0_PLL_SS_STEP_SIZE_1 @ 0XFD402374</p>
-
-		# Step Size for Spread Spectrum [15:8]
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_1_SS_STEP_SIZE_1                                 0x31
-
-		# Step Size for Spread Spectrum 1
-		#(OFFSET, MASK, VALUE)      (0XFD402374, 0x000000FFU ,0x00000031U)  */
-    mask_write 0XFD402374 0x000000FF 0x00000031
-		# Register : L0_PLL_SS_STEP_SIZE_2 @ 0XFD402378</p>
-
-		# Step Size for Spread Spectrum [23:16]
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_2_SS_STEP_SIZE_2                                 0x2
-
-		# Step Size for Spread Spectrum 2
-		#(OFFSET, MASK, VALUE)      (0XFD402378, 0x000000FFU ,0x00000002U)  */
-    mask_write 0XFD402378 0x000000FF 0x00000002
-		# Register : L0_PLL_SS_STEP_SIZE_3_MSB @ 0XFD40237C</p>
-
-		# Step Size for Spread Spectrum [25:24]
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_3_MSB_SS_STEP_SIZE_3_MSB                         0x0
-
-		# Enable/Disable test mode force on SS step size
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_3_MSB_FORCE_SS_STEP_SIZE                         0x1
-
-		# Enable/Disable test mode force on SS no of steps
-		# PSU_SERDES_L0_PLL_SS_STEP_SIZE_3_MSB_FORCE_SS_NUM_OF_STEPS                      0x1
-
-		# Enable force on enable Spread Spectrum
-		#(OFFSET, MASK, VALUE)      (0XFD40237C, 0x00000033U ,0x00000030U)  */
-    mask_write 0XFD40237C 0x00000033 0x00000030
-		# Register : L0_TM_DIG_6 @ 0XFD40106C</p>
-
-		# Bypass Descrambler
-		# PSU_SERDES_L0_TM_DIG_6_BYPASS_DESCRAM                                           0x1
-
-		# Enable Bypass for <1> TM_DIG_CTRL_6
-		# PSU_SERDES_L0_TM_DIG_6_FORCE_BYPASS_DESCRAM                                     0x1
-
-		# Data path test modes in decoder and descram
-		#(OFFSET, MASK, VALUE)      (0XFD40106C, 0x00000003U ,0x00000003U)  */
-    mask_write 0XFD40106C 0x00000003 0x00000003
-		# Register : L0_TX_DIG_TM_61 @ 0XFD4000F4</p>
-
-		# Bypass scrambler signal
-		# PSU_SERDES_L0_TX_DIG_TM_61_BYPASS_SCRAM                                         0x1
-
-		# Enable/disable scrambler bypass signal
-		# PSU_SERDES_L0_TX_DIG_TM_61_FORCE_BYPASS_SCRAM                                   0x1
-
-		# MPHY PLL Gear and bypass scrambler
-		#(OFFSET, MASK, VALUE)      (0XFD4000F4, 0x00000003U ,0x00000003U)  */
-    mask_write 0XFD4000F4 0x00000003 0x00000003
 		# : ENABLE CHICKEN BIT FOR PCIE AND USB
-		# Register : L0_TM_AUX_0 @ 0XFD4010CC</p>
-
-		# Spare- not used
-		# PSU_SERDES_L0_TM_AUX_0_BIT_2                                                    1
-
-		# Spare registers
-		#(OFFSET, MASK, VALUE)      (0XFD4010CC, 0x00000020U ,0x00000020U)  */
-    mask_write 0XFD4010CC 0x00000020 0x00000020
 		# : ENABLING EYE SURF
 		# Register : L0_TM_DIG_8 @ 0XFD401074</p>
 
@@ -14501,112 +13957,6 @@ set psu_serdes_init_data {
 		#(OFFSET, MASK, VALUE)      (0XFD40D074, 0x00000010U ,0x00000010U)  */
     mask_write 0XFD40D074 0x00000010 0x00000010
 		# : ILL SETTINGS FOR GAIN AND LOCK SETTINGS
-		# Register : L0_TM_MISC2 @ 0XFD40189C</p>
-
-		# ILL calib counts BYPASSED with calcode bits
-		# PSU_SERDES_L0_TM_MISC2_ILL_CAL_BYPASS_COUNTS                                    0x1
-
-		# sampler cal
-		#(OFFSET, MASK, VALUE)      (0XFD40189C, 0x00000080U ,0x00000080U)  */
-    mask_write 0XFD40189C 0x00000080 0x00000080
-		# Register : L0_TM_IQ_ILL1 @ 0XFD4018F8</p>
-
-		# IQ ILL F0 CALCODE bypass value. MPHY : G1a, PCIE : Gen 1, SATA : Gen1 ,
-    # USB3 : SS
-		# PSU_SERDES_L0_TM_IQ_ILL1_ILL_BYPASS_IQ_CALCODE_F0                               0x1A
-
-		# iqpi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD4018F8, 0x000000FFU ,0x0000001AU)  */
-    mask_write 0XFD4018F8 0x000000FF 0x0000001A
-		# Register : L0_TM_IQ_ILL2 @ 0XFD4018FC</p>
-
-		# IQ ILL F1 CALCODE bypass value. MPHY : G1b, PCIE : Gen2, SATA: Gen2
-		# PSU_SERDES_L0_TM_IQ_ILL2_ILL_BYPASS_IQ_CALCODE_F1                               0x1A
-
-		# iqpi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD4018FC, 0x000000FFU ,0x0000001AU)  */
-    mask_write 0XFD4018FC 0x000000FF 0x0000001A
-		# Register : L0_TM_ILL12 @ 0XFD401990</p>
-
-		# G1A pll ctr bypass value
-		# PSU_SERDES_L0_TM_ILL12_G1A_PLL_CTR_BYP_VAL                                      0x10
-
-		# ill pll counter values
-		#(OFFSET, MASK, VALUE)      (0XFD401990, 0x000000FFU ,0x00000010U)  */
-    mask_write 0XFD401990 0x000000FF 0x00000010
-		# Register : L0_TM_E_ILL1 @ 0XFD401924</p>
-
-		# E ILL F0 CALCODE bypass value. MPHY : G1a, PCIE : Gen 1, SATA : Gen1 , U
-    # SB3 : SS
-		# PSU_SERDES_L0_TM_E_ILL1_ILL_BYPASS_E_CALCODE_F0                                 0xFE
-
-		# epi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD401924, 0x000000FFU ,0x000000FEU)  */
-    mask_write 0XFD401924 0x000000FF 0x000000FE
-		# Register : L0_TM_E_ILL2 @ 0XFD401928</p>
-
-		# E ILL F1 CALCODE bypass value. MPHY : G1b, PCIE : Gen2, SATA: Gen2
-		# PSU_SERDES_L0_TM_E_ILL2_ILL_BYPASS_E_CALCODE_F1                                 0x0
-
-		# epi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD401928, 0x000000FFU ,0x00000000U)  */
-    mask_write 0XFD401928 0x000000FF 0x00000000
-		# Register : L0_TM_IQ_ILL3 @ 0XFD401900</p>
-
-		# IQ ILL F2CALCODE bypass value. MPHY : G2a, SATA : Gen3
-		# PSU_SERDES_L0_TM_IQ_ILL3_ILL_BYPASS_IQ_CALCODE_F2                               0x1A
-
-		# iqpi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD401900, 0x000000FFU ,0x0000001AU)  */
-    mask_write 0XFD401900 0x000000FF 0x0000001A
-		# Register : L0_TM_E_ILL3 @ 0XFD40192C</p>
-
-		# E ILL F2CALCODE bypass value. MPHY : G2a, SATA : Gen3
-		# PSU_SERDES_L0_TM_E_ILL3_ILL_BYPASS_E_CALCODE_F2                                 0x0
-
-		# epi cal code
-		#(OFFSET, MASK, VALUE)      (0XFD40192C, 0x000000FFU ,0x00000000U)  */
-    mask_write 0XFD40192C 0x000000FF 0x00000000
-		# Register : L0_TM_ILL8 @ 0XFD401980</p>
-
-		# ILL calibration code change wait time
-		# PSU_SERDES_L0_TM_ILL8_ILL_CAL_ITER_WAIT                                         0xFF
-
-		# ILL cal routine control
-		#(OFFSET, MASK, VALUE)      (0XFD401980, 0x000000FFU ,0x000000FFU)  */
-    mask_write 0XFD401980 0x000000FF 0x000000FF
-		# Register : L0_TM_IQ_ILL8 @ 0XFD401914</p>
-
-		# IQ ILL polytrim bypass value
-		# PSU_SERDES_L0_TM_IQ_ILL8_ILL_BYPASS_IQ_POLYTRIM_VAL                             0xF7
-
-		# iqpi polytrim
-		#(OFFSET, MASK, VALUE)      (0XFD401914, 0x000000FFU ,0x000000F7U)  */
-    mask_write 0XFD401914 0x000000FF 0x000000F7
-		# Register : L0_TM_IQ_ILL9 @ 0XFD401918</p>
-
-		# bypass IQ polytrim
-		# PSU_SERDES_L0_TM_IQ_ILL9_ILL_BYPASS_IQ_POLYTIM                                  0x1
-
-		# enables for lf,constant gm trim and polytirm
-		#(OFFSET, MASK, VALUE)      (0XFD401918, 0x00000001U ,0x00000001U)  */
-    mask_write 0XFD401918 0x00000001 0x00000001
-		# Register : L0_TM_E_ILL8 @ 0XFD401940</p>
-
-		# E ILL polytrim bypass value
-		# PSU_SERDES_L0_TM_E_ILL8_ILL_BYPASS_E_POLYTRIM_VAL                               0xF7
-
-		# epi polytrim
-		#(OFFSET, MASK, VALUE)      (0XFD401940, 0x000000FFU ,0x000000F7U)  */
-    mask_write 0XFD401940 0x000000FF 0x000000F7
-		# Register : L0_TM_E_ILL9 @ 0XFD401944</p>
-
-		# bypass E polytrim
-		# PSU_SERDES_L0_TM_E_ILL9_ILL_BYPASS_E_POLYTIM                                    0x1
-
-		# enables for lf,constant gm trim and polytirm
-		#(OFFSET, MASK, VALUE)      (0XFD401944, 0x00000001U ,0x00000001U)  */
-    mask_write 0XFD401944 0x00000001 0x00000001
 		# Register : L0_TM_ILL13 @ 0XFD401994</p>
 
 		# ILL cal idle val refcnt
@@ -14858,15 +14208,6 @@ set psu_serdes_init_data {
 		# : SERDES ILL CALIB
 		# : DISABLE ECO FOR PCIE
 		# : GT LANE SETTINGS
-		# Register : ICM_CFG0 @ 0XFD410010</p>
-
-		# Controls UPHY Lane 0 protocol configuration. 0 - PowerDown, 1 - PCIe .0,
-    #  2 - Sata0, 3 - USB0, 4 - DP.1, 5 - SGMII0, 6 - Unused, 7 - Unused
-		# PSU_SERDES_ICM_CFG0_L0_ICM_CFG                                                  3
-
-		# ICM Configuration Register 0
-		#(OFFSET, MASK, VALUE)      (0XFD410010, 0x00000007U ,0x00000003U)  */
-    mask_write 0XFD410010 0x00000007 0x00000003
 		# : CHECKING PLL LOCK
 		# : ENABLE SERIAL DATA MUX DEEMPH
 		# : CDR AND RX EQUALIZATION SETTINGS
@@ -14876,45 +14217,6 @@ set psu_serdes_init_data {
 
 set psu_resetout_init_data {
 		# : TAKING SERDES PERIPHERAL OUT OF RESET RESET
-		# : PUTTING USB0 IN RESET
-		# Register : RST_LPD_TOP @ 0XFF5E023C</p>
-
-		# USB 0 reset for control registers
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_APB_RESET                                          0X0
-
-		# Software control register for the LPD block.
-		#(OFFSET, MASK, VALUE)      (0XFF5E023C, 0x00000400U ,0x00000000U)  */
-    mask_write 0XFF5E023C 0x00000400 0x00000000
-		# : USB0 PIPE POWER PRESENT
-		# Register : fpd_power_prsnt @ 0XFF9D0080</p>
-
-		# This bit is used to choose between PIPE power present and 1'b1
-		# PSU_USB3_0_FPD_POWER_PRSNT_OPTION                                               0X1
-
-		# fpd_power_prsnt
-		#(OFFSET, MASK, VALUE)      (0XFF9D0080, 0x00000001U ,0x00000001U)  */
-    mask_write 0XFF9D0080 0x00000001 0x00000001
-		# Register : fpd_pipe_clk @ 0XFF9D007C</p>
-
-		# This bit is used to choose between PIPE clock coming from SerDes and the
-    #  suspend clk
-		# PSU_USB3_0_FPD_PIPE_CLK_OPTION                                                  0x0
-
-		# fpd_pipe_clk
-		#(OFFSET, MASK, VALUE)      (0XFF9D007C, 0x00000001U ,0x00000000U)  */
-    mask_write 0XFF9D007C 0x00000001 0x00000000
-		# : HIBERREST
-		# Register : RST_LPD_TOP @ 0XFF5E023C</p>
-
-		# USB 0 sleep circuit reset
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_HIBERRESET                                         0X0
-
-		# USB 0 reset
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_CORERESET                                          0X0
-
-		# Software control register for the LPD block.
-		#(OFFSET, MASK, VALUE)      (0XFF5E023C, 0x00000140U ,0x00000000U)  */
-    mask_write 0XFF5E023C 0x00000140 0x00000000
 		# : PUTTING DP IN RESET
 		# Register : RST_FPD_TOP @ 0XFD1A0100</p>
 
@@ -14942,191 +14244,6 @@ set psu_resetout_init_data {
 		# Control PHY Power down
 		#(OFFSET, MASK, VALUE)      (0XFD4A0238, 0x0000000FU ,0x00000000U)  */
     mask_write 0XFD4A0238 0x0000000F 0x00000000
-		# : USB0 GFLADJ
-		# Register : GUSB2PHYCFG @ 0XFE20C200</p>
-
-		# USB 2.0 Turnaround Time (USBTrdTim) Sets the turnaround time in PHY cloc
-    # ks. Specifies the response time for a MAC request to the Packet FIFO Con
-    # troller (PFC) to fetch data from the DFIFO (SPRAM). The following are th
-    # e required values for the minimum SoC bus frequency of 60 MHz. USB turna
-    # round time is a critical certification criteria when using long cables a
-    # nd five hub levels. The required values for this field: - 4'h5: When the
-    #  MAC interface is 16-bit UTMI+. - 4'h9: When the MAC interface is 8-bit
-    # UTMI+/ULPI. If SoC bus clock is less than 60 MHz, and USB turnaround tim
-    # e is not critical, this field can be set to a larger value. Note: This f
-    # ield is valid only in device mode.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_USBTRDTIM                                           0x9
-
-		# Transceiver Delay: Enables a delay between the assertion of the UTMI/ULP
-    # I Transceiver Select signal (for HS) and the assertion of the TxValid si
-    # gnal during a HS Chirp. When this bit is set to 1, a delay (of approxima
-    # tely 2.5 us) is introduced from the time when the Transceiver Select is
-    # set to 2'b00 (HS) to the time the TxValid is driven to 0 for sending the
-    #  chirp-K. This delay is required for some UTMI/ULPI PHYs. Note: - If you
-    #  enable the hibernation feature when the device core comes out of power-
-    # off, you must re-initialize this bit with the appropriate value because
-    # the core does not save and restore this bit value during hibernation. -
-    # This bit is valid only in device mode.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_XCVRDLY                                             0x0
-
-		# Enable utmi_sleep_n and utmi_l1_suspend_n (EnblSlpM) The application use
-    # s this bit to control utmi_sleep_n and utmi_l1_suspend_n assertion to th
-    # e PHY in the L1 state. - 1'b0: utmi_sleep_n and utmi_l1_suspend_n assert
-    # ion from the core is not transferred to the external PHY. - 1'b1: utmi_s
-    # leep_n and utmi_l1_suspend_n assertion from the core is transferred to t
-    # he external PHY. Note: This bit must be set high for Port0 if PHY is use
-    # d. Note: In Device mode - Before issuing any device endpoint command whe
-    # n operating in 2.0 speeds, disable this bit and enable it after the comm
-    # and completes. Without disabling this bit, if a command is issued when t
-    # he device is in L1 state and if mac2_clk (utmi_clk/ulpi_clk) is gated of
-    # f, the command will not get completed.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_ENBLSLPM                                            0x0
-
-		# USB 2.0 High-Speed PHY or USB 1.1 Full-Speed Serial Transceiver Select T
-    # he application uses this bit to select a high-speed PHY or a full-speed
-    # transceiver. - 1'b0: USB 2.0 high-speed UTMI+ or ULPI PHY. This bit is a
-    # lways 0, with Write Only access. - 1'b1: USB 1.1 full-speed serial trans
-    # ceiver. This bit is always 1, with Write Only access. If both interface
-    # types are selected in coreConsultant (that is, parameters' values are no
-    # t zero), the application uses this bit to select the active interface is
-    #  active, with Read-Write bit access. Note: USB 1.1 full-serial transceiv
-    # er is not supported. This bit always reads as 1'b0.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_PHYSEL                                              0x0
-
-		# Suspend USB2.0 HS/FS/LS PHY (SusPHY) When set, USB2.0 PHY enters Suspend
-    #  mode if Suspend conditions are valid. For DRD/OTG configurations, it is
-    #  recommended that this bit is set to 0 during coreConsultant configurati
-    # on. If it is set to 1, then the application must clear this bit after po
-    # wer-on reset. Application needs to set it to 1 after the core initializa
-    # tion completes. For all other configurations, this bit can be set to 1 d
-    # uring core configuration. Note: - In host mode, on reset, this bit is se
-    # t to 1. Software can override this bit after reset. - In device mode, be
-    # fore issuing any device endpoint command when operating in 2.0 speeds, d
-    # isable this bit and enable it after the command completes. If you issue
-    # a command without disabling this bit when the device is in L2 state and
-    # if mac2_clk (utmi_clk/ulpi_clk) is gated off, the command will not get c
-    # ompleted.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_SUSPENDUSB20                                        0x1
-
-		# Full-Speed Serial Interface Select (FSIntf) The application uses this bi
-    # t to select a unidirectional or bidirectional USB 1.1 full-speed serial
-    # transceiver interface. - 1'b0: 6-pin unidirectional full-speed serial in
-    # terface. This bit is set to 0 with Read Only access. - 1'b1: 3-pin bidir
-    # ectional full-speed serial interface. This bit is set to 0 with Read Onl
-    # y access. Note: USB 1.1 full-speed serial interface is not supported. Th
-    # is bit always reads as 1'b0.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_FSINTF                                              0x0
-
-		# ULPI or UTMI+ Select (ULPI_UTMI_Sel) The application uses this bit to se
-    # lect a UTMI+ or ULPI Interface. - 1'b0: UTMI+ Interface - 1'b1: ULPI Int
-    # erface This bit is writable only if UTMI+ and ULPI is specified for High
-    # -Speed PHY Interface(s) in coreConsultant configuration (DWC_USB3_HSPHY_
-    # INTERFACE = 3). Otherwise, this bit is read-only and the value depends o
-    # n the interface selected through DWC_USB3_HSPHY_INTERFACE.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_ULPI_UTMI_SEL                                       0x1
-
-		# PHY Interface (PHYIf) If UTMI+ is selected, the application uses this bi
-    # t to configure the core to support a UTMI+ PHY with an 8- or 16-bit inte
-    # rface. - 1'b0: 8 bits - 1'b1: 16 bits ULPI Mode: 1'b0 Note: - All the en
-    # abled 2.0 ports must have the same clock frequency as Port0 clock freque
-    # ncy (utmi_clk[0]). - The UTMI 8-bit and 16-bit modes cannot be used toge
-    # ther for different ports at the same time (that is, all the ports must b
-    # e in 8-bit mode, or all of them must be in 16-bit mode, at a time). - If
-    #  any of the USB 2.0 ports is selected as ULPI port for operation, then a
-    # ll the USB 2.0 ports must be operating at 60 MHz.
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_PHYIF                                               0x0
-
-		# HS/FS Timeout Calibration (TOutCal) The number of PHY clocks, as indicat
-    # ed by the application in this field, is multiplied by a bit-time factor;
-    #  this factor is added to the high-speed/full-speed interpacket timeout d
-    # uration in the core to account for additional delays introduced by the P
-    # HY. This may be required, since the delay introduced by the PHY in gener
-    # ating the linestate condition may vary among PHYs. The USB standard time
-    # out value for high-speed operation is 736 to 816 (inclusive) bit times.
-    # The USB standard timeout value for full-speed operation is 16 to 18 (inc
-    # lusive) bit times. The application must program this field based on the
-    # speed of connection. The number of bit times added per PHY clock are: Hi
-    # gh-speed operation: - One 30-MHz PHY clock = 16 bit times - One 60-MHz P
-    # HY clock = 8 bit times Full-speed operation: - One 30-MHz PHY clock = 0.
-    # 4 bit times - One 60-MHz PHY clock = 0.2 bit times - One 48-MHz PHY cloc
-    # k = 0.25 bit times
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_TOUTCAL                                             0x7
-
-		# ULPI External VBUS Drive (ULPIExtVbusDrv) Selects supply source to drive
-    #  5V on VBUS, in the ULPI PHY. - 1'b0: PHY drives VBUS with internal char
-    # ge pump (default). - 1'b1: PHY drives VBUS with an external supply. (Onl
-    # y when RTL parameter DWC_USB3_HSPHY_INTERFACE = 2 or 3)
-		# PSU_USB3_0_XHCI_GUSB2PHYCFG_ULPIEXTVBUSDRV                                      0x1
-
-		# Global USB2 PHY Configuration Register The application must program this
-    #  register before starting any transactions on either the SoC bus or the
-    # USB. In Device-only configurations, only one register is needed. In Host
-    #  mode, per-port registers are implemented.
-		#(OFFSET, MASK, VALUE)      (0XFE20C200, 0x00023FFFU ,0x00022457U)  */
-    mask_write 0XFE20C200 0x00023FFF 0x00022457
-		# Register : GFLADJ @ 0XFE20C630</p>
-
-		# This field indicates the frame length adjustment to be applied when SOF/
-    # ITP counter is running on the ref_clk. This register value is used to ad
-    # just the ITP interval when GCTL[SOFITPSYNC] is set to '1'; SOF and ITP i
-    # nterval when GLADJ.GFLADJ_REFCLK_LPM_SEL is set to '1'. This field must
-    # be programmed to a non-zero value only if GFLADJ_REFCLK_LPM_SEL is set t
-    # o '1' or GCTL.SOFITPSYNC is set to '1'. The value is derived as follows:
-    #  FLADJ_REF_CLK_FLADJ=((125000/ref_clk_period_integer)-(125000/ref_clk_pe
-    # riod)) * ref_clk_period where - the ref_clk_period_integer is the intege
-    # r value of the ref_clk period got by truncating the decimal (fractional)
-    #  value that is programmed in the GUCTL.REF_CLK_PERIOD field. - the ref_c
-    # lk_period is the ref_clk period including the fractional value. Examples
-    # : If the ref_clk is 24 MHz then - GUCTL.REF_CLK_PERIOD = 41 - GFLADJ.GLA
-    # DJ_REFCLK_FLADJ = ((125000/41)-(125000/41.6666))*41.6666 = 2032 (ignorin
-    # g the fractional value) If the ref_clk is 48 MHz then - GUCTL.REF_CLK_PE
-    # RIOD = 20 - GFLADJ.GLADJ_REFCLK_FLADJ = ((125000/20)-(125000/20.8333))*2
-    # 0.8333 = 5208 (ignoring the fractional value)
-		# PSU_USB3_0_XHCI_GFLADJ_GFLADJ_REFCLK_FLADJ                                      0x0
-
-		# Global Frame Length Adjustment Register This register provides options f
-    # or the software to control the core behavior with respect to SOF (Start
-    # of Frame) and ITP (Isochronous Timestamp Packet) timers and frame timer
-    # functionality. It provides an option to override the fladj_30mhz_reg sid
-    # eband signal. In addition, it enables running SOF or ITP frame timer cou
-    # nters completely from the ref_clk. This facilitates hardware LPM in host
-    #  mode with the SOF or ITP counters being run from the ref_clk signal.
-		#(OFFSET, MASK, VALUE)      (0XFE20C630, 0x003FFF00U ,0x00000000U)  */
-    mask_write 0XFE20C630 0x003FFF00 0x00000000
-		# Register : GUCTL1 @ 0XFE20C11C</p>
-
-		# When this bit is set to '0', termsel, xcvrsel will become 0 during end o
-    # f resume while the opmode will become 0 once controller completes end of
-    #  resume and enters U0 state (2 separate commandswill be issued). When th
-    # is bit is set to '1', all the termsel, xcvrsel, opmode becomes 0 during
-    # end of resume itself (only 1 command will be issued)
-		# PSU_USB3_0_XHCI_GUCTL1_RESUME_TERMSEL_XCVRSEL_UNIFY                             0x1
-
-		# Reserved
-		# PSU_USB3_0_XHCI_GUCTL1_RESERVED_9                                               0x1
-
-		# Global User Control Register 1
-		#(OFFSET, MASK, VALUE)      (0XFE20C11C, 0x00000600U ,0x00000600U)  */
-    mask_write 0XFE20C11C 0x00000600 0x00000600
-		# Register : GUCTL @ 0XFE20C12C</p>
-
-		# Host IN Auto Retry (USBHstInAutoRetryEn) When set, this field enables th
-    # e Auto Retry feature. For IN transfers (non-isochronous) that encounter
-    # data packets with CRC errors or internal overrun scenarios, the auto ret
-    # ry feature causes the Host core to reply to the device with a non-termin
-    # ating retry ACK (that is, an ACK transaction packet with Retry = 1 and N
-    # umP != 0). If the Auto Retry feature is disabled (default), the core wil
-    # l respond with a terminating retry ACK (that is, an ACK transaction pack
-    # et with Retry = 1 and NumP = 0). - 1'b0: Auto Retry Disabled - 1'b1: Aut
-    # o Retry Enabled Note: This bit is also applicable to the device mode.
-		# PSU_USB3_0_XHCI_GUCTL_USBHSTINAUTORETRYEN                                       0x1
-
-		# Global User Control Register: This register provides a few options for t
-    # he software to control the core behavior in the Host mode. Most of the o
-    # ptions are used to improve host inter-operability with different devices
-    # .
-		#(OFFSET, MASK, VALUE)      (0XFE20C12C, 0x00004000U ,0x00004000U)  */
-    mask_write 0XFE20C12C 0x00004000 0x00004000
 		# : UPDATING TWO PCIE REGISTERS DEFAULT VALUES, AS THESE REGISTERS HAVE INCORRECT RESET VALUES IN SILICON.
 		# Register : ATTR_25 @ 0XFD480064</p>
 
@@ -15138,32 +14255,11 @@ set psu_resetout_init_data {
 		# ATTR_25
 		#(OFFSET, MASK, VALUE)      (0XFD480064, 0x00000200U ,0x00000200U)  */
     mask_write 0XFD480064 0x00000200 0x00000200
-		# : CHECK PLL LOCK FOR LANE0
-		# Register : L0_PLL_STATUS_READ_1 @ 0XFD4023E4</p>
-
-		# Status Read value of PLL Lock
-		# PSU_SERDES_L0_PLL_STATUS_READ_1_PLL_LOCK_STATUS_READ                            1
-    mask_poll 0XFD4023E4 0x00000010
 		# : SATA AHCI VENDOR SETTING
 }
 
 set psu_resetin_init_data {
 		# : PUTTING SERDES PERIPHERAL IN RESET
-		# : PUTTING USB0 IN RESET
-		# Register : RST_LPD_TOP @ 0XFF5E023C</p>
-
-		# USB 0 reset for control registers
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_APB_RESET                                          0X1
-
-		# USB 0 sleep circuit reset
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_HIBERRESET                                         0X1
-
-		# USB 0 reset
-		# PSU_CRL_APB_RST_LPD_TOP_USB0_CORERESET                                          0X1
-
-		# Software control register for the LPD block.
-		#(OFFSET, MASK, VALUE)      (0XFF5E023C, 0x00000540U ,0x00000540U)  */
-    mask_write 0XFF5E023C 0x00000540 0x00000540
 		# : PUTTING DP IN RESET
 		# Register : DP_TX_PHY_POWER_DOWN @ 0XFD4A0238</p>
 
@@ -15255,40 +14351,16 @@ set psu_afi_config {
 		#(OFFSET, MASK, VALUE)      (0XFF5E023C, 0x00080000U ,0x00000000U)  */
     mask_write 0XFF5E023C 0x00080000 0x00000000
 		# : AFIFM INTERFACE WIDTH
-		# Register : afi_fs @ 0XFD615000</p>
+		# Register : afi_fs @ 0XFF419000</p>
 
 		# Select the 32/64/128-bit data width selection for the Slave 0 00: 32-bit
     #  AXI data width (default) 01: 64-bit AXI data width 10: 128-bit AXI data
     #  width 11: reserved
-		# PSU_FPD_SLCR_AFI_FS_DW_SS0_SEL                                                  0x2
+		# PSU_LPD_SLCR_AFI_FS_DW_SS2_SEL                                                  0x0
 
-		# Select the 32/64/128-bit data width selection for the Slave 1 00: 32-bit
-    #  AXI data width (default) 01: 64-bit AXI data width 10: 128-bit AXI data
-    #  width 11: reserved
-		# PSU_FPD_SLCR_AFI_FS_DW_SS1_SEL                                                  0x2
-
-		# afi fs SLCR control register. This register is static and should not be
-    # modified during operation.
-		#(OFFSET, MASK, VALUE)      (0XFD615000, 0x00000F00U ,0x00000A00U)  */
-    mask_write 0XFD615000 0x00000F00 0x00000A00
-		# Register : AFIFM_RDCTRL @ 0XFD360000</p>
-
-		# Configures the Read Channel Fabric interface width. 2'b11 : Reserved 2'b
-    # 10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
-		# PSU_AFIFM0_AFIFM_RDCTRL_FABRIC_WIDTH                                            0x0
-
-		# Read Channel Control Register
-		#(OFFSET, MASK, VALUE)      (0XFD360000, 0x00000003U ,0x00000000U)  */
-    mask_write 0XFD360000 0x00000003 0x00000000
-		# Register : AFIFM_WRCTRL @ 0XFD360014</p>
-
-		# Configures the Write Channel Fabric interface width. 2'b11 : Reserved 2'
-    # b10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
-		# PSU_AFIFM0_AFIFM_WRCTRL_FABRIC_WIDTH                                            0x0
-
-		# Write Channel Control Register
-		#(OFFSET, MASK, VALUE)      (0XFD360014, 0x00000003U ,0x00000000U)  */
-    mask_write 0XFD360014 0x00000003 0x00000000
+		# afi fs SLCR control register. Do not change the bits durin
+		#(OFFSET, MASK, VALUE)      (0XFF419000, 0x00000300U ,0x00000000U)  */
+    mask_write 0XFF419000 0x00000300 0x00000000
 }
 
 set psu_ps_pl_reset_config_data {
