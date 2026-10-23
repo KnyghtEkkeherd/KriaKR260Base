@@ -56,7 +56,13 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param power.BramSDPPropagationFix 1
+set_param power.enableLutRouteBelPower 1
+set_param power.enableCarry8RouteBelPower 1
+set_param power.enableUnconnectedCarry8PinPower 1
 set_param general.usePosixSpawnForFork 1
+set_param bd.open.in_stealth_mode 1
+set_param chipscope.maxJobs 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xck26-sfvc784-2LV-c
 
@@ -91,6 +97,7 @@ set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_smc_0/bd_0/ip/ip_0/bd_21aa_sc_ul_0_cdc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_smc_0/ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_smc_0/smartconnect.xdc]
+set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/kr_bd_ooc.xdc]
 
 OPTRACE "Adding files" END { }
@@ -102,6 +109,9 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
+read_xdc /home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc
+set_property used_in_implementation false [get_files /home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc]
+
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1

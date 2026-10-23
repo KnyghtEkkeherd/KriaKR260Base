@@ -150,7 +150,7 @@ ARCHITECTURE kr_bd_axi_intc_0_0_arch OF kr_bd_axi_intc_0_0 IS
   ATTRIBUTE X_INTERFACE_PARAMETER : STRING;
   ATTRIBUTE X_INTERFACE_INFO OF intr: SIGNAL IS "xilinx.com:signal:interrupt:1.0 interrupt_input INTERRUPT";
   ATTRIBUTE X_INTERFACE_MODE OF intr: SIGNAL IS "slave interrupt_input";
-  ATTRIBUTE X_INTERFACE_PARAMETER OF intr: SIGNAL IS "XIL_INTERFACENAME interrupt_input, SENSITIVITY EDGE_RISING, PortWidth 1";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF intr: SIGNAL IS "XIL_INTERFACENAME interrupt_input, SENSITIVITY LEVEL_HIGH, PortWidth 1";
   ATTRIBUTE X_INTERFACE_INFO OF irq: SIGNAL IS "xilinx.com:signal:interrupt:1.0 interrupt_irq INTERRUPT";
   ATTRIBUTE X_INTERFACE_MODE OF irq: SIGNAL IS "master interrupt_irq";
   ATTRIBUTE X_INTERFACE_PARAMETER OF irq: SIGNAL IS "XIL_INTERFACENAME interrupt_irq, SENSITIVITY LEVEL_HIGH, PortWidth 1";
@@ -189,7 +189,7 @@ BEGIN
       C_S_AXI_DATA_WIDTH => 32,
       C_NUM_INTR_INPUTS => 1,
       C_NUM_SW_INTR => 0,
-      C_KIND_OF_INTR => X"ffffffff",
+      C_KIND_OF_INTR => X"fffffffe",
       C_KIND_OF_EDGE => X"ffffffff",
       C_KIND_OF_LVL => X"ffffffff",
       C_ASYNC_INTR => X"FFFFFFFF",

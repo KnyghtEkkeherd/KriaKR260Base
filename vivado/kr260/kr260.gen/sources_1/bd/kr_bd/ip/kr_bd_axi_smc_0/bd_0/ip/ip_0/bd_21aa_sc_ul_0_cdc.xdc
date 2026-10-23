@@ -30,3 +30,54 @@
 #  set_false_path -quiet -to [get_pins -filter REF_PIN_NAME=~*D -of_objects [get_cells -hierarchical -filter {NAME =~ *swbd_psr/*syncstages_ff_reg[0]}]]
 #  create_waiver -type CDC -id {CDC-11} -user "axi_switch" -desc "AXI Switch resets contain known-good CDC paths" -tags "1171415" -scope -internal \
 #      -to [get_pins -quiet -filter REF_PIN_NAME=~*D -of_objects [get_cells -hierarchical -filter {NAME =~ *swbd_psr/*syncstages_ff_reg[0]}]]
+      set_false_path -quiet -to [get_pins -filter REF_PIN_NAME=~*D -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_psr*/*syncstages_ff_reg[0]}]]
+      create_waiver -type CDC -id {CDC-11} -user "axi_switch" -desc "AXI Switch resets contain known-good CDC paths" -tags "1171415" -scope -internal \
+          -to [get_pins -quiet -filter REF_PIN_NAME=~*D -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_psr*/*syncstages_ff_reg[0]}]]
+
+      create_waiver -type CDC -id {CDC-11} -user "axi_switch" -desc "AXI Switch resets contain known-good CDC paths" -tags "1171415" -scope -internal \
+          -to [get_pins -quiet -filter REF_PIN_NAME=~*D -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].mi*.m_cdc_inst/*syncstages_ff_reg*}]]
+      create_waiver -type CDC -id {CDC-7} -user "axi_switch" -desc "AXI Switch resets contain known-good CDC paths" -tags "1171415" -scope -internal \
+          -to [get_pins -quiet -filter REF_PIN_NAME=~*CLR -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].mi*.m_cdc_inst*}]]	  
+  
+      create_waiver -type CDC -id {CDC-2} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+          -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].mi_cdc*/gen_sync_conv*}]]
+  
+      create_waiver -type CDC -id {CDC-5} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+          -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].mi_cdc*/gen_sync_conv*}]]
+
+    
+#      
+#        create_waiver -type CDC -id {CDC-1} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-1} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+#        create_waiver -type CDC -id {CDC-2} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-2} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+#        create_waiver -type CDC -id {CDC-4} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-4} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+#        create_waiver -type CDC -id {CDC-10} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-10} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+#        create_waiver -type CDC -id {CDC-11} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-11} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+#        create_waiver -type CDC -id {CDC-13} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -to [get_pins -quiet -filter {REF_PIN_NAME=~*D || REF_PIN_NAME=~*CE} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#        create_waiver -type CDC -id {CDC-13} -user "axi_switch" -desc "AXI Switch nodes contain known-good CDC paths" -tags "1166090" -scope -internal \
+#        -from [get_pins -quiet -filter {REF_PIN_NAME=~*C} -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].m_*_node/inst_mi_handler/*}]]
+#      
+
+	# Addign false path constraint for asynchronous clear using aresetn
+      set_false_path -quiet -to [get_pins -filter REF_PIN_NAME=~*CLR -of_objects [get_cells -hierarchical -filter {NAME =~ *M_AXI[1].mi*.m_cdc_inst/*_reg}]]
+

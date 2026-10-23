@@ -2,10 +2,10 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
--- Date        : Thu Sep 24 08:52:46 2026
+-- Date        : Fri Oct 23 18:38:33 2026
 -- Host        : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_intc_0_0/kr_bd_axi_intc_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
+--               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ kr_bd_axi_intc_0_0_sim_netlist.vhdl
 -- Design      : kr_bd_axi_intc_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -15,7 +15,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0_address_decoder is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_address_decoder is
   port (
     p_16_in : out STD_LOGIC;
     \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]_0\ : out STD_LOGIC;
@@ -53,11 +53,9 @@ entity kr_bd_axi_intc_0_0_address_decoder is
     mer : in STD_LOGIC_VECTOR ( 0 to 0 );
     Bus_RNW_reg_reg_2 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of kr_bd_axi_intc_0_0_address_decoder : entity is "address_decoder";
-end kr_bd_axi_intc_0_0_address_decoder;
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_address_decoder;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0_address_decoder is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_address_decoder is
   signal Bus_RNW_reg_i_1_n_0 : STD_LOGIC;
   signal \^bus_rnw_reg_reg_0\ : STD_LOGIC;
   signal \^gen_bkend_ce_registers[0].ce_out_i_reg[0]_0\ : STD_LOGIC;
@@ -828,10 +826,10 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0_intc_core is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_intc_core is
   port (
-    s_axi_aresetn_0 : out STD_LOGIC;
     ivr : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_aresetn_0 : out STD_LOGIC;
     ipr : out STD_LOGIC_VECTOR ( 0 to 0 );
     p_0_in : out STD_LOGIC;
     isr : out STD_LOGIC_VECTOR ( 0 to 0 );
@@ -852,16 +850,13 @@ entity kr_bd_axi_intc_0_0_intc_core is
     intr : in STD_LOGIC_VECTOR ( 0 to 0 );
     p_16_in : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of kr_bd_axi_intc_0_0_intc_core : entity is "intc_core";
-end kr_bd_axi_intc_0_0_intc_core;
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_intc_core;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0_intc_core is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_intc_core is
   signal \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\ : STD_LOGIC_VECTOR ( 0 to 1 );
   attribute async_reg : string;
   attribute async_reg of \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\ : signal is "true";
-  signal \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\ : STD_LOGIC;
-  signal \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\ : STD_LOGIC;
+  signal \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\ : STD_LOGIC;
   signal \IPR_GEN.ipr[0]_i_1_n_0\ : STD_LOGIC;
   signal \IRQ_LEVEL_GEN.IRQ_LEVEL_NORMAL_ON_AXI_CLK_GEN.Irq_i_1_n_0\ : STD_LOGIC;
   signal \IVR_GEN.ivr[0]_i_1_n_0\ : STD_LOGIC;
@@ -925,31 +920,22 @@ begin
       Q => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
       R => '0'
     );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1\: unisim.vcomponents.LUT3
+\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"F4"
+      INIT => X"E"
     )
         port map (
-      I0 => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\,
-      I1 => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
-      I2 => hw_intr(0),
-      O => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\
+      I0 => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
+      I1 => hw_intr(0),
+      O => \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\
     );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr_reg[0]\: unisim.vcomponents.FDRE
+\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\,
+      D => \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\,
       Q => hw_intr(0),
       R => \REG_GEN[0].IAR_NORMAL_MODE_GEN.iar[0]_i_1_n_0\
-    );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1_reg\: unisim.vcomponents.FDRE
-     port map (
-      C => s_axi_aclk,
-      CE => '1',
-      D => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
-      Q => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\,
-      R => \^s_axi_aresetn_0\
     );
 \IPR_GEN.ipr[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -1108,7 +1094,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0_slave_attachment is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_slave_attachment is
   port (
     p_16_in : out STD_LOGIC;
     \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\ : out STD_LOGIC;
@@ -1153,11 +1139,9 @@ entity kr_bd_axi_intc_0_0_slave_attachment is
     s_axi_araddr : in STD_LOGIC_VECTOR ( 6 downto 0 );
     s_axi_awaddr : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of kr_bd_axi_intc_0_0_slave_attachment : entity is "slave_attachment";
-end kr_bd_axi_intc_0_0_slave_attachment;
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_slave_attachment;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0_slave_attachment is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_slave_attachment is
   signal \FSM_onehot_state[0]_i_1_n_0\ : STD_LOGIC;
   signal \FSM_onehot_state[1]_i_1_n_0\ : STD_LOGIC;
   signal \FSM_onehot_state[2]_i_1_n_0\ : STD_LOGIC;
@@ -1421,7 +1405,7 @@ begin
       Q => \INCLUDE_DPHASE_TIMER.dpto_cnt_reg\(3),
       R => clear
     );
-I_DECODER: entity work.kr_bd_axi_intc_0_0_address_decoder
+I_DECODER: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_address_decoder
      port map (
       Bus_RNW_reg_reg_0 => Bus_RNW_reg_reg,
       Bus_RNW_reg_reg_1 => Bus_RNW_reg_reg_0,
@@ -1918,7 +1902,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0_axi_lite_ipif is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_lite_ipif is
   port (
     p_16_in : out STD_LOGIC;
     p_18_in : out STD_LOGIC;
@@ -1963,17 +1947,15 @@ entity kr_bd_axi_intc_0_0_axi_lite_ipif is
     s_axi_araddr : in STD_LOGIC_VECTOR ( 6 downto 0 );
     s_axi_awaddr : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of kr_bd_axi_intc_0_0_axi_lite_ipif : entity is "axi_lite_ipif";
-end kr_bd_axi_intc_0_0_axi_lite_ipif;
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_lite_ipif;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0_axi_lite_ipif is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_lite_ipif is
   signal s_axi_wdata_0_sn_1 : STD_LOGIC;
   signal s_axi_wdata_1_sn_1 : STD_LOGIC;
 begin
   s_axi_wdata_0_sp_1 <= s_axi_wdata_0_sn_1;
   s_axi_wdata_1_sp_1 <= s_axi_wdata_1_sn_1;
-I_SLAVE_ATTACHMENT: entity work.kr_bd_axi_intc_0_0_slave_attachment
+I_SLAVE_ATTACHMENT: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_slave_attachment
      port map (
       Bus_RNW_reg_reg => Bus_RNW_reg,
       Bus_RNW_reg_reg_0 => Bus_RNW_reg_reg,
@@ -2023,7 +2005,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0_axi_intc is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc is
   port (
     s_axi_aclk : in STD_LOGIC;
     s_axi_aresetn : in STD_LOGIC;
@@ -2055,80 +2037,78 @@ entity kr_bd_axi_intc_0_0_axi_intc is
     processor_ack_out : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute C_ADDR_WIDTH : integer;
-  attribute C_ADDR_WIDTH of kr_bd_axi_intc_0_0_axi_intc : entity is 32;
+  attribute C_ADDR_WIDTH of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 32;
   attribute C_ASYNC_INTR : string;
-  attribute C_ASYNC_INTR of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
+  attribute C_ASYNC_INTR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "32'b11111111111111111111111111111111";
   attribute C_CASCADE_MASTER : integer;
-  attribute C_CASCADE_MASTER of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_CASCADE_MASTER of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_DISABLE_SYNCHRONIZERS : integer;
-  attribute C_DISABLE_SYNCHRONIZERS of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_DISABLE_SYNCHRONIZERS of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_ENABLE_ASYNC : integer;
-  attribute C_ENABLE_ASYNC of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_ENABLE_ASYNC of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_EN_CASCADE_MODE : integer;
-  attribute C_EN_CASCADE_MODE of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_EN_CASCADE_MODE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_FAMILY : string;
-  attribute C_FAMILY of kr_bd_axi_intc_0_0_axi_intc : entity is "zynquplus";
+  attribute C_FAMILY of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "zynquplus";
   attribute C_HAS_CIE : integer;
-  attribute C_HAS_CIE of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_HAS_CIE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_HAS_FAST : integer;
-  attribute C_HAS_FAST of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_HAS_FAST of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_HAS_ILR : integer;
-  attribute C_HAS_ILR of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_HAS_ILR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_HAS_IPR : integer;
-  attribute C_HAS_IPR of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_HAS_IPR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_HAS_IVR : integer;
-  attribute C_HAS_IVR of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_HAS_IVR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_HAS_SIE : integer;
-  attribute C_HAS_SIE of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_HAS_SIE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_INSTANCE : string;
-  attribute C_INSTANCE of kr_bd_axi_intc_0_0_axi_intc : entity is "kr_bd_axi_intc_0_0";
+  attribute C_INSTANCE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "kr_bd_axi_intc_0_0";
   attribute C_IRQ_ACTIVE : string;
-  attribute C_IRQ_ACTIVE of kr_bd_axi_intc_0_0_axi_intc : entity is "1'b1";
+  attribute C_IRQ_ACTIVE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "1'b1";
   attribute C_IRQ_IS_LEVEL : integer;
-  attribute C_IRQ_IS_LEVEL of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_IRQ_IS_LEVEL of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_IVAR_RESET_VALUE : string;
-  attribute C_IVAR_RESET_VALUE of kr_bd_axi_intc_0_0_axi_intc : entity is "64'b0000000000000000000000000000000000000000000000000000000000010000";
+  attribute C_IVAR_RESET_VALUE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "64'b0000000000000000000000000000000000000000000000000000000000010000";
   attribute C_KIND_OF_EDGE : string;
-  attribute C_KIND_OF_EDGE of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_EDGE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "32'b11111111111111111111111111111111";
   attribute C_KIND_OF_INTR : string;
-  attribute C_KIND_OF_INTR of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_INTR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "32'b11111111111111111111111111111110";
   attribute C_KIND_OF_LVL : string;
-  attribute C_KIND_OF_LVL of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_LVL of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "32'b11111111111111111111111111111111";
   attribute C_MB_CLK_NOT_CONNECTED : integer;
-  attribute C_MB_CLK_NOT_CONNECTED of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_MB_CLK_NOT_CONNECTED of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_NUM_INTR_INPUTS : integer;
-  attribute C_NUM_INTR_INPUTS of kr_bd_axi_intc_0_0_axi_intc : entity is 1;
+  attribute C_NUM_INTR_INPUTS of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 1;
   attribute C_NUM_SW_INTR : integer;
-  attribute C_NUM_SW_INTR of kr_bd_axi_intc_0_0_axi_intc : entity is 0;
+  attribute C_NUM_SW_INTR of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 0;
   attribute C_NUM_SYNC_FF : integer;
-  attribute C_NUM_SYNC_FF of kr_bd_axi_intc_0_0_axi_intc : entity is 2;
+  attribute C_NUM_SYNC_FF of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 2;
   attribute C_S_AXI_ADDR_WIDTH : integer;
-  attribute C_S_AXI_ADDR_WIDTH of kr_bd_axi_intc_0_0_axi_intc : entity is 9;
+  attribute C_S_AXI_ADDR_WIDTH of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 9;
   attribute C_S_AXI_DATA_WIDTH : integer;
-  attribute C_S_AXI_DATA_WIDTH of kr_bd_axi_intc_0_0_axi_intc : entity is 32;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of kr_bd_axi_intc_0_0_axi_intc : entity is "axi_intc";
+  attribute C_S_AXI_DATA_WIDTH of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is 32;
   attribute hdl : string;
-  attribute hdl of kr_bd_axi_intc_0_0_axi_intc : entity is "VHDL";
+  attribute hdl of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "VHDL";
   attribute imp_netlist : string;
-  attribute imp_netlist of kr_bd_axi_intc_0_0_axi_intc : entity is "TRUE";
+  attribute imp_netlist of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "TRUE";
   attribute ip_group : string;
-  attribute ip_group of kr_bd_axi_intc_0_0_axi_intc : entity is "LOGICORE";
+  attribute ip_group of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "LOGICORE";
   attribute iptype : string;
-  attribute iptype of kr_bd_axi_intc_0_0_axi_intc : entity is "PERIPHERAL";
+  attribute iptype of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "PERIPHERAL";
   attribute run_ngcbuild : string;
-  attribute run_ngcbuild of kr_bd_axi_intc_0_0_axi_intc : entity is "TRUE";
+  attribute run_ngcbuild of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "TRUE";
   attribute style : string;
-  attribute style of kr_bd_axi_intc_0_0_axi_intc : entity is "HDL";
-end kr_bd_axi_intc_0_0_axi_intc;
+  attribute style of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc : entity is "HDL";
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0_axi_intc is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc is
   signal \<const0>\ : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_14 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_15 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_16 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_6 : STD_LOGIC;
-  signal INTC_CORE_I_n_0 : STD_LOGIC;
+  signal INTC_CORE_I_n_1 : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/Bus_RNW_reg\ : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/p_16_in\ : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\ : STD_LOGIC;
@@ -2229,7 +2209,7 @@ begin
   s_axi_rresp(1) <= \^s_axi_rresp\(1);
   s_axi_rresp(0) <= \<const0>\;
   s_axi_wready <= \^s_axi_awready\;
-AXI_LITE_IPIF_I: entity work.kr_bd_axi_intc_0_0_axi_lite_ipif
+AXI_LITE_IPIF_I: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_lite_ipif
      port map (
       Bus_RNW_reg => \I_SLAVE_ATTACHMENT/I_DECODER/Bus_RNW_reg\,
       Bus_RNW_reg_reg => AXI_LITE_IPIF_I_n_6,
@@ -2252,7 +2232,7 @@ AXI_LITE_IPIF_I: entity work.kr_bd_axi_intc_0_0_axi_lite_ipif
       p_0_in => p_0_in,
       p_16_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_16_in\,
       p_18_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\,
-      rst_reg => INTC_CORE_I_n_0,
+      rst_reg => INTC_CORE_I_n_1,
       s_axi_aclk => s_axi_aclk,
       s_axi_araddr(6 downto 0) => s_axi_araddr(8 downto 2),
       s_axi_aresetn => s_axi_aresetn,
@@ -2279,7 +2259,7 @@ GND: unisim.vcomponents.GND
      port map (
       G => \<const0>\
     );
-INTC_CORE_I: entity work.kr_bd_axi_intc_0_0_intc_core
+INTC_CORE_I: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_intc_core
      port map (
       Bus_RNW_reg => \I_SLAVE_ATTACHMENT/I_DECODER/Bus_RNW_reg\,
       \CIE_GEN.CIE_BIT_GEN[0].cie_reg[0]_0\ => AXI_LITE_IPIF_I_n_16,
@@ -2299,7 +2279,7 @@ INTC_CORE_I: entity work.kr_bd_axi_intc_0_0_intc_core
       p_18_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\,
       s_axi_aclk => s_axi_aclk,
       s_axi_aresetn => s_axi_aresetn,
-      s_axi_aresetn_0 => INTC_CORE_I_n_0,
+      s_axi_aresetn_0 => INTC_CORE_I_n_1,
       s_axi_wdata(0) => s_axi_wdata(0),
       sie(0) => sie(0)
     );
@@ -2309,7 +2289,7 @@ ip2bus_rdack_int_d1_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => Or128_vec2stdlogic19_out,
       Q => ip2bus_rdack_int_d1,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_rdack_reg: unisim.vcomponents.FDRE
      port map (
@@ -2317,7 +2297,7 @@ ip2bus_rdack_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => ip2bus_rdack_prev2,
       Q => ip2bus_rdack,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_wrack_int_d1_reg: unisim.vcomponents.FDRE
      port map (
@@ -2325,7 +2305,7 @@ ip2bus_wrack_int_d1_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => Or128_vec2stdlogic,
       Q => ip2bus_wrack_int_d1,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_wrack_reg: unisim.vcomponents.FDRE
      port map (
@@ -2333,14 +2313,14 @@ ip2bus_wrack_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => ip2bus_wrack_prev2,
       Q => ip2bus_wrack,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity kr_bd_axi_intc_0_0 is
+entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix is
   port (
     s_axi_aclk : in STD_LOGIC;
     s_axi_aresetn : in STD_LOGIC;
@@ -2365,16 +2345,16 @@ entity kr_bd_axi_intc_0_0 is
     irq : out STD_LOGIC
   );
   attribute NotValidForBitStream : boolean;
-  attribute NotValidForBitStream of kr_bd_axi_intc_0_0 : entity is true;
+  attribute NotValidForBitStream of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix : entity is true;
   attribute CHECK_LICENSE_TYPE : string;
-  attribute CHECK_LICENSE_TYPE of kr_bd_axi_intc_0_0 : entity is "kr_bd_axi_intc_0_0,axi_intc,{}";
+  attribute CHECK_LICENSE_TYPE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix : entity is "kr_bd_axi_intc_0_0,axi_intc,{}";
   attribute downgradeipidentifiedwarnings : string;
-  attribute downgradeipidentifiedwarnings of kr_bd_axi_intc_0_0 : entity is "yes";
+  attribute downgradeipidentifiedwarnings of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix : entity is "yes";
   attribute x_core_info : string;
-  attribute x_core_info of kr_bd_axi_intc_0_0 : entity is "axi_intc,Vivado 2026.1";
-end kr_bd_axi_intc_0_0;
+  attribute x_core_info of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix : entity is "axi_intc,Vivado 2026.1";
+end decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix;
 
-architecture STRUCTURE of kr_bd_axi_intc_0_0 is
+architecture STRUCTURE of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix is
   signal \<const0>\ : STD_LOGIC;
   signal \^s_axi_bresp\ : STD_LOGIC_VECTOR ( 1 to 1 );
   signal \^s_axi_rresp\ : STD_LOGIC_VECTOR ( 1 to 1 );
@@ -2419,7 +2399,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0 is
   attribute C_KIND_OF_EDGE : string;
   attribute C_KIND_OF_EDGE of U0 : label is "32'b11111111111111111111111111111111";
   attribute C_KIND_OF_INTR : string;
-  attribute C_KIND_OF_INTR of U0 : label is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_INTR of U0 : label is "32'b11111111111111111111111111111110";
   attribute C_KIND_OF_LVL : string;
   attribute C_KIND_OF_LVL of U0 : label is "32'b11111111111111111111111111111111";
   attribute C_MB_CLK_NOT_CONNECTED : integer;
@@ -2470,7 +2450,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0 is
   attribute x_interface_info of s_axi_wvalid : signal is "xilinx.com:interface:aximm:1.0 s_axi WVALID";
   attribute x_interface_info of intr : signal is "xilinx.com:signal:interrupt:1.0 interrupt_input INTERRUPT";
   attribute x_interface_mode of intr : signal is "slave interrupt_input";
-  attribute x_interface_parameter of intr : signal is "XIL_INTERFACENAME interrupt_input, SENSITIVITY EDGE_RISING, PortWidth 1";
+  attribute x_interface_parameter of intr : signal is "XIL_INTERFACENAME interrupt_input, SENSITIVITY LEVEL_HIGH, PortWidth 1";
   attribute x_interface_info of s_axi_araddr : signal is "xilinx.com:interface:aximm:1.0 s_axi ARADDR";
   attribute x_interface_info of s_axi_awaddr : signal is "xilinx.com:interface:aximm:1.0 s_axi AWADDR";
   attribute x_interface_mode of s_axi_awaddr : signal is "slave s_axi";
@@ -2489,7 +2469,7 @@ GND: unisim.vcomponents.GND
      port map (
       G => \<const0>\
     );
-U0: entity work.kr_bd_axi_intc_0_0_axi_intc
+U0: entity work.decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_axi_intc
      port map (
       interrupt_address(31 downto 0) => NLW_U0_interrupt_address_UNCONNECTED(31 downto 0),
       interrupt_address_in(31 downto 0) => B"00000000000000000000000000000000",

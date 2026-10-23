@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-// Date        : Thu Sep 24 08:52:46 2026
+// Date        : Fri Oct 23 18:38:34 2026
 // Host        : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_intc_0_0/kr_bd_axi_intc_0_0_sim_netlist.v
@@ -56,7 +56,7 @@ module kr_bd_axi_intc_0_0
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 s_axi RRESP" *) output [1:0]s_axi_rresp;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 s_axi RVALID" *) output s_axi_rvalid;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 s_axi RREADY" *) input s_axi_rready;
-  (* x_interface_info = "xilinx.com:signal:interrupt:1.0 interrupt_input INTERRUPT" *) (* x_interface_mode = "slave interrupt_input" *) (* x_interface_parameter = "XIL_INTERFACENAME interrupt_input, SENSITIVITY EDGE_RISING, PortWidth 1" *) input [0:0]intr;
+  (* x_interface_info = "xilinx.com:signal:interrupt:1.0 interrupt_input INTERRUPT" *) (* x_interface_mode = "slave interrupt_input" *) (* x_interface_parameter = "XIL_INTERFACENAME interrupt_input, SENSITIVITY LEVEL_HIGH, PortWidth 1" *) input [0:0]intr;
   (* x_interface_info = "xilinx.com:signal:interrupt:1.0 interrupt_irq INTERRUPT" *) (* x_interface_mode = "master interrupt_irq" *) (* x_interface_parameter = "XIL_INTERFACENAME interrupt_irq, SENSITIVITY LEVEL_HIGH, PortWidth 1" *) output irq;
 
   wire \<const0> ;
@@ -110,7 +110,7 @@ module kr_bd_axi_intc_0_0
   (* C_IRQ_IS_LEVEL = "1" *) 
   (* C_IVAR_RESET_VALUE = "64'b0000000000000000000000000000000000000000000000000000000000010000" *) 
   (* C_KIND_OF_EDGE = "32'b11111111111111111111111111111111" *) 
-  (* C_KIND_OF_INTR = "32'b11111111111111111111111111111111" *) 
+  (* C_KIND_OF_INTR = "32'b11111111111111111111111111111110" *) 
   (* C_KIND_OF_LVL = "32'b11111111111111111111111111111111" *) 
   (* C_MB_CLK_NOT_CONNECTED = "1" *) 
   (* C_NUM_INTR_INPUTS = "1" *) 
@@ -842,7 +842,7 @@ endmodule
 (* C_HAS_ILR = "0" *) (* C_HAS_IPR = "1" *) (* C_HAS_IVR = "1" *) 
 (* C_HAS_SIE = "1" *) (* C_INSTANCE = "kr_bd_axi_intc_0_0" *) (* C_IRQ_ACTIVE = "1'b1" *) 
 (* C_IRQ_IS_LEVEL = "1" *) (* C_IVAR_RESET_VALUE = "64'b0000000000000000000000000000000000000000000000000000000000010000" *) (* C_KIND_OF_EDGE = "32'b11111111111111111111111111111111" *) 
-(* C_KIND_OF_INTR = "32'b11111111111111111111111111111111" *) (* C_KIND_OF_LVL = "32'b11111111111111111111111111111111" *) (* C_MB_CLK_NOT_CONNECTED = "1" *) 
+(* C_KIND_OF_INTR = "32'b11111111111111111111111111111110" *) (* C_KIND_OF_LVL = "32'b11111111111111111111111111111111" *) (* C_MB_CLK_NOT_CONNECTED = "1" *) 
 (* C_NUM_INTR_INPUTS = "1" *) (* C_NUM_SW_INTR = "0" *) (* C_NUM_SYNC_FF = "2" *) 
 (* C_S_AXI_ADDR_WIDTH = "9" *) (* C_S_AXI_DATA_WIDTH = "32" *) (* ORIG_REF_NAME = "axi_intc" *) 
 (* hdl = "VHDL" *) (* imp_netlist = "TRUE" *) (* ip_group = "LOGICORE" *) 
@@ -910,7 +910,7 @@ module kr_bd_axi_intc_0_0_axi_intc
   wire AXI_LITE_IPIF_I_n_15;
   wire AXI_LITE_IPIF_I_n_16;
   wire AXI_LITE_IPIF_I_n_6;
-  wire INTC_CORE_I_n_0;
+  wire INTC_CORE_I_n_1;
   wire \I_SLAVE_ATTACHMENT/I_DECODER/Bus_RNW_reg ;
   wire \I_SLAVE_ATTACHMENT/I_DECODER/p_16_in ;
   wire \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in ;
@@ -1043,7 +1043,7 @@ module kr_bd_axi_intc_0_0_axi_intc
         .p_0_in(p_0_in),
         .p_16_in(\I_SLAVE_ATTACHMENT/I_DECODER/p_16_in ),
         .p_18_in(\I_SLAVE_ATTACHMENT/I_DECODER/p_18_in ),
-        .rst_reg(INTC_CORE_I_n_0),
+        .rst_reg(INTC_CORE_I_n_1),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_araddr(s_axi_araddr[8:2]),
         .s_axi_aresetn(s_axi_aresetn),
@@ -1085,7 +1085,7 @@ module kr_bd_axi_intc_0_0_axi_intc
         .p_18_in(\I_SLAVE_ATTACHMENT/I_DECODER/p_18_in ),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_aresetn(s_axi_aresetn),
-        .s_axi_aresetn_0(INTC_CORE_I_n_0),
+        .s_axi_aresetn_0(INTC_CORE_I_n_1),
         .s_axi_wdata(s_axi_wdata[0]),
         .sie(sie));
   FDRE ip2bus_rdack_int_d1_reg
@@ -1093,25 +1093,25 @@ module kr_bd_axi_intc_0_0_axi_intc
         .CE(1'b1),
         .D(Or128_vec2stdlogic19_out),
         .Q(ip2bus_rdack_int_d1),
-        .R(INTC_CORE_I_n_0));
+        .R(INTC_CORE_I_n_1));
   FDRE ip2bus_rdack_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(ip2bus_rdack_prev2),
         .Q(ip2bus_rdack),
-        .R(INTC_CORE_I_n_0));
+        .R(INTC_CORE_I_n_1));
   FDRE ip2bus_wrack_int_d1_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(Or128_vec2stdlogic),
         .Q(ip2bus_wrack_int_d1),
-        .R(INTC_CORE_I_n_0));
+        .R(INTC_CORE_I_n_1));
   FDRE ip2bus_wrack_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(ip2bus_wrack_prev2),
         .Q(ip2bus_wrack),
-        .R(INTC_CORE_I_n_0));
+        .R(INTC_CORE_I_n_1));
 endmodule
 
 (* ORIG_REF_NAME = "axi_lite_ipif" *) 
@@ -1293,8 +1293,8 @@ endmodule
 
 (* ORIG_REF_NAME = "intc_core" *) 
 module kr_bd_axi_intc_0_0_intc_core
-   (s_axi_aresetn_0,
-    ivr,
+   (ivr,
+    s_axi_aresetn_0,
     ipr,
     p_0_in,
     isr,
@@ -1314,8 +1314,8 @@ module kr_bd_axi_intc_0_0_intc_core
     p_18_in,
     intr,
     p_16_in);
-  output s_axi_aresetn_0;
   output [0:0]ivr;
+  output s_axi_aresetn_0;
   output [0:0]ipr;
   output p_0_in;
   output [0:0]isr;
@@ -1339,8 +1339,7 @@ module kr_bd_axi_intc_0_0_intc_core
   wire Bus_RNW_reg;
   wire \CIE_GEN.CIE_BIT_GEN[0].cie_reg[0]_0 ;
   (* async_reg = "true" *) wire [0:1]\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff ;
-  wire \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0 ;
-  wire \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1 ;
+  wire \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0 ;
   wire \IPR_GEN.ipr[0]_i_1_n_0 ;
   wire \IRQ_LEVEL_GEN.IRQ_LEVEL_NORMAL_ON_AXI_CLK_GEN.Irq_i_1_n_0 ;
   wire \IVR_GEN.ivr[0]_i_1_n_0 ;
@@ -1397,25 +1396,18 @@ module kr_bd_axi_intc_0_0_intc_core
         .D(\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff [0]),
         .Q(\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff [1]),
         .R(1'b0));
-  LUT3 #(
-    .INIT(8'hF4)) 
-    \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1 
-       (.I0(\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1 ),
-        .I1(\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff [1]),
-        .I2(hw_intr),
-        .O(\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0 ));
-  FDRE \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr_reg[0] 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1 
+       (.I0(\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff [1]),
+        .I1(hw_intr),
+        .O(\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0 ));
+  FDRE \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr_reg[0] 
        (.C(s_axi_aclk),
         .CE(1'b1),
-        .D(\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0 ),
+        .D(\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0 ),
         .Q(hw_intr),
         .R(\REG_GEN[0].IAR_NORMAL_MODE_GEN.iar[0]_i_1_n_0 ));
-  FDRE \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1_reg 
-       (.C(s_axi_aclk),
-        .CE(1'b1),
-        .D(\INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff [1]),
-        .Q(\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1 ),
-        .R(s_axi_aresetn_0));
   LUT2 #(
     .INIT(4'h8)) 
     \IPR_GEN.ipr[0]_i_1 

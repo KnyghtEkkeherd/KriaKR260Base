@@ -1,0 +1,5 @@
+set_property SRC_FILE_INFO {cfile:/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc rfile:../../../kr260.srcs/constrs_1/new/kria260.xdc id:1} [current_design]
+set_property src_info {type:XDC file:1 line:2 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN J11      [get_ports trig_cam_left_o]
+set_property src_info {type:XDC file:1 line:5 export:INPUT save:INPUT read:READ} [current_design]
+set_property PACKAGE_PIN H11      [get_ports trig_cam_right_o]

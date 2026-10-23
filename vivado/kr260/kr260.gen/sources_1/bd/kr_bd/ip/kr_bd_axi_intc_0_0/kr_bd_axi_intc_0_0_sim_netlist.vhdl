@@ -2,7 +2,7 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
--- Date        : Thu Sep 24 08:52:46 2026
+-- Date        : Fri Oct 23 18:38:34 2026
 -- Host        : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_intc_0_0/kr_bd_axi_intc_0_0_sim_netlist.vhdl
@@ -830,8 +830,8 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity kr_bd_axi_intc_0_0_intc_core is
   port (
-    s_axi_aresetn_0 : out STD_LOGIC;
     ivr : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_aresetn_0 : out STD_LOGIC;
     ipr : out STD_LOGIC_VECTOR ( 0 to 0 );
     p_0_in : out STD_LOGIC;
     isr : out STD_LOGIC_VECTOR ( 0 to 0 );
@@ -860,8 +860,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0_intc_core is
   signal \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\ : STD_LOGIC_VECTOR ( 0 to 1 );
   attribute async_reg : string;
   attribute async_reg of \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\ : signal is "true";
-  signal \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\ : STD_LOGIC;
-  signal \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\ : STD_LOGIC;
+  signal \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\ : STD_LOGIC;
   signal \IPR_GEN.ipr[0]_i_1_n_0\ : STD_LOGIC;
   signal \IRQ_LEVEL_GEN.IRQ_LEVEL_NORMAL_ON_AXI_CLK_GEN.Irq_i_1_n_0\ : STD_LOGIC;
   signal \IVR_GEN.ivr[0]_i_1_n_0\ : STD_LOGIC;
@@ -925,31 +924,22 @@ begin
       Q => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
       R => '0'
     );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1\: unisim.vcomponents.LUT3
+\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"F4"
+      INIT => X"E"
     )
         port map (
-      I0 => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\,
-      I1 => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
-      I2 => hw_intr(0),
-      O => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\
+      I0 => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
+      I1 => hw_intr(0),
+      O => \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\
     );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr_reg[0]\: unisim.vcomponents.FDRE
+\INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.hw_intr[0]_i_1_n_0\,
+      D => \INTR_DETECT_GEN[0].LVL_DETECT_GEN.hw_intr[0]_i_1_n_0\,
       Q => hw_intr(0),
       R => \REG_GEN[0].IAR_NORMAL_MODE_GEN.iar[0]_i_1_n_0\
-    );
-\INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1_reg\: unisim.vcomponents.FDRE
-     port map (
-      C => s_axi_aclk,
-      CE => '1',
-      D => \INTR_DETECT_GEN[0].ASYNC_GEN.intr_ff\(1),
-      Q => \INTR_DETECT_GEN[0].EDGE_DETECT_GEN.intr_d1\,
-      R => \^s_axi_aresetn_0\
     );
 \IPR_GEN.ipr[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -2091,7 +2081,7 @@ entity kr_bd_axi_intc_0_0_axi_intc is
   attribute C_KIND_OF_EDGE : string;
   attribute C_KIND_OF_EDGE of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
   attribute C_KIND_OF_INTR : string;
-  attribute C_KIND_OF_INTR of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_INTR of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111110";
   attribute C_KIND_OF_LVL : string;
   attribute C_KIND_OF_LVL of kr_bd_axi_intc_0_0_axi_intc : entity is "32'b11111111111111111111111111111111";
   attribute C_MB_CLK_NOT_CONNECTED : integer;
@@ -2128,7 +2118,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0_axi_intc is
   signal AXI_LITE_IPIF_I_n_15 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_16 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_6 : STD_LOGIC;
-  signal INTC_CORE_I_n_0 : STD_LOGIC;
+  signal INTC_CORE_I_n_1 : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/Bus_RNW_reg\ : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/p_16_in\ : STD_LOGIC;
   signal \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\ : STD_LOGIC;
@@ -2252,7 +2242,7 @@ AXI_LITE_IPIF_I: entity work.kr_bd_axi_intc_0_0_axi_lite_ipif
       p_0_in => p_0_in,
       p_16_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_16_in\,
       p_18_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\,
-      rst_reg => INTC_CORE_I_n_0,
+      rst_reg => INTC_CORE_I_n_1,
       s_axi_aclk => s_axi_aclk,
       s_axi_araddr(6 downto 0) => s_axi_araddr(8 downto 2),
       s_axi_aresetn => s_axi_aresetn,
@@ -2299,7 +2289,7 @@ INTC_CORE_I: entity work.kr_bd_axi_intc_0_0_intc_core
       p_18_in => \I_SLAVE_ATTACHMENT/I_DECODER/p_18_in\,
       s_axi_aclk => s_axi_aclk,
       s_axi_aresetn => s_axi_aresetn,
-      s_axi_aresetn_0 => INTC_CORE_I_n_0,
+      s_axi_aresetn_0 => INTC_CORE_I_n_1,
       s_axi_wdata(0) => s_axi_wdata(0),
       sie(0) => sie(0)
     );
@@ -2309,7 +2299,7 @@ ip2bus_rdack_int_d1_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => Or128_vec2stdlogic19_out,
       Q => ip2bus_rdack_int_d1,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_rdack_reg: unisim.vcomponents.FDRE
      port map (
@@ -2317,7 +2307,7 @@ ip2bus_rdack_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => ip2bus_rdack_prev2,
       Q => ip2bus_rdack,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_wrack_int_d1_reg: unisim.vcomponents.FDRE
      port map (
@@ -2325,7 +2315,7 @@ ip2bus_wrack_int_d1_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => Or128_vec2stdlogic,
       Q => ip2bus_wrack_int_d1,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 ip2bus_wrack_reg: unisim.vcomponents.FDRE
      port map (
@@ -2333,7 +2323,7 @@ ip2bus_wrack_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => ip2bus_wrack_prev2,
       Q => ip2bus_wrack,
-      R => INTC_CORE_I_n_0
+      R => INTC_CORE_I_n_1
     );
 end STRUCTURE;
 library IEEE;
@@ -2419,7 +2409,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0 is
   attribute C_KIND_OF_EDGE : string;
   attribute C_KIND_OF_EDGE of U0 : label is "32'b11111111111111111111111111111111";
   attribute C_KIND_OF_INTR : string;
-  attribute C_KIND_OF_INTR of U0 : label is "32'b11111111111111111111111111111111";
+  attribute C_KIND_OF_INTR of U0 : label is "32'b11111111111111111111111111111110";
   attribute C_KIND_OF_LVL : string;
   attribute C_KIND_OF_LVL of U0 : label is "32'b11111111111111111111111111111111";
   attribute C_MB_CLK_NOT_CONNECTED : integer;
@@ -2470,7 +2460,7 @@ architecture STRUCTURE of kr_bd_axi_intc_0_0 is
   attribute x_interface_info of s_axi_wvalid : signal is "xilinx.com:interface:aximm:1.0 s_axi WVALID";
   attribute x_interface_info of intr : signal is "xilinx.com:signal:interrupt:1.0 interrupt_input INTERRUPT";
   attribute x_interface_mode of intr : signal is "slave interrupt_input";
-  attribute x_interface_parameter of intr : signal is "XIL_INTERFACENAME interrupt_input, SENSITIVITY EDGE_RISING, PortWidth 1";
+  attribute x_interface_parameter of intr : signal is "XIL_INTERFACENAME interrupt_input, SENSITIVITY LEVEL_HIGH, PortWidth 1";
   attribute x_interface_info of s_axi_araddr : signal is "xilinx.com:interface:aximm:1.0 s_axi ARADDR";
   attribute x_interface_info of s_axi_awaddr : signal is "xilinx.com:interface:aximm:1.0 s_axi AWADDR";
   attribute x_interface_mode of s_axi_awaddr : signal is "slave s_axi";

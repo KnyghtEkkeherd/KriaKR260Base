@@ -53,11 +53,15 @@
 `include "vivado_interfaces.svh"
 
 module kr_bd_sv (
-
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire trig_cam_left_o,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire trig_cam_right_o
 );
 
   kr_bd inst (
-
+    .trig_cam_left_o(trig_cam_left_o),
+    .trig_cam_right_o(trig_cam_right_o)
   );
 
 endmodule

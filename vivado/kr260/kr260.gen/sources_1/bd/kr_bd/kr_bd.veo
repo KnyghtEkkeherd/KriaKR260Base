@@ -54,7 +54,8 @@
 
 // INST_TAG     ------ Begin cut for INSTANTIATION Template ------
 kr_bd your_instance_name (
-
+  .trig_cam_left_o(trig_cam_left_o), // output wire trig_cam_left_o
+  .trig_cam_right_o(trig_cam_right_o) // output wire trig_cam_right_o
 );
 // INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 
