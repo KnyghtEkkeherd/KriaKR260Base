@@ -37,21 +37,69 @@
          <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel//AESL_inst_depth_kernel_activity.dataflowTxWaveData.Cycles</obj_property>
          <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel//AESL_inst_depth_kernel_activity.dataflowTxWaveData.OutStanding</obj_property>
          <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel//AESL_inst_depth_kernel_activity.dataflowTxTooltipData</obj_property>
-         <wvobject type="group" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity">
-            <obj_property name="label">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity</obj_property>
+         <wvobject type="group" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/process_image_U0_activity">
+            <obj_property name="label">process_image_U0_activity</obj_property>
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="UseFullPath">true</obj_property>
-            <obj_property name="ElementShortName">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity</obj_property>
+            <obj_property name="ElementShortName">process_image_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">process_image_U0_activity</obj_property>
             <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
             <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
             <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
             <obj_property name="CustomSignalColor">turquoise</obj_property>
             <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-            <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity.dataflowTxWaveData.Cycles</obj_property>
-            <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity.dataflowTxWaveData.OutStanding</obj_property>
-            <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity.dataflowTxTooltipData</obj_property>
+            <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/process_image_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/process_image_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/process_image_U0_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity">
+               <obj_property name="label">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/process_image_1_U0_activity">
+            <obj_property name="label">process_image_1_U0_activity</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="UseFullPath">true</obj_property>
+            <obj_property name="ElementShortName">process_image_1_U0_activity</obj_property>
+            <obj_property name="ObjectShortName">process_image_1_U0_activity</obj_property>
+            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+            <obj_property name="UseCustomSignalColor">true</obj_property>
+            <obj_property name="CustomSignalColor">turquoise</obj_property>
+            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+            <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/process_image_1_U0_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/process_image_1_U0_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/process_image_1_U0_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity">
+               <obj_property name="label">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
          </wvobject>
       </wvobject>
    </wvobject>
@@ -62,9 +110,13 @@
    <wvobject type="group" fp_name="AESL_inst_depth_kernel_group">
       <obj_property name="label">AESL_inst_depth_kernel</obj_property>
       <obj_property name="DisplayName">label</obj_property>
-      <wvobject type="protoinst" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity">
-         <obj_property name="ElementShortName">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity</obj_property>
-         <obj_property name="ObjectShortName">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_activity</obj_property>
+      <wvobject type="protoinst" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/process_image_U0_activity">
+         <obj_property name="ElementShortName">process_image_U0_activity</obj_property>
+         <obj_property name="ObjectShortName">process_image_U0_activity</obj_property>
+      </wvobject>
+      <wvobject type="protoinst" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/process_image_1_U0_activity">
+         <obj_property name="ElementShortName">process_image_1_U0_activity</obj_property>
+         <obj_property name="ObjectShortName">process_image_1_U0_activity</obj_property>
       </wvobject>
       <wvobject type="group" fp_name="AESL_inst_depth_kernel_Handshake_group">
          <obj_property name="label">Block-level handshake</obj_property>
@@ -86,23 +138,115 @@
             <obj_property name="ObjectShortName">ap_continue</obj_property>
          </wvobject>
       </wvobject>
-      <wvobject type="group" fp_name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_group">
-         <obj_property name="label">grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115</obj_property>
+      <wvobject type="group" fp_name="process_image_U0_group">
+         <obj_property name="label">process_image_U0</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="group" fp_name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_Handshake_group">
+         <wvobject type="protoinst" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity">
+            <obj_property name="ElementShortName">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_U0_Input_group">
+            <obj_property name="label">Input Channels</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_U0_Handshake_group">
             <obj_property name="label">Block-level handshake</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/ap_start">
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/ap_start">
                <obj_property name="ElementShortName">ap_start</obj_property>
                <obj_property name="ObjectShortName">ap_start</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/ap_ready">
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/ap_ready">
                <obj_property name="ElementShortName">ap_ready</obj_property>
                <obj_property name="ObjectShortName">ap_ready</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115/ap_done">
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/ap_done">
                <obj_property name="ElementShortName">ap_done</obj_property>
                <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/ap_continue">
+               <obj_property name="ElementShortName">ap_continue</obj_property>
+               <obj_property name="ObjectShortName">ap_continue</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_U0_Output_group">
+            <obj_property name="label">Output Channels</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_group">
+            <obj_property name="label">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
+            </wvobject>
+         </wvobject>
+      </wvobject>
+      <wvobject type="group" fp_name="process_image_1_U0_group">
+         <obj_property name="label">process_image_1_U0</obj_property>
+         <obj_property name="DisplayName">label</obj_property>
+         <wvobject type="protoinst" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity">
+            <obj_property name="ElementShortName">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_1_U0_Input_group">
+            <obj_property name="label">Input Channels</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_1_U0_Handshake_group">
+            <obj_property name="label">Block-level handshake</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/ap_start">
+               <obj_property name="ElementShortName">ap_start</obj_property>
+               <obj_property name="ObjectShortName">ap_start</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/ap_ready">
+               <obj_property name="ElementShortName">ap_ready</obj_property>
+               <obj_property name="ObjectShortName">ap_ready</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/ap_done">
+               <obj_property name="ElementShortName">ap_done</obj_property>
+               <obj_property name="ObjectShortName">ap_done</obj_property>
+            </wvobject>
+            <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/ap_continue">
+               <obj_property name="ElementShortName">ap_continue</obj_property>
+               <obj_property name="ObjectShortName">ap_continue</obj_property>
+            </wvobject>
+         </wvobject>
+         <wvobject type="group" fp_name="process_image_1_U0_Output_group">
+            <obj_property name="label">Output Channels</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_group">
+            <obj_property name="label">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_depth_kernel_top/AESL_inst_depth_kernel/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
             </wvobject>
          </wvobject>
       </wvobject>

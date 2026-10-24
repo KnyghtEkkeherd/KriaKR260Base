@@ -1,20 +1,50 @@
 {
   "0": {
+    "basicblocks": 1,
+    "calls": "1 2",
+    "control_depth": 0,
+    "def_use_depth": 0,
+    "file": "depth_kernel.cpp",
+    "fileloc": 28,
+    "instructions": 16,
+    "memory_accesses": 0,
+    "name": "depth_kernel",
+    "total_instructions": 46
+  },
+  "1": {
     "basicblocks": 4,
     "calls": "",
     "control_depth": 0,
     "def_use_depth": 3,
     "file": "depth_kernel.cpp",
-    "fileloc": 1,
-    "instructions": 24,
+    "fileloc": 10,
+    "instructions": 15,
     "loads": {
-      "T": 1
+      "L": 1
     },
     "memory_accesses": 2,
-    "name": "depth_kernel",
+    "name": "process_image",
     "stores": {
-      "T": 1
+      "L": 1
     },
-    "total_instructions": 24
+    "total_instructions": 15
+  },
+  "2": {
+    "basicblocks": 4,
+    "calls": "",
+    "control_depth": 0,
+    "def_use_depth": 3,
+    "file": "depth_kernel.cpp",
+    "fileloc": 10,
+    "instructions": 15,
+    "loads": {
+      "L": 1
+    },
+    "memory_accesses": 2,
+    "name": "process_image",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 15
   }
 }

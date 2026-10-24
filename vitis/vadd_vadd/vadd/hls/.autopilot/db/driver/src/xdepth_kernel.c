@@ -86,41 +86,79 @@ void XDepth_kernel_DisableAutoRestart(XDepth_kernel *InstancePtr) {
     XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_AP_CTRL, 0);
 }
 
-void XDepth_kernel_Set_in_img(XDepth_kernel *InstancePtr, u64 Data) {
+void XDepth_kernel_Set_left_in(XDepth_kernel *InstancePtr, u64 Data) {
     Xil_AssertVoid(InstancePtr != NULL);
     Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_IN_IMG_DATA, (u32)(Data));
-    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_IN_IMG_DATA + 4, (u32)(Data >> 32));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_IN_DATA, (u32)(Data));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_IN_DATA + 4, (u32)(Data >> 32));
 }
 
-u64 XDepth_kernel_Get_in_img(XDepth_kernel *InstancePtr) {
+u64 XDepth_kernel_Get_left_in(XDepth_kernel *InstancePtr) {
     u64 Data;
 
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_IN_IMG_DATA);
-    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_IN_IMG_DATA + 4) << 32;
+    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_IN_DATA);
+    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_IN_DATA + 4) << 32;
     return Data;
 }
 
-void XDepth_kernel_Set_out_img(XDepth_kernel *InstancePtr, u64 Data) {
+void XDepth_kernel_Set_left_out(XDepth_kernel *InstancePtr, u64 Data) {
     Xil_AssertVoid(InstancePtr != NULL);
     Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_OUT_IMG_DATA, (u32)(Data));
-    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_OUT_IMG_DATA + 4, (u32)(Data >> 32));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_OUT_DATA, (u32)(Data));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_OUT_DATA + 4, (u32)(Data >> 32));
 }
 
-u64 XDepth_kernel_Get_out_img(XDepth_kernel *InstancePtr) {
+u64 XDepth_kernel_Get_left_out(XDepth_kernel *InstancePtr) {
     u64 Data;
 
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_OUT_IMG_DATA);
-    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_OUT_IMG_DATA + 4) << 32;
+    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_OUT_DATA);
+    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_LEFT_OUT_DATA + 4) << 32;
+    return Data;
+}
+
+void XDepth_kernel_Set_right_in(XDepth_kernel *InstancePtr, u64 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_IN_DATA, (u32)(Data));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_IN_DATA + 4, (u32)(Data >> 32));
+}
+
+u64 XDepth_kernel_Get_right_in(XDepth_kernel *InstancePtr) {
+    u64 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_IN_DATA);
+    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_IN_DATA + 4) << 32;
+    return Data;
+}
+
+void XDepth_kernel_Set_right_out(XDepth_kernel *InstancePtr, u64 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_OUT_DATA, (u32)(Data));
+    XDepth_kernel_WriteReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_OUT_DATA + 4, (u32)(Data >> 32));
+}
+
+u64 XDepth_kernel_Get_right_out(XDepth_kernel *InstancePtr) {
+    u64 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_OUT_DATA);
+    Data += (u64)XDepth_kernel_ReadReg(InstancePtr->Control_BaseAddress, XDEPTH_KERNEL_CONTROL_ADDR_RIGHT_OUT_DATA + 4) << 32;
     return Data;
 }
 

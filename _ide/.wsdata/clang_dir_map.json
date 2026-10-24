@@ -1,0 +1,6 @@
+{
+  "workspaceRoot": "/home/ws",
+  "mapping": {
+    "vitis/vadd_vadd/src/depth_kernel.cpp": "vitis/vadd_vadd"
+  }
+}

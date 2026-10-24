@@ -25,6 +25,7 @@ set(USER_UNDEFINED_SYMBOLS
 # Example 3: Adding ${CMAKE_SOURCE_DIR}/data/include to add data/include from this project.
 
 set(USER_INCLUDE_DIRECTORIES
+/home/ws/PetaLinux/sysroots/cortexa72-cortexa53-amd-linux/opt/spinnaker/include
 )
 
 # -----------------------------------------
@@ -123,12 +124,21 @@ set(USER_LINK_OMIT_ALL_SYMBOL_INFO )
 # Add any libraries to be linked below, they will be added as extra libraries.
 # User need to update USER_LINK_DIRECTORIES below with these library paths.
 set(USER_LINK_LIBRARIES
+Spinnaker
+GenApi_gcc13_v3_0
+GCBase_gcc13_v3_0
+Log_gcc13_v3_0
+MathParser_gcc13_v3_0
+NodeMapData_gcc13_v3_0
+XmlParser_gcc13_v3_0
+log4cpp_gcc13_v3_0
 )
 
 # Add any directories to look for the libraries to be linked.
 # Example 1: Adding /proj/compression/lib will pass -L/proj/compression/lib to the linker.
 # Example 2: Adding ../../common/lib will consider the path as relative to this directory. and will pass the path to -L option.
 set(USER_LINK_DIRECTORIES
+/home/ws/PetaLinux/sysroots/cortexa72-cortexa53-amd-linux/opt/spinnaker/lib
 )
 
 # Add linker options to be passed, they will be added as extra linker options

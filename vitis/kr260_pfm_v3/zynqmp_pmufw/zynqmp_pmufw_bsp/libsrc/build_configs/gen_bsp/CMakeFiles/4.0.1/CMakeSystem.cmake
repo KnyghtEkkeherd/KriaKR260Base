@@ -1,6 +1,6 @@
-set(CMAKE_HOST_SYSTEM "Linux-7.2.6-1-cachyos")
+set(CMAKE_HOST_SYSTEM "Linux-7.2.11-1-cachyos")
 set(CMAKE_HOST_SYSTEM_NAME "Linux")
-set(CMAKE_HOST_SYSTEM_VERSION "7.2.6-1-cachyos")
+set(CMAKE_HOST_SYSTEM_VERSION "7.2.11-1-cachyos")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
 include("/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/microblaze-pmu_toolchain.cmake")

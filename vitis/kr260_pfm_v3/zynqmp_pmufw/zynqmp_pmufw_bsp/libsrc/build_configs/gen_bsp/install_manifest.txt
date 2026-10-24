@@ -103,6 +103,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h
@@ -217,6 +220,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h
@@ -332,6 +338,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h
@@ -447,6 +456,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h
@@ -562,6 +574,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h
@@ -677,6 +692,9 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xspips_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xsysmonpsu_hw.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_i.h
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xtmrctr_l.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps_hw.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xttcps.h
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/include/xvidc.h

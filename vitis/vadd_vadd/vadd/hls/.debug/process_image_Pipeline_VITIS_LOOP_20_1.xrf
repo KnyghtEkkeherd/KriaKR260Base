@@ -1,0 +1,18 @@
+Begin Function 'process_image_Pipeline_VITIS_LOOP_20_1'
+
+RTL state condition: (1'b1 == 1'b1)
+# ST_3
+local xor_ln23 <xor_23> <integer> <Logic> 'xor' <src/depth_kernel.cpp:23>
+xor_ln23 /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:23
+reg: xor_ln23_reg_161[7:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_pp0_stage0)
+# ST_2
+local pixel <read_22> <integer> <> 'read' <src/depth_kernel.cpp:22>
+pixel /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:22
+reg: pixel_reg_156[7:0] lv
+
+
+End Function 'process_image_Pipeline_VITIS_LOOP_20_1'
+

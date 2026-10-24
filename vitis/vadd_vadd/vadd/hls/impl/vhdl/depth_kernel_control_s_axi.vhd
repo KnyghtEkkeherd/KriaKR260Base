@@ -11,7 +11,7 @@ use IEEE.NUMERIC_STD.all;
 
 entity depth_kernel_control_s_axi is
 generic (
-    C_S_AXI_ADDR_WIDTH    : INTEGER := 6;
+    C_S_AXI_ADDR_WIDTH    : INTEGER := 7;
     C_S_AXI_DATA_WIDTH    : INTEGER := 32);
 port (
     ACLK                  :in   STD_LOGIC;
@@ -35,8 +35,10 @@ port (
     RVALID                :out  STD_LOGIC;
     RREADY                :in   STD_LOGIC;
     interrupt             :out  STD_LOGIC;
-    in_img                :out  STD_LOGIC_VECTOR(63 downto 0);
-    out_img               :out  STD_LOGIC_VECTOR(63 downto 0);
+    left_in               :out  STD_LOGIC_VECTOR(63 downto 0);
+    left_out              :out  STD_LOGIC_VECTOR(63 downto 0);
+    right_in              :out  STD_LOGIC_VECTOR(63 downto 0);
+    right_out             :out  STD_LOGIC_VECTOR(63 downto 0);
     width                 :out  STD_LOGIC_VECTOR(31 downto 0);
     height                :out  STD_LOGIC_VECTOR(31 downto 0);
     ap_start              :out  STD_LOGIC;
@@ -71,22 +73,32 @@ end entity depth_kernel_control_s_axi;
 --        bit 0 - ap_done (Read/TOW)
 --        bit 1 - ap_ready (Read/TOW)
 --        others - reserved
--- 0x10 : Data signal of in_img
---        bit 31~0 - in_img[31:0] (Read/Write)
--- 0x14 : Data signal of in_img
---        bit 31~0 - in_img[63:32] (Read/Write)
+-- 0x10 : Data signal of left_in
+--        bit 31~0 - left_in[31:0] (Read/Write)
+-- 0x14 : Data signal of left_in
+--        bit 31~0 - left_in[63:32] (Read/Write)
 -- 0x18 : reserved
--- 0x1c : Data signal of out_img
---        bit 31~0 - out_img[31:0] (Read/Write)
--- 0x20 : Data signal of out_img
---        bit 31~0 - out_img[63:32] (Read/Write)
+-- 0x1c : Data signal of left_out
+--        bit 31~0 - left_out[31:0] (Read/Write)
+-- 0x20 : Data signal of left_out
+--        bit 31~0 - left_out[63:32] (Read/Write)
 -- 0x24 : reserved
--- 0x28 : Data signal of width
+-- 0x28 : Data signal of right_in
+--        bit 31~0 - right_in[31:0] (Read/Write)
+-- 0x2c : Data signal of right_in
+--        bit 31~0 - right_in[63:32] (Read/Write)
+-- 0x30 : reserved
+-- 0x34 : Data signal of right_out
+--        bit 31~0 - right_out[31:0] (Read/Write)
+-- 0x38 : Data signal of right_out
+--        bit 31~0 - right_out[63:32] (Read/Write)
+-- 0x3c : reserved
+-- 0x40 : Data signal of width
 --        bit 31~0 - width[31:0] (Read/Write)
--- 0x2c : reserved
--- 0x30 : Data signal of height
+-- 0x44 : reserved
+-- 0x48 : Data signal of height
 --        bit 31~0 - height[31:0] (Read/Write)
--- 0x34 : reserved
+-- 0x4c : reserved
 -- (SC = Self Clear, COR = Clear on Read, TOW = Toggle on Write, COH = Clear on Handshake)
 
 architecture behave of depth_kernel_control_s_axi is
@@ -96,21 +108,27 @@ attribute DowngradeIPIdentifiedWarnings of behave : architecture is "yes";
     signal wstate  : states := wrreset;
     signal rstate  : states := rdreset;
     signal wnext, rnext: states;
-    constant ADDR_AP_CTRL        : INTEGER := 16#00#;
-    constant ADDR_GIE            : INTEGER := 16#04#;
-    constant ADDR_IER            : INTEGER := 16#08#;
-    constant ADDR_ISR            : INTEGER := 16#0c#;
-    constant ADDR_IN_IMG_DATA_0  : INTEGER := 16#10#;
-    constant ADDR_IN_IMG_DATA_1  : INTEGER := 16#14#;
-    constant ADDR_IN_IMG_CTRL    : INTEGER := 16#18#;
-    constant ADDR_OUT_IMG_DATA_0 : INTEGER := 16#1c#;
-    constant ADDR_OUT_IMG_DATA_1 : INTEGER := 16#20#;
-    constant ADDR_OUT_IMG_CTRL   : INTEGER := 16#24#;
-    constant ADDR_WIDTH_DATA_0   : INTEGER := 16#28#;
-    constant ADDR_WIDTH_CTRL     : INTEGER := 16#2c#;
-    constant ADDR_HEIGHT_DATA_0  : INTEGER := 16#30#;
-    constant ADDR_HEIGHT_CTRL    : INTEGER := 16#34#;
-    constant ADDR_BITS         : INTEGER := 6;
+    constant ADDR_AP_CTRL          : INTEGER := 16#00#;
+    constant ADDR_GIE              : INTEGER := 16#04#;
+    constant ADDR_IER              : INTEGER := 16#08#;
+    constant ADDR_ISR              : INTEGER := 16#0c#;
+    constant ADDR_LEFT_IN_DATA_0   : INTEGER := 16#10#;
+    constant ADDR_LEFT_IN_DATA_1   : INTEGER := 16#14#;
+    constant ADDR_LEFT_IN_CTRL     : INTEGER := 16#18#;
+    constant ADDR_LEFT_OUT_DATA_0  : INTEGER := 16#1c#;
+    constant ADDR_LEFT_OUT_DATA_1  : INTEGER := 16#20#;
+    constant ADDR_LEFT_OUT_CTRL    : INTEGER := 16#24#;
+    constant ADDR_RIGHT_IN_DATA_0  : INTEGER := 16#28#;
+    constant ADDR_RIGHT_IN_DATA_1  : INTEGER := 16#2c#;
+    constant ADDR_RIGHT_IN_CTRL    : INTEGER := 16#30#;
+    constant ADDR_RIGHT_OUT_DATA_0 : INTEGER := 16#34#;
+    constant ADDR_RIGHT_OUT_DATA_1 : INTEGER := 16#38#;
+    constant ADDR_RIGHT_OUT_CTRL   : INTEGER := 16#3c#;
+    constant ADDR_WIDTH_DATA_0     : INTEGER := 16#40#;
+    constant ADDR_WIDTH_CTRL       : INTEGER := 16#44#;
+    constant ADDR_HEIGHT_DATA_0    : INTEGER := 16#48#;
+    constant ADDR_HEIGHT_CTRL      : INTEGER := 16#4c#;
+    constant ADDR_BITS         : INTEGER := 7;
 
     signal AWREADY_t           : STD_LOGIC;
     signal WREADY_t            : STD_LOGIC;
@@ -141,8 +159,10 @@ attribute DowngradeIPIdentifiedWarnings of behave : architecture is "yes";
     signal int_gie             : STD_LOGIC := '0';
     signal int_ier             : UNSIGNED(1 downto 0) := (others => '0');
     signal int_isr             : UNSIGNED(1 downto 0) := (others => '0');
-    signal int_in_img          : UNSIGNED(63 downto 0) := (others => '0');
-    signal int_out_img         : UNSIGNED(63 downto 0) := (others => '0');
+    signal int_left_in         : UNSIGNED(63 downto 0) := (others => '0');
+    signal int_left_out        : UNSIGNED(63 downto 0) := (others => '0');
+    signal int_right_in        : UNSIGNED(63 downto 0) := (others => '0');
+    signal int_right_out       : UNSIGNED(63 downto 0) := (others => '0');
     signal int_width           : UNSIGNED(31 downto 0) := (others => '0');
     signal int_height          : UNSIGNED(31 downto 0) := (others => '0');
 
@@ -275,14 +295,22 @@ begin
                         rdata_data(1 downto 0) <= int_ier;
                     when ADDR_ISR =>
                         rdata_data(1 downto 0) <= int_isr;
-                    when ADDR_IN_IMG_DATA_0 =>
-                        rdata_data <= RESIZE(int_in_img(31 downto 0), 32);
-                    when ADDR_IN_IMG_DATA_1 =>
-                        rdata_data <= RESIZE(int_in_img(63 downto 32), 32);
-                    when ADDR_OUT_IMG_DATA_0 =>
-                        rdata_data <= RESIZE(int_out_img(31 downto 0), 32);
-                    when ADDR_OUT_IMG_DATA_1 =>
-                        rdata_data <= RESIZE(int_out_img(63 downto 32), 32);
+                    when ADDR_LEFT_IN_DATA_0 =>
+                        rdata_data <= RESIZE(int_left_in(31 downto 0), 32);
+                    when ADDR_LEFT_IN_DATA_1 =>
+                        rdata_data <= RESIZE(int_left_in(63 downto 32), 32);
+                    when ADDR_LEFT_OUT_DATA_0 =>
+                        rdata_data <= RESIZE(int_left_out(31 downto 0), 32);
+                    when ADDR_LEFT_OUT_DATA_1 =>
+                        rdata_data <= RESIZE(int_left_out(63 downto 32), 32);
+                    when ADDR_RIGHT_IN_DATA_0 =>
+                        rdata_data <= RESIZE(int_right_in(31 downto 0), 32);
+                    when ADDR_RIGHT_IN_DATA_1 =>
+                        rdata_data <= RESIZE(int_right_in(63 downto 32), 32);
+                    when ADDR_RIGHT_OUT_DATA_0 =>
+                        rdata_data <= RESIZE(int_right_out(31 downto 0), 32);
+                    when ADDR_RIGHT_OUT_DATA_1 =>
+                        rdata_data <= RESIZE(int_right_out(63 downto 32), 32);
                     when ADDR_WIDTH_DATA_0 =>
                         rdata_data <= RESIZE(int_width(31 downto 0), 32);
                     when ADDR_HEIGHT_DATA_0 =>
@@ -302,8 +330,10 @@ begin
     task_ap_done         <= (ap_done and not auto_restart_status) or auto_restart_done;
     task_ap_ready        <= ap_ready and not int_auto_restart;
     ap_continue          <= int_ap_continue or auto_restart_status;
-    in_img               <= STD_LOGIC_VECTOR(int_in_img);
-    out_img              <= STD_LOGIC_VECTOR(int_out_img);
+    left_in              <= STD_LOGIC_VECTOR(int_left_in);
+    left_out             <= STD_LOGIC_VECTOR(int_left_out);
+    right_in             <= STD_LOGIC_VECTOR(int_right_in);
+    right_out            <= STD_LOGIC_VECTOR(int_right_out);
     width                <= STD_LOGIC_VECTOR(int_width);
     height               <= STD_LOGIC_VECTOR(int_height);
 
@@ -526,10 +556,10 @@ begin
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_in_img(31 downto 0) <= (others => '0');
+                int_left_in(31 downto 0) <= (others => '0');
             elsif (ACLK_EN = '1') then
-                if (w_hs = '1' and waddr = ADDR_IN_IMG_DATA_0) then
-                    int_in_img(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_in_img(31 downto 0));
+                if (w_hs = '1' and waddr = ADDR_LEFT_IN_DATA_0) then
+                    int_left_in(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_left_in(31 downto 0));
                 end if;
             end if;
         end if;
@@ -539,10 +569,10 @@ begin
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_in_img(63 downto 32) <= (others => '0');
+                int_left_in(63 downto 32) <= (others => '0');
             elsif (ACLK_EN = '1') then
-                if (w_hs = '1' and waddr = ADDR_IN_IMG_DATA_1) then
-                    int_in_img(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_in_img(63 downto 32));
+                if (w_hs = '1' and waddr = ADDR_LEFT_IN_DATA_1) then
+                    int_left_in(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_left_in(63 downto 32));
                 end if;
             end if;
         end if;
@@ -552,10 +582,10 @@ begin
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_out_img(31 downto 0) <= (others => '0');
+                int_left_out(31 downto 0) <= (others => '0');
             elsif (ACLK_EN = '1') then
-                if (w_hs = '1' and waddr = ADDR_OUT_IMG_DATA_0) then
-                    int_out_img(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_out_img(31 downto 0));
+                if (w_hs = '1' and waddr = ADDR_LEFT_OUT_DATA_0) then
+                    int_left_out(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_left_out(31 downto 0));
                 end if;
             end if;
         end if;
@@ -565,10 +595,62 @@ begin
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_out_img(63 downto 32) <= (others => '0');
+                int_left_out(63 downto 32) <= (others => '0');
             elsif (ACLK_EN = '1') then
-                if (w_hs = '1' and waddr = ADDR_OUT_IMG_DATA_1) then
-                    int_out_img(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_out_img(63 downto 32));
+                if (w_hs = '1' and waddr = ADDR_LEFT_OUT_DATA_1) then
+                    int_left_out(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_left_out(63 downto 32));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_right_in(31 downto 0) <= (others => '0');
+            elsif (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_RIGHT_IN_DATA_0) then
+                    int_right_in(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_right_in(31 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_right_in(63 downto 32) <= (others => '0');
+            elsif (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_RIGHT_IN_DATA_1) then
+                    int_right_in(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_right_in(63 downto 32));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_right_out(31 downto 0) <= (others => '0');
+            elsif (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_RIGHT_OUT_DATA_0) then
+                    int_right_out(31 downto 0) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_right_out(31 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_right_out(63 downto 32) <= (others => '0');
+            elsif (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_RIGHT_OUT_DATA_1) then
+                    int_right_out(63 downto 32) <= (UNSIGNED(WDATA(31 downto 0)) and wmask(31 downto 0)) or ((not wmask(31 downto 0)) and int_right_out(63 downto 32));
                 end if;
             end if;
         end if;

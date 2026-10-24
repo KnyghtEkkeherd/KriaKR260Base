@@ -4,7 +4,7 @@
 		compatible = "simple-bus";
 		#address-cells = <2>;
 		#size-cells = <2>;
-		firmware-name = ".bin";
+		firmware-name = "kr_bd_wrapper.bit.bin";
 		clocking1: clocking1 {
 			compatible = "xlnx,fclk";
 			status = "okay";
@@ -29,6 +29,13 @@
 			resets = <&zynqmp_reset 116>, <&zynqmp_reset 117>, <&zynqmp_reset 118>, <&zynqmp_reset 119>;
 			config-afi = < 0 0>, <1 0>, <2 0>, <3 0>, <4 0>, <5 0>, <6 0>, <7 0>, <8 0>, <9 0>, <10 0>, <11 0>, <12 0>, <13 0>, <14 0xa00>, <15 0x000>;
 		};
+		misc_clk_1: misc_clk_1 {
+			clock-div = <1000>;
+			compatible = "fixed-factor-clock";
+			clock-mult = <1000>;
+			clocks = <&zynqmp_clk 71>;
+			#clock-cells = <0>;
+		};
 		misc_clk_0: misc_clk_0 {
 			clock-div = <1000>;
 			compatible = "fixed-factor-clock";
@@ -41,7 +48,7 @@
 			interrupts = < 0 89 4 >;
 			xlnx,sense-of-irq-edge-type = "Rising";
 			xlnx,edk-special = "INTR_CTRL";
-			xlnx,kind-of-intr = <0x1>;
+			xlnx,kind-of-intr = <0x0>;
 			xlnx,kind-of-edge = <0xffffffff>;
 			xlnx,irq-is-level = <1>;
 			xlnx,has-ivr = <1>;
@@ -81,6 +88,28 @@
 			interrupt-names = "irq";
 			xlnx,async-intr = <0xffffffff>;
 			xlnx,name = "axi_intc_0";
+		};
+		axi_timer_0: timer@80010000 {
+			interrupts = < 0 2 >;
+			compatible = "xlnx,axi-timer-2.0" , "xlnx,xps-timer-1.00.a";
+			xlnx,gen1-assert = <1>;
+			clock-frequency = <0x5f5dd18>;
+			xlnx,trig0-assert = <1>;
+			interrupt-parent = <&axi_intc_0>;
+			xlnx,count-width = <32>;
+			xlnx,ip-name = "axi_timer";
+			xlnx,one-timer-only = <0>;
+			reg = <0x0 0x80010000 0x0 0x10000>;
+			clocks = <&misc_clk_1>;
+			xlnx,gen0-assert = <1>;
+			xlnx,mode-64bit = <0>;
+			xlnx,edk-iptype = "PERIPHERAL";
+			status = "okay";
+			xlnx,trig1-assert = <1>;
+			clock-names = "s_axi_aclk";
+			xlnx,enable-timer2 = <1>;
+			interrupt-names = "interrupt";
+			xlnx,name = "axi_timer_0";
 		};
 	};
 };

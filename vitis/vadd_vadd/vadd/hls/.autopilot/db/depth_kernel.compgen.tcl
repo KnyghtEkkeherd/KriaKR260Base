@@ -1,11 +1,5 @@
 # This script segment is generated automatically by AutoPilot
 
-set name depth_kernel_mul_32s_32s_32_1_1
-if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
-}
-
-
 if {${::AESL::PGuard_rtl_comp_handler}} {
 	::AP::rtl_comp_handler depth_kernel_gmem0_m_axi BINDTYPE {interface} TYPE {adapter} IMPL {m_axi}
 }
@@ -13,6 +7,16 @@ if {${::AESL::PGuard_rtl_comp_handler}} {
 
 if {${::AESL::PGuard_rtl_comp_handler}} {
 	::AP::rtl_comp_handler depth_kernel_gmem1_m_axi BINDTYPE {interface} TYPE {adapter} IMPL {m_axi}
+}
+
+
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler depth_kernel_gmem2_m_axi BINDTYPE {interface} TYPE {adapter} IMPL {m_axi}
+}
+
+
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler depth_kernel_gmem3_m_axi BINDTYPE {interface} TYPE {adapter} IMPL {m_axi}
 }
 
 
@@ -25,7 +29,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 
 set axilite_register_dict [dict create]
 set port_control {
-in_img { 
+left_in { 
 	dir I
 	width 64
 	depth 1
@@ -34,7 +38,7 @@ in_img {
 	offset_end 27
 	direct_io 0
 }
-out_img { 
+left_out { 
 	dir I
 	width 64
 	depth 1
@@ -43,13 +47,31 @@ out_img {
 	offset_end 39
 	direct_io 0
 }
+right_in { 
+	dir I
+	width 64
+	depth 1
+	mode ap_none
+	offset 40
+	offset_end 51
+	direct_io 0
+}
+right_out { 
+	dir I
+	width 64
+	depth 1
+	mode ap_none
+	offset 52
+	offset_end 63
+	direct_io 0
+}
 width { 
 	dir I
 	width 32
 	depth 1
 	mode ap_none
-	offset 40
-	offset_end 47
+	offset 64
+	offset_end 71
 	direct_io 0
 }
 height { 
@@ -57,8 +79,8 @@ height {
 	width 32
 	depth 1
 	mode ap_none
-	offset 48
-	offset_end 55
+	offset 72
+	offset_end 79
 	direct_io 0
 }
 ap_start { }
@@ -77,7 +99,7 @@ dict set axilite_register_dict control $port_control
 if {${::AESL::PGuard_simmodel_gen}} {
 	if {[info proc ::AESL_LIB_XILADAPTER::s_axilite_gen] == "::AESL_LIB_XILADAPTER::s_axilite_gen"} {
 		eval "::AESL_LIB_XILADAPTER::s_axilite_gen { \
-			id 8 \
+			id 26 \
 			corename depth_kernel_control_axilite \
 			name depth_kernel_control_s_axi \
 			ports {$port_control} \

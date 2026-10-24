@@ -1,7 +1,7 @@
 {
   "name": "vadd_host",
   "type": "HOST",
-  "platform": "kr260_pfm",
+  "platform": "kr260_pfm_v3",
   "domain": "linux_psu_cortexa53",
   "cpuInstance": "cortex-a53",
   "cpuType": "cortex-a53",
@@ -14,16 +14,27 @@
         "configId": "default",
         "compilerSymbols": [],
         "compilerIncludes": [
-          "../vadd_common/src"
+          "../vadd_common/src",
+          "/home/ws/PetaLinux/sysroots/cortexa72-cortexa53-amd-linux/opt/spinnaker/include"
         ],
         "compilerOptions": [
           "-std\u003dc++17"
         ],
         "linkerLibraries": [
           "uuid",
-          "xrt_coreutil"
+          "xrt_coreutil",
+          "Spinnaker",
+          "GenApi_gcc13_v3_0",
+          "GCBase_gcc13_v3_0",
+          "Log_gcc13_v3_0",
+          "MathParser_gcc13_v3_0",
+          "NodeMapData_gcc13_v3_0",
+          "XmlParser_gcc13_v3_0",
+          "log4cpp_gcc13_v3_0"
         ],
-        "linkerLibraryPaths": [],
+        "linkerLibraryPaths": [
+          "/home/ws/PetaLinux/sysroots/cortexa72-cortexa53-amd-linux/opt/spinnaker/lib"
+        ],
         "linkerOptions": [],
         "x86CompilerSymbols": [],
         "x86CompilerIncludes": [
@@ -34,7 +45,8 @@
         ],
         "x86LinkerLibraries": [
           "uuid",
-          "xrt_coreutil"
+          "xrt_coreutil",
+          "Spinnaker"
         ],
         "x86LinkerLibraryPaths": [],
         "x86LinkerOptions": []

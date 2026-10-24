@@ -1,7 +1,7 @@
 {
   "modelVersion": "1.0",
   "projectName": "vadd",
-  "platform": "kr260_pfm",
+  "platform": "/home/ws/vitis/kr260_pfm_v3/export/kr260_pfm_v3/kr260_pfm_v3.xpfm",
   "externalComponentRefs": [
     "vadd_host",
     "vadd_vadd"

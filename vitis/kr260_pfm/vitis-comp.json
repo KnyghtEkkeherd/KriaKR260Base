@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "/home/ws/vivado/kr260/kr_bd_wrapper.xsa",
+    "xsa": "/home/ws/kr_bd_wrapper.xsa",
     "xsaPathInPlatform": "kr260_pfm/hw/kr_bd_wrapper.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",

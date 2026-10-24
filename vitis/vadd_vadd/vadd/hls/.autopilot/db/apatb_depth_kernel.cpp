@@ -21,10 +21,14 @@
 using namespace std;
 
 // wrapc file define:
-#define AUTOTB_TVIN_in_img "../tv/cdatafile/c.depth_kernel.autotvin_in_img.dat"
-#define AUTOTB_TVOUT_in_img "../tv/cdatafile/c.depth_kernel.autotvout_in_img.dat"
-#define AUTOTB_TVIN_out_img "../tv/cdatafile/c.depth_kernel.autotvin_out_img.dat"
-#define AUTOTB_TVOUT_out_img "../tv/cdatafile/c.depth_kernel.autotvout_out_img.dat"
+#define AUTOTB_TVIN_left_in "../tv/cdatafile/c.depth_kernel.autotvin_left_in.dat"
+#define AUTOTB_TVOUT_left_in "../tv/cdatafile/c.depth_kernel.autotvout_left_in.dat"
+#define AUTOTB_TVIN_left_out "../tv/cdatafile/c.depth_kernel.autotvin_left_out.dat"
+#define AUTOTB_TVOUT_left_out "../tv/cdatafile/c.depth_kernel.autotvout_left_out.dat"
+#define AUTOTB_TVIN_right_in "../tv/cdatafile/c.depth_kernel.autotvin_right_in.dat"
+#define AUTOTB_TVOUT_right_in "../tv/cdatafile/c.depth_kernel.autotvout_right_in.dat"
+#define AUTOTB_TVIN_right_out "../tv/cdatafile/c.depth_kernel.autotvin_right_out.dat"
+#define AUTOTB_TVOUT_right_out "../tv/cdatafile/c.depth_kernel.autotvout_right_out.dat"
 #define AUTOTB_TVIN_width "../tv/cdatafile/c.depth_kernel.autotvin_width.dat"
 #define AUTOTB_TVOUT_width "../tv/cdatafile/c.depth_kernel.autotvout_width.dat"
 #define AUTOTB_TVIN_height "../tv/cdatafile/c.depth_kernel.autotvin_height.dat"
@@ -33,11 +37,17 @@ using namespace std;
 #define AUTOTB_TVOUT_gmem0 "../tv/cdatafile/c.depth_kernel.autotvout_gmem0.dat"
 #define AUTOTB_TVIN_gmem1 "../tv/cdatafile/c.depth_kernel.autotvin_gmem1.dat"
 #define AUTOTB_TVOUT_gmem1 "../tv/cdatafile/c.depth_kernel.autotvout_gmem1.dat"
+#define AUTOTB_TVIN_gmem2 "../tv/cdatafile/c.depth_kernel.autotvin_gmem2.dat"
+#define AUTOTB_TVOUT_gmem2 "../tv/cdatafile/c.depth_kernel.autotvout_gmem2.dat"
+#define AUTOTB_TVIN_gmem3 "../tv/cdatafile/c.depth_kernel.autotvin_gmem3.dat"
+#define AUTOTB_TVOUT_gmem3 "../tv/cdatafile/c.depth_kernel.autotvout_gmem3.dat"
 
 
 // tvout file define:
 #define AUTOTB_TVOUT_PC_gmem0 "../tv/rtldatafile/rtl.depth_kernel.autotvout_gmem0.dat"
 #define AUTOTB_TVOUT_PC_gmem1 "../tv/rtldatafile/rtl.depth_kernel.autotvout_gmem1.dat"
+#define AUTOTB_TVOUT_PC_gmem2 "../tv/rtldatafile/rtl.depth_kernel.autotvout_gmem2.dat"
+#define AUTOTB_TVOUT_PC_gmem3 "../tv/rtldatafile/rtl.depth_kernel.autotvout_gmem3.dat"
 
 
 namespace hls::sim
@@ -1261,36 +1271,60 @@ namespace hls::sim
 
 
 extern "C"
-void depth_kernel_hw_stub_wrapper(void*, void*, hls::sim::Byte<4>, hls::sim::Byte<4>);
+void depth_kernel_hw_stub_wrapper(void*, void*, void*, void*, hls::sim::Byte<4>, hls::sim::Byte<4>);
 
 extern "C"
-void apatb_depth_kernel_hw(void* __xlx_apatb_param_in_img, void* __xlx_apatb_param_out_img, hls::sim::Byte<4> __xlx_apatb_param_width, hls::sim::Byte<4> __xlx_apatb_param_height)
+void apatb_depth_kernel_hw(void* __xlx_apatb_param_left_in, void* __xlx_apatb_param_left_out, void* __xlx_apatb_param_right_in, void* __xlx_apatb_param_right_out, hls::sim::Byte<4> __xlx_apatb_param_width, hls::sim::Byte<4> __xlx_apatb_param_height)
 {
-  static hls::sim::Byte<4> __xlx_offset_byte_param_in_img;
+  static hls::sim::Byte<4> __xlx_offset_byte_param_left_in;
   static hls::sim::Register port0 {
-    .name = "in_img",
+    .name = "left_in",
     .width = 32,
 #ifdef POST_CHECK
 #else
     .owriter = nullptr,
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_in_img),
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_left_in),
 #endif
   };
-  port0.param = &__xlx_offset_byte_param_in_img;
+  port0.param = &__xlx_offset_byte_param_left_in;
 
-  static hls::sim::Byte<4> __xlx_offset_byte_param_out_img;
+  static hls::sim::Byte<4> __xlx_offset_byte_param_left_out;
   static hls::sim::Register port1 {
-    .name = "out_img",
+    .name = "left_out",
     .width = 32,
 #ifdef POST_CHECK
 #else
     .owriter = nullptr,
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_out_img),
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_left_out),
 #endif
   };
-  port1.param = &__xlx_offset_byte_param_out_img;
+  port1.param = &__xlx_offset_byte_param_left_out;
 
+  static hls::sim::Byte<4> __xlx_offset_byte_param_right_in;
   static hls::sim::Register port2 {
+    .name = "right_in",
+    .width = 32,
+#ifdef POST_CHECK
+#else
+    .owriter = nullptr,
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_right_in),
+#endif
+  };
+  port2.param = &__xlx_offset_byte_param_right_in;
+
+  static hls::sim::Byte<4> __xlx_offset_byte_param_right_out;
+  static hls::sim::Register port3 {
+    .name = "right_out",
+    .width = 32,
+#ifdef POST_CHECK
+#else
+    .owriter = nullptr,
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_right_out),
+#endif
+  };
+  port3.param = &__xlx_offset_byte_param_right_out;
+
+  static hls::sim::Register port4 {
     .name = "width",
     .width = 32,
 #ifdef POST_CHECK
@@ -1299,9 +1333,9 @@ void apatb_depth_kernel_hw(void* __xlx_apatb_param_in_img, void* __xlx_apatb_par
     .iwriter = new hls::sim::Writer(AUTOTB_TVIN_width),
 #endif
   };
-  port2.param = &__xlx_apatb_param_width;
+  port4.param = &__xlx_apatb_param_width;
 
-  static hls::sim::Register port3 {
+  static hls::sim::Register port5 {
     .name = "height",
     .width = 32,
 #ifdef POST_CHECK
@@ -1310,12 +1344,12 @@ void apatb_depth_kernel_hw(void* __xlx_apatb_param_in_img, void* __xlx_apatb_par
     .iwriter = new hls::sim::Writer(AUTOTB_TVIN_height),
 #endif
   };
-  port3.param = &__xlx_apatb_param_height;
+  port5.param = &__xlx_apatb_param_height;
 
 #ifdef USE_BINARY_TV_FILE
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port4 {
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port6 {
 #else
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port4 {
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port6 {
 #endif
     .width = 8,
     .asize = 1,
@@ -1333,14 +1367,14 @@ void apatb_depth_kernel_hw(void* __xlx_apatb_param_in_img, void* __xlx_apatb_par
     .hasWrite = { false },
     .max_nbytes = { 0 },
   };
-  port4.param = { __xlx_apatb_param_in_img };
-  port4.mname = { "in_img" };
-  port4.nbytes = { 0 };
+  port6.param = { __xlx_apatb_param_left_in };
+  port6.mname = { "left_in" };
+  port6.nbytes = { 0 };
 
 #ifdef USE_BINARY_TV_FILE
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port5 {
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port7 {
 #else
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port5 {
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port7 {
 #endif
     .width = 8,
     .asize = 1,
@@ -1367,34 +1401,103 @@ void apatb_depth_kernel_hw(void* __xlx_apatb_param_in_img, void* __xlx_apatb_par
     .hasWrite = { true },
     .max_nbytes = { 0 },
   };
-  port5.param = { __xlx_apatb_param_out_img };
-  port5.mname = { "out_img" };
-  port5.nbytes = { 0 };
+  port7.param = { __xlx_apatb_param_left_out };
+  port7.mname = { "left_out" };
+  port7.nbytes = { 0 };
+
+#ifdef USE_BINARY_TV_FILE
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port8 {
+#else
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port8 {
+#endif
+    .width = 8,
+    .asize = 1,
+    .hbm = false,
+    .name = { "gmem2" },
+#ifdef POST_CHECK
+#else
+    .owriter = nullptr,
+#ifdef USE_BINARY_TV_FILE
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_gmem2),
+#else
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_gmem2),
+#endif
+#endif
+    .hasWrite = { false },
+    .max_nbytes = { 0 },
+  };
+  port8.param = { __xlx_apatb_param_right_in };
+  port8.mname = { "right_in" };
+  port8.nbytes = { 0 };
+
+#ifdef USE_BINARY_TV_FILE
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port9 {
+#else
+  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port9 {
+#endif
+    .width = 8,
+    .asize = 1,
+    .hbm = false,
+    .name = { "gmem3" },
+#ifdef POST_CHECK
+#ifdef USE_BINARY_TV_FILE
+    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_gmem3),
+#else
+    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_gmem3),
+#endif
+#else
+#ifdef USE_BINARY_TV_FILE
+    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_gmem3),
+#else
+    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_gmem3),
+#endif
+#ifdef USE_BINARY_TV_FILE
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_gmem3),
+#else
+    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_gmem3),
+#endif
+#endif
+    .hasWrite = { true },
+    .max_nbytes = { 0 },
+  };
+  port9.param = { __xlx_apatb_param_right_out };
+  port9.mname = { "right_out" };
+  port9.nbytes = { 0 };
 
   try {
 #ifdef POST_CHECK
     CodeState = ENTER_WRAPC_PC;
-    check(port5);
+    check(port7);
+    check(port9);
 #else
     static hls::sim::RefTCL tcl("../tv/cdatafile/ref.tcl");
     tcl.containsVLA = 0;
     CodeState = DUMP_INPUTS;
     delay_dump(port0, port0.iwriter, tcl.AESL_transaction);
     delay_dump(port1, port1.iwriter, tcl.AESL_transaction);
-    dump(port2, port2.iwriter, tcl.AESL_transaction);
-    dump(port3, port3.iwriter, tcl.AESL_transaction);
+    delay_dump(port2, port2.iwriter, tcl.AESL_transaction);
+    delay_dump(port3, port3.iwriter, tcl.AESL_transaction);
     dump(port4, port4.iwriter, tcl.AESL_transaction);
     dump(port5, port5.iwriter, tcl.AESL_transaction);
+    dump(port6, port6.iwriter, tcl.AESL_transaction);
+    dump(port7, port7.iwriter, tcl.AESL_transaction);
+    dump(port8, port8.iwriter, tcl.AESL_transaction);
+    dump(port9, port9.iwriter, tcl.AESL_transaction);
     port0.doTCL(tcl);
     port1.doTCL(tcl);
     port2.doTCL(tcl);
     port3.doTCL(tcl);
     port4.doTCL(tcl);
     port5.doTCL(tcl);
+    port6.doTCL(tcl);
+    port7.doTCL(tcl);
+    port8.doTCL(tcl);
+    port9.doTCL(tcl);
     CodeState = CALL_C_DUT;
-    depth_kernel_hw_stub_wrapper(__xlx_apatb_param_in_img, __xlx_apatb_param_out_img, __xlx_apatb_param_width, __xlx_apatb_param_height);
+    depth_kernel_hw_stub_wrapper(__xlx_apatb_param_left_in, __xlx_apatb_param_left_out, __xlx_apatb_param_right_in, __xlx_apatb_param_right_out, __xlx_apatb_param_width, __xlx_apatb_param_height);
     CodeState = DUMP_OUTPUTS;
-    dump(port5, port5.owriter, tcl.AESL_transaction);
+    dump(port7, port7.owriter, tcl.AESL_transaction);
+    dump(port9, port9.owriter, tcl.AESL_transaction);
     tcl.AESL_transaction++;
 #endif
   } catch (const hls::sim::SimException &e) {

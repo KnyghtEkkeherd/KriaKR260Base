@@ -100,10 +100,14 @@ void XDepth_kernel_Continue(XDepth_kernel *InstancePtr);
 void XDepth_kernel_EnableAutoRestart(XDepth_kernel *InstancePtr);
 void XDepth_kernel_DisableAutoRestart(XDepth_kernel *InstancePtr);
 
-void XDepth_kernel_Set_in_img(XDepth_kernel *InstancePtr, u64 Data);
-u64 XDepth_kernel_Get_in_img(XDepth_kernel *InstancePtr);
-void XDepth_kernel_Set_out_img(XDepth_kernel *InstancePtr, u64 Data);
-u64 XDepth_kernel_Get_out_img(XDepth_kernel *InstancePtr);
+void XDepth_kernel_Set_left_in(XDepth_kernel *InstancePtr, u64 Data);
+u64 XDepth_kernel_Get_left_in(XDepth_kernel *InstancePtr);
+void XDepth_kernel_Set_left_out(XDepth_kernel *InstancePtr, u64 Data);
+u64 XDepth_kernel_Get_left_out(XDepth_kernel *InstancePtr);
+void XDepth_kernel_Set_right_in(XDepth_kernel *InstancePtr, u64 Data);
+u64 XDepth_kernel_Get_right_in(XDepth_kernel *InstancePtr);
+void XDepth_kernel_Set_right_out(XDepth_kernel *InstancePtr, u64 Data);
+u64 XDepth_kernel_Get_right_out(XDepth_kernel *InstancePtr);
 void XDepth_kernel_Set_width(XDepth_kernel *InstancePtr, u32 Data);
 u32 XDepth_kernel_Get_width(XDepth_kernel *InstancePtr);
 void XDepth_kernel_Set_height(XDepth_kernel *InstancePtr, u32 Data);

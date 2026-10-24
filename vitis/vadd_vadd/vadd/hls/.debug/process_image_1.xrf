@@ -1,0 +1,44 @@
+Begin Function 'process_image.1'
+
+RTL state condition: (1'b1 == ap_CS_fsm_state1)
+# ST_1
+local size <mul_18> <integer> <Arithmetic> 'mul' <src/depth_kernel.cpp:18>
+size /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:18
+reg: size_reg_140[31:0] lv
+
+local trunc_ln20 <trunc_20> <integer> <> 'trunc' <src/depth_kernel.cpp:20>
+trunc_ln20 /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:20
+reg: trunc_ln20_reg_146[30:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state2)
+# ST_2
+local empty <select_20> <integer> <> 'select' <src/depth_kernel.cpp:20>
+empty /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:20
+empty /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:20
+reg: empty_reg_151[30:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state3)
+# ST_3
+local in_img_read <read_11> <integer> <> 'read' <src/depth_kernel.cpp:11>
+in_img /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:11
+reg: in_img_read_reg_156[63:0] lv
+
+local zext_ln20 <zext_20> <integer> <> 'zext' <src/depth_kernel.cpp:20>
+zext_ln20 /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:20
+reg: zext_ln20_reg_166[63:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state73)
+# ST_73
+local out_img_read <read_11> <integer> <> 'read' <src/depth_kernel.cpp:11>
+out_img /home/ws/vitis/vadd_vadd/src/depth_kernel.cpp:11
+reg: out_img_read_reg_172[63:0] lv
+
+
+RTL state condition: (1'b1 == ap_CS_fsm_state75)
+# ST_75
+
+End Function 'process_image.1'
+

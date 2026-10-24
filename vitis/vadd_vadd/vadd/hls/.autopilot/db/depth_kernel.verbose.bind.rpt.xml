@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'depth_kernel'" level="0">
-<item name = "Date">Thu Sep 24 20:00:06 2026
+<item name = "Date">Sat Oct 24 09:54:23 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">vadd</item>
@@ -24,14 +24,15 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">?, ?, ?, ?, ?, ?, no</column>
+<column name="">?, ?, ?, ?, ?, ?, dataflow</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115">depth_kernel_Pipeline_VITIS_LOOP_17_1, ?, ?, ?, ?, 0, 0, loop pipeline stp</column>
+<column name="grp_process_image_fu_122">process_image, ?, ?, ?, ?, ?, ?, no</column>
+<column name="grp_process_image_1_fu_134">process_image_1, ?, ?, ?, ?, ?, ?, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">

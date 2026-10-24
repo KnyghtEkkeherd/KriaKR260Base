@@ -243,33 +243,57 @@ class AESL_RUNTIME_BC {
     string mName;
 };
 using hls::sim::Byte;
-extern "C" void depth_kernel(Byte<1>*, Byte<1>*, long long, long long, int, int);
-extern "C" void apatb_depth_kernel_hw(volatile void * __xlx_apatb_param_in_img, volatile void * __xlx_apatb_param_out_img, int __xlx_apatb_param_width, int __xlx_apatb_param_height) {
+extern "C" void depth_kernel(Byte<1>*, Byte<1>*, Byte<1>*, Byte<1>*, long long, long long, long long, long long, int, int);
+extern "C" void apatb_depth_kernel_hw(volatile void * __xlx_apatb_param_left_in, volatile void * __xlx_apatb_param_left_out, volatile void * __xlx_apatb_param_right_in, volatile void * __xlx_apatb_param_right_out, int __xlx_apatb_param_width, int __xlx_apatb_param_height) {
 using hls::sim::createStream;
-  // Collect __xlx_in_img__tmp_vec
-std::vector<Byte<1>> __xlx_in_img__tmp_vec;
+  // Collect __xlx_left_in__tmp_vec
+std::vector<Byte<1>> __xlx_left_in__tmp_vec;
 for (size_t i = 0; i < 1; ++i){
-__xlx_in_img__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_in_img)[i]);
+__xlx_left_in__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_left_in)[i]);
 }
-  int __xlx_size_param_in_img = 1;
-  int __xlx_offset_param_in_img = 0;
-  int __xlx_offset_byte_param_in_img = 0*1;
-  // Collect __xlx_out_img__tmp_vec
-std::vector<Byte<1>> __xlx_out_img__tmp_vec;
+  int __xlx_size_param_left_in = 1;
+  int __xlx_offset_param_left_in = 0;
+  int __xlx_offset_byte_param_left_in = 0*1;
+  // Collect __xlx_left_out__tmp_vec
+std::vector<Byte<1>> __xlx_left_out__tmp_vec;
 for (size_t i = 0; i < 1; ++i){
-__xlx_out_img__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_out_img)[i]);
+__xlx_left_out__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_left_out)[i]);
 }
-  int __xlx_size_param_out_img = 1;
-  int __xlx_offset_param_out_img = 0;
-  int __xlx_offset_byte_param_out_img = 0*1;
+  int __xlx_size_param_left_out = 1;
+  int __xlx_offset_param_left_out = 0;
+  int __xlx_offset_byte_param_left_out = 0*1;
+  // Collect __xlx_right_in__tmp_vec
+std::vector<Byte<1>> __xlx_right_in__tmp_vec;
+for (size_t i = 0; i < 1; ++i){
+__xlx_right_in__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_right_in)[i]);
+}
+  int __xlx_size_param_right_in = 1;
+  int __xlx_offset_param_right_in = 0;
+  int __xlx_offset_byte_param_right_in = 0*1;
+  // Collect __xlx_right_out__tmp_vec
+std::vector<Byte<1>> __xlx_right_out__tmp_vec;
+for (size_t i = 0; i < 1; ++i){
+__xlx_right_out__tmp_vec.push_back(((Byte<1>*)__xlx_apatb_param_right_out)[i]);
+}
+  int __xlx_size_param_right_out = 1;
+  int __xlx_offset_param_right_out = 0;
+  int __xlx_offset_byte_param_right_out = 0*1;
   // DUT call
-  depth_kernel(__xlx_in_img__tmp_vec.data(), __xlx_out_img__tmp_vec.data(), __xlx_offset_byte_param_in_img, __xlx_offset_byte_param_out_img, __xlx_apatb_param_width, __xlx_apatb_param_height);
-// print __xlx_apatb_param_in_img
-for (size_t i = 0; i < __xlx_size_param_in_img; ++i) {
-((Byte<1>*)__xlx_apatb_param_in_img)[i] = __xlx_in_img__tmp_vec[__xlx_offset_param_in_img+i];
+  depth_kernel(__xlx_left_in__tmp_vec.data(), __xlx_left_out__tmp_vec.data(), __xlx_right_in__tmp_vec.data(), __xlx_right_out__tmp_vec.data(), __xlx_offset_byte_param_left_in, __xlx_offset_byte_param_left_out, __xlx_offset_byte_param_right_in, __xlx_offset_byte_param_right_out, __xlx_apatb_param_width, __xlx_apatb_param_height);
+// print __xlx_apatb_param_left_in
+for (size_t i = 0; i < __xlx_size_param_left_in; ++i) {
+((Byte<1>*)__xlx_apatb_param_left_in)[i] = __xlx_left_in__tmp_vec[__xlx_offset_param_left_in+i];
 }
-// print __xlx_apatb_param_out_img
-for (size_t i = 0; i < __xlx_size_param_out_img; ++i) {
-((Byte<1>*)__xlx_apatb_param_out_img)[i] = __xlx_out_img__tmp_vec[__xlx_offset_param_out_img+i];
+// print __xlx_apatb_param_left_out
+for (size_t i = 0; i < __xlx_size_param_left_out; ++i) {
+((Byte<1>*)__xlx_apatb_param_left_out)[i] = __xlx_left_out__tmp_vec[__xlx_offset_param_left_out+i];
+}
+// print __xlx_apatb_param_right_in
+for (size_t i = 0; i < __xlx_size_param_right_in; ++i) {
+((Byte<1>*)__xlx_apatb_param_right_in)[i] = __xlx_right_in__tmp_vec[__xlx_offset_param_right_in+i];
+}
+// print __xlx_apatb_param_right_out
+for (size_t i = 0; i < __xlx_size_param_right_out; ++i) {
+((Byte<1>*)__xlx_apatb_param_right_out)[i] = __xlx_right_out__tmp_vec[__xlx_offset_param_right_out+i];
 }
 }

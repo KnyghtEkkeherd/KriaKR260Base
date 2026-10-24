@@ -1,0 +1,178 @@
+<profile>
+<RunData>
+  <RUN_TYPE>synth</RUN_TYPE>
+  <VIVADO_VERSION>v.2026.1</VIVADO_VERSION>
+  <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+</RunData>
+<TimingReport>
+  <TargetClockPeriod>5.000</TargetClockPeriod>
+  <AchievedClockPeriod>3.888</AchievedClockPeriod>
+  <CLOCK_NAME>ap_clk</CLOCK_NAME>
+  <CP_FINAL>3.888</CP_FINAL>
+  <CP_ROUTE>NA</CP_ROUTE>
+  <CP_SYNTH>3.888</CP_SYNTH>
+  <CP_TARGET>5.000</CP_TARGET>
+  <SLACK_FINAL>1.112</SLACK_FINAL>
+  <SLACK_ROUTE></SLACK_ROUTE>
+  <SLACK_SYNTH>1.112</SLACK_SYNTH>
+  <TIMING_MET>TRUE</TIMING_MET>
+  <TNS_FINAL>0.000</TNS_FINAL>
+  <TNS_ROUTE>NA</TNS_ROUTE>
+  <TNS_SYNTH>0.000</TNS_SYNTH>
+  <WNS_FINAL>1.112</WNS_FINAL>
+  <WNS_ROUTE>NA</WNS_ROUTE>
+  <WNS_SYNTH>1.112</WNS_SYNTH>
+</TimingReport>
+<AreaReport>
+  <Resources>
+    <BRAM>2</BRAM>
+    <CLB>0</CLB>
+    <DSP>6</DSP>
+    <FF>5757</FF>
+    <LATCH>0</LATCH>
+    <LUT>5646</LUT>
+    <SRL>1452</SRL>
+    <URAM>0</URAM>
+  </Resources>
+  <AvailableResources>
+    <BRAM>288</BRAM>
+    <CLB>0</CLB>
+    <DSP>1248</DSP>
+    <FF>234240</FF>
+    <LUT>117120</LUT>
+    <URAM>64</URAM>
+  </AvailableResources>
+</AreaReport>
+<RtlModules>
+  <RtlModule CELL="inst" DEPTH="0" FILE_NAME="bd_0_hls_inst_0.v" ORIG_REF_NAME="depth_kernel" TOP_CELL="bd_0_i/hls_inst/inst">
+    <SubModules count="7">control_s_axi_U gmem0_m_axi_U gmem1_m_axi_U gmem2_m_axi_U gmem3_m_axi_U process_image_1_U0 process_image_U0</SubModules>
+    <Resources BRAM="2" DSP="6" FF="5757" LUT="5646" LUTRAM="12" LogicLUT="4182" RAMB18="2" SRL="1452"/>
+  </RtlModule>
+  <RtlModule CELL="inst/control_s_axi_U" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_control_s_axi">
+    <Resources FF="377" LUT="365" LogicLUT="365"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem0_m_axi_U" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_gmem0_m_axi">
+    <Resources BRAM="1" FF="1019" LUT="1058" LogicLUT="769" RAMB18="1" SRL="289"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem1_m_axi_U" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_gmem1_m_axi">
+    <Resources FF="1375" LUT="1310" LogicLUT="874" SRL="436"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem2_m_axi_U" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_gmem2_m_axi">
+    <Resources BRAM="1" FF="1019" LUT="1058" LogicLUT="769" RAMB18="1" SRL="289"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem3_m_axi_U" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_gmem3_m_axi">
+    <Resources FF="1375" LUT="1309" LogicLUT="873" SRL="436"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_1_U0" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_process_image_1">
+    <SubModules count="2">grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89 mul_32s_32s_32_1_1_U19</SubModules>
+    <Resources DSP="3" FF="293" LUT="263" LogicLUT="263"/>
+    <LocalResources FF="239" LUT="164" LogicLUT="164"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89" DEPTH="2" FILE_NAME="depth_kernel_process_image_1.v" ORIG_REF_NAME="depth_kernel_process_image_1_Pipeline_VITIS_LOOP_20_1">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="54" LUT="84" LogicLUT="84"/>
+    <LocalResources FF="52" LUT="12" LogicLUT="12"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_1_U0/grp_process_image_1_Pipeline_VITIS_LOOP_20_1_fu_89/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="depth_kernel_process_image_1_Pipeline_VITIS_LOOP_20_1.v" ORIG_REF_NAME="depth_kernel_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="72" LogicLUT="72"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_1_U0/mul_32s_32s_32_1_1_U19" DEPTH="2" FILE_NAME="depth_kernel_process_image_1.v" ORIG_REF_NAME="depth_kernel_mul_32s_32s_32_1_1">
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_U0" DEPTH="1" FILE_NAME="depth_kernel.v" ORIG_REF_NAME="depth_kernel_process_image">
+    <SubModules count="2">grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89 mul_32s_32s_32_1_1_U6</SubModules>
+    <Resources DSP="3" FF="293" LUT="268" LogicLUT="268"/>
+    <LocalResources FF="239" LUT="167" LogicLUT="167"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89" DEPTH="2" FILE_NAME="depth_kernel_process_image.v" ORIG_REF_NAME="depth_kernel_process_image_Pipeline_VITIS_LOOP_20_1">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="54" LUT="86" LogicLUT="86"/>
+    <LocalResources FF="52" LUT="14" LogicLUT="14"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_U0/grp_process_image_Pipeline_VITIS_LOOP_20_1_fu_89/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="depth_kernel_process_image_Pipeline_VITIS_LOOP_20_1.v" ORIG_REF_NAME="depth_kernel_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="72" LogicLUT="72"/>
+  </RtlModule>
+  <RtlModule CELL="inst/process_image_U0/mul_32s_32s_32_1_1_U6" DEPTH="2" FILE_NAME="depth_kernel_process_image.v" ORIG_REF_NAME="depth_kernel_mul_32s_32s_32_1_1">
+  </RtlModule>
+</RtlModules>
+<TimingPaths>
+  <TPATH DATAPATH_DELAY="3.850" DATAPATH_LOGIC_DELAY="3.508" DATAPATH_NET_DELAY="0.342" ENDPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[31]/D" LOGIC_LEVELS="10" MAX_FANOUT="2" SLACK="1.112" STARTPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST/CLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_PREADD_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_MULTIPLIER_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140[23]_i_8" PRIMITIVE_TYPE="CLB.LUT.LUT2" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[23]_i_1" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[31]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="depth_kernel_process_image_1.v" LINE_NUMBER="757"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="3.850" DATAPATH_LOGIC_DELAY="3.508" DATAPATH_NET_DELAY="0.342" ENDPOINT_PIN="bd_0_i/hls_inst/inst/process_image_U0/size_reg_140_reg[31]/D" LOGIC_LEVELS="10" MAX_FANOUT="2" SLACK="1.112" STARTPOINT_PIN="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_A_B_DATA_INST/CLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_A_B_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_PREADD_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_MULTIPLIER_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140[23]_i_8" PRIMITIVE_TYPE="CLB.LUT.LUT2" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140_reg[23]_i_1" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/size_reg_140_reg[31]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="depth_kernel_process_image.v" LINE_NUMBER="757"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="3.839" DATAPATH_LOGIC_DELAY="3.498" DATAPATH_NET_DELAY="0.341" ENDPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[29]/D" LOGIC_LEVELS="10" MAX_FANOUT="2" SLACK="1.122" STARTPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST/CLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_PREADD_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_MULTIPLIER_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140[23]_i_8" PRIMITIVE_TYPE="CLB.LUT.LUT2" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[23]_i_1" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[29]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="depth_kernel_flow_control_loop_pipe_sequential_init.v" LINE_NUMBER="71"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="3.839" DATAPATH_LOGIC_DELAY="3.498" DATAPATH_NET_DELAY="0.341" ENDPOINT_PIN="bd_0_i/hls_inst/inst/process_image_U0/size_reg_140_reg[29]/D" LOGIC_LEVELS="10" MAX_FANOUT="2" SLACK="1.122" STARTPOINT_PIN="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_A_B_DATA_INST/CLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_A_B_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_PREADD_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_MULTIPLIER_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/tmp_product__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140[23]_i_8" PRIMITIVE_TYPE="CLB.LUT.LUT2" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140_reg[23]_i_1" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/mul_32s_32s_32_1_1_U6/size_reg_140_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_U0/size_reg_140_reg[29]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="depth_kernel_flow_control_loop_pipe_sequential_init.v" LINE_NUMBER="71"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="3.836" DATAPATH_LOGIC_DELAY="3.494" DATAPATH_NET_DELAY="0.342" ENDPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[30]/D" LOGIC_LEVELS="10" MAX_FANOUT="2" SLACK="1.125" STARTPOINT_PIN="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST/CLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_A_B_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_PREADD_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_MULTIPLIER_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/tmp_product__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" FILE_NAME="" LINE_NUMBER=""/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140[23]_i_8" PRIMITIVE_TYPE="CLB.LUT.LUT2" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[23]_i_1" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/mul_32s_32s_32_1_1_U19/size_reg_140_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" FILE_NAME="depth_kernel_mul_32s_32s_32_1_1.v" LINE_NUMBER="44"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/process_image_1_U0/size_reg_140_reg[30]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="depth_kernel_flow_control_loop_pipe_sequential_init.v" LINE_NUMBER="71"/>
+  </TPATH>
+</TimingPaths>
+<VivadoReportFiles>
+  <ReportFile TYPE="design_analysis" PATH="verilog/report/depth_kernel_design_analysis_synth.rpt"/>
+  <ReportFile TYPE="failfast" PATH="verilog/report/depth_kernel_failfast_synth.rpt"/>
+  <ReportFile TYPE="power" PATH="verilog/report/depth_kernel_power_synth.rpt"/>
+  <ReportFile TYPE="timing" PATH="verilog/report/depth_kernel_timing_synth.rpt"/>
+  <ReportFile TYPE="timing_paths" PATH="verilog/report/depth_kernel_timing_paths_synth.rpt"/>
+  <ReportFile TYPE="utilization" PATH="verilog/report/depth_kernel_utilization_synth.rpt"/>
+  <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/depth_kernel_utilization_hierarchical_synth.rpt"/>
+</VivadoReportFiles>
+</profile>

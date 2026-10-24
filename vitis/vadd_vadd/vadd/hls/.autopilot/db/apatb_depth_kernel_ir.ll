@@ -4,21 +4,25 @@ target datalayout = "e-m:e-i64:64-i128:128-i256:256-i512:512-i1024:1024-i2048:20
 target triple = "fpga64-xilinx-none"
 
 ; Function Attrs: inaccessiblemem_or_argmemonly noinline willreturn
-define void @apatb_depth_kernel_ir(i8* noalias nocapture nonnull readonly "maxi" %in_img, i8* noalias nocapture nonnull "maxi" %out_img, i32 %width, i32 %height) local_unnamed_addr #0 {
+define void @apatb_depth_kernel_ir(i8* noalias nocapture nonnull readonly "maxi" %left_in, i8* noalias nocapture nonnull "maxi" %left_out, i8* noalias nocapture nonnull readonly "maxi" %right_in, i8* noalias nocapture nonnull "maxi" %right_out, i32 %width, i32 %height) local_unnamed_addr #0 {
 entry:
-  %in_img_copy = alloca i8, align 512
-  %out_img_copy = alloca i8, align 512
-  call fastcc void @copy_in(i8* nonnull %in_img, i8* nonnull align 512 %in_img_copy, i8* nonnull %out_img, i8* nonnull align 512 %out_img_copy)
-  call void @apatb_depth_kernel_hw(i8* %in_img_copy, i8* %out_img_copy, i32 %width, i32 %height)
-  call void @copy_back(i8* %in_img, i8* %in_img_copy, i8* %out_img, i8* %out_img_copy)
+  %left_in_copy = alloca i8, align 512
+  %left_out_copy = alloca i8, align 512
+  %right_in_copy = alloca i8, align 512
+  %right_out_copy = alloca i8, align 512
+  call fastcc void @copy_in(i8* nonnull %left_in, i8* nonnull align 512 %left_in_copy, i8* nonnull %left_out, i8* nonnull align 512 %left_out_copy, i8* nonnull %right_in, i8* nonnull align 512 %right_in_copy, i8* nonnull %right_out, i8* nonnull align 512 %right_out_copy)
+  call void @apatb_depth_kernel_hw(i8* %left_in_copy, i8* %left_out_copy, i8* %right_in_copy, i8* %right_out_copy, i32 %width, i32 %height)
+  call void @copy_back(i8* %left_in, i8* %left_in_copy, i8* %left_out, i8* %left_out_copy, i8* %right_in, i8* %right_in_copy, i8* %right_out, i8* %right_out_copy)
   ret void
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_in(i8* noalias readonly, i8* noalias align 512, i8* noalias readonly, i8* noalias align 512) unnamed_addr #1 {
+define internal fastcc void @copy_in(i8* noalias readonly, i8* noalias align 512, i8* noalias readonly, i8* noalias align 512, i8* noalias readonly, i8* noalias align 512, i8* noalias readonly, i8* noalias align 512) unnamed_addr #1 {
 entry:
   call fastcc void @onebyonecpy_hls.p0i8(i8* align 512 %1, i8* %0)
   call fastcc void @onebyonecpy_hls.p0i8(i8* align 512 %3, i8* %2)
+  call fastcc void @onebyonecpy_hls.p0i8(i8* align 512 %5, i8* %4)
+  call fastcc void @onebyonecpy_hls.p0i8(i8* align 512 %7, i8* %6)
   ret void
 }
 
@@ -40,29 +44,32 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_out(i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512) unnamed_addr #3 {
+define internal fastcc void @copy_out(i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512) unnamed_addr #3 {
 entry:
   call fastcc void @onebyonecpy_hls.p0i8(i8* %0, i8* align 512 %1)
   call fastcc void @onebyonecpy_hls.p0i8(i8* %2, i8* align 512 %3)
+  call fastcc void @onebyonecpy_hls.p0i8(i8* %4, i8* align 512 %5)
+  call fastcc void @onebyonecpy_hls.p0i8(i8* %6, i8* align 512 %7)
   ret void
 }
 
-declare void @apatb_depth_kernel_hw(i8* %in_img, i8* %out_img, i32 %width, i32 %height)
+declare void @apatb_depth_kernel_hw(i8* %left_in, i8* %left_out, i8* %right_in, i8* %right_out, i32 %width, i32 %height)
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_back(i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512) unnamed_addr #3 {
+define internal fastcc void @copy_back(i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512, i8* noalias, i8* noalias readonly align 512) unnamed_addr #3 {
 entry:
   call fastcc void @onebyonecpy_hls.p0i8(i8* %2, i8* align 512 %3)
+  call fastcc void @onebyonecpy_hls.p0i8(i8* %6, i8* align 512 %7)
   ret void
 }
 
-declare void @depth_kernel_hw_stub(i8* noalias nocapture nonnull readonly, i8* noalias nocapture nonnull, i32, i32)
+declare void @depth_kernel_hw_stub(i8* noalias nocapture nonnull readonly, i8* noalias nocapture nonnull, i8* noalias nocapture nonnull readonly, i8* noalias nocapture nonnull, i32, i32)
 
-define void @depth_kernel_hw_stub_wrapper(i8* %in_img, i8* %out_img, i32 %width, i32 %height) #4 {
+define void @depth_kernel_hw_stub_wrapper(i8* %left_in, i8* %left_out, i8* %right_in, i8* %right_out, i32 %width, i32 %height) #4 {
 entry:
-  call void @copy_out(i8* null, i8* %in_img, i8* null, i8* %out_img)
-  call void @depth_kernel_hw_stub(i8* %in_img, i8* %out_img, i32 %width, i32 %height)
-  call void @copy_in(i8* null, i8* %in_img, i8* null, i8* %out_img)
+  call void @copy_out(i8* null, i8* %left_in, i8* null, i8* %left_out, i8* null, i8* %right_in, i8* null, i8* %right_out)
+  call void @depth_kernel_hw_stub(i8* %left_in, i8* %left_out, i8* %right_in, i8* %right_out, i32 %width, i32 %height)
+  call void @copy_in(i8* null, i8* %left_in, i8* null, i8* %left_out, i8* null, i8* %right_in, i8* null, i8* %right_out)
   ret void
 }
 

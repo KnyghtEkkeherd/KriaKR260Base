@@ -8,7 +8,7 @@
 `timescale 1ns/1ps
 (* DowngradeIPIdentifiedWarnings="yes" *) module depth_kernel_control_s_axi
 #(parameter
-    C_S_AXI_ADDR_WIDTH = 6,
+    C_S_AXI_ADDR_WIDTH = 7,
     C_S_AXI_DATA_WIDTH = 32
 )(
     input  wire                          ACLK,
@@ -32,8 +32,10 @@
     output wire                          RVALID,
     input  wire                          RREADY,
     output wire                          interrupt,
-    output wire [63:0]                   in_img,
-    output wire [63:0]                   out_img,
+    output wire [63:0]                   left_in,
+    output wire [63:0]                   left_out,
+    output wire [63:0]                   right_in,
+    output wire [63:0]                   right_out,
     output wire [31:0]                   width,
     output wire [31:0]                   height,
     output wire                          ap_start,
@@ -66,48 +68,64 @@
 //        bit 0 - ap_done (Read/TOW)
 //        bit 1 - ap_ready (Read/TOW)
 //        others - reserved
-// 0x10 : Data signal of in_img
-//        bit 31~0 - in_img[31:0] (Read/Write)
-// 0x14 : Data signal of in_img
-//        bit 31~0 - in_img[63:32] (Read/Write)
+// 0x10 : Data signal of left_in
+//        bit 31~0 - left_in[31:0] (Read/Write)
+// 0x14 : Data signal of left_in
+//        bit 31~0 - left_in[63:32] (Read/Write)
 // 0x18 : reserved
-// 0x1c : Data signal of out_img
-//        bit 31~0 - out_img[31:0] (Read/Write)
-// 0x20 : Data signal of out_img
-//        bit 31~0 - out_img[63:32] (Read/Write)
+// 0x1c : Data signal of left_out
+//        bit 31~0 - left_out[31:0] (Read/Write)
+// 0x20 : Data signal of left_out
+//        bit 31~0 - left_out[63:32] (Read/Write)
 // 0x24 : reserved
-// 0x28 : Data signal of width
+// 0x28 : Data signal of right_in
+//        bit 31~0 - right_in[31:0] (Read/Write)
+// 0x2c : Data signal of right_in
+//        bit 31~0 - right_in[63:32] (Read/Write)
+// 0x30 : reserved
+// 0x34 : Data signal of right_out
+//        bit 31~0 - right_out[31:0] (Read/Write)
+// 0x38 : Data signal of right_out
+//        bit 31~0 - right_out[63:32] (Read/Write)
+// 0x3c : reserved
+// 0x40 : Data signal of width
 //        bit 31~0 - width[31:0] (Read/Write)
-// 0x2c : reserved
-// 0x30 : Data signal of height
+// 0x44 : reserved
+// 0x48 : Data signal of height
 //        bit 31~0 - height[31:0] (Read/Write)
-// 0x34 : reserved
+// 0x4c : reserved
 // (SC = Self Clear, COR = Clear on Read, TOW = Toggle on Write, COH = Clear on Handshake)
 
 //------------------------Parameter----------------------
 localparam
-    ADDR_AP_CTRL        = 6'h00,
-    ADDR_GIE            = 6'h04,
-    ADDR_IER            = 6'h08,
-    ADDR_ISR            = 6'h0c,
-    ADDR_IN_IMG_DATA_0  = 6'h10,
-    ADDR_IN_IMG_DATA_1  = 6'h14,
-    ADDR_IN_IMG_CTRL    = 6'h18,
-    ADDR_OUT_IMG_DATA_0 = 6'h1c,
-    ADDR_OUT_IMG_DATA_1 = 6'h20,
-    ADDR_OUT_IMG_CTRL   = 6'h24,
-    ADDR_WIDTH_DATA_0   = 6'h28,
-    ADDR_WIDTH_CTRL     = 6'h2c,
-    ADDR_HEIGHT_DATA_0  = 6'h30,
-    ADDR_HEIGHT_CTRL    = 6'h34,
-    WRIDLE              = 2'd0,
-    WRDATA              = 2'd1,
-    WRRESP              = 2'd2,
-    WRRESET             = 2'd3,
-    RDIDLE              = 2'd0,
-    RDDATA              = 2'd1,
-    RDRESET             = 2'd2,
-    ADDR_BITS                = 6;
+    ADDR_AP_CTRL          = 7'h00,
+    ADDR_GIE              = 7'h04,
+    ADDR_IER              = 7'h08,
+    ADDR_ISR              = 7'h0c,
+    ADDR_LEFT_IN_DATA_0   = 7'h10,
+    ADDR_LEFT_IN_DATA_1   = 7'h14,
+    ADDR_LEFT_IN_CTRL     = 7'h18,
+    ADDR_LEFT_OUT_DATA_0  = 7'h1c,
+    ADDR_LEFT_OUT_DATA_1  = 7'h20,
+    ADDR_LEFT_OUT_CTRL    = 7'h24,
+    ADDR_RIGHT_IN_DATA_0  = 7'h28,
+    ADDR_RIGHT_IN_DATA_1  = 7'h2c,
+    ADDR_RIGHT_IN_CTRL    = 7'h30,
+    ADDR_RIGHT_OUT_DATA_0 = 7'h34,
+    ADDR_RIGHT_OUT_DATA_1 = 7'h38,
+    ADDR_RIGHT_OUT_CTRL   = 7'h3c,
+    ADDR_WIDTH_DATA_0     = 7'h40,
+    ADDR_WIDTH_CTRL       = 7'h44,
+    ADDR_HEIGHT_DATA_0    = 7'h48,
+    ADDR_HEIGHT_CTRL      = 7'h4c,
+    WRIDLE                = 2'd0,
+    WRDATA                = 2'd1,
+    WRRESP                = 2'd2,
+    WRRESET               = 2'd3,
+    RDIDLE                = 2'd0,
+    RDDATA                = 2'd1,
+    RDRESET               = 2'd2,
+    ADDR_BITS                = 7;
 
 //------------------------Local signal-------------------
     reg  [1:0]                    wstate = WRRESET;
@@ -138,8 +156,10 @@ localparam
     reg                           int_gie = 1'b0;
     reg  [1:0]                    int_ier = 2'b0;
     reg  [1:0]                    int_isr = 2'b0;
-    reg  [63:0]                   int_in_img = 'b0;
-    reg  [63:0]                   int_out_img = 'b0;
+    reg  [63:0]                   int_left_in = 'b0;
+    reg  [63:0]                   int_left_out = 'b0;
+    reg  [63:0]                   int_right_in = 'b0;
+    reg  [63:0]                   int_right_out = 'b0;
     reg  [31:0]                   int_width = 'b0;
     reg  [31:0]                   int_height = 'b0;
 
@@ -252,17 +272,29 @@ always @(posedge ACLK) begin
                 ADDR_ISR: begin
                     rdata <= int_isr;
                 end
-                ADDR_IN_IMG_DATA_0: begin
-                    rdata <= int_in_img[31:0];
+                ADDR_LEFT_IN_DATA_0: begin
+                    rdata <= int_left_in[31:0];
                 end
-                ADDR_IN_IMG_DATA_1: begin
-                    rdata <= int_in_img[63:32];
+                ADDR_LEFT_IN_DATA_1: begin
+                    rdata <= int_left_in[63:32];
                 end
-                ADDR_OUT_IMG_DATA_0: begin
-                    rdata <= int_out_img[31:0];
+                ADDR_LEFT_OUT_DATA_0: begin
+                    rdata <= int_left_out[31:0];
                 end
-                ADDR_OUT_IMG_DATA_1: begin
-                    rdata <= int_out_img[63:32];
+                ADDR_LEFT_OUT_DATA_1: begin
+                    rdata <= int_left_out[63:32];
+                end
+                ADDR_RIGHT_IN_DATA_0: begin
+                    rdata <= int_right_in[31:0];
+                end
+                ADDR_RIGHT_IN_DATA_1: begin
+                    rdata <= int_right_in[63:32];
+                end
+                ADDR_RIGHT_OUT_DATA_0: begin
+                    rdata <= int_right_out[31:0];
+                end
+                ADDR_RIGHT_OUT_DATA_1: begin
+                    rdata <= int_right_out[63:32];
                 end
                 ADDR_WIDTH_DATA_0: begin
                     rdata <= int_width[31:0];
@@ -283,8 +315,10 @@ assign ap_start      = int_ap_start;
 assign task_ap_done  = (ap_done && !auto_restart_status) || auto_restart_done;
 assign task_ap_ready = ap_ready && !int_auto_restart;
 assign ap_continue   = int_ap_continue || auto_restart_status;
-assign in_img        = int_in_img;
-assign out_img       = int_out_img;
+assign left_in       = int_left_in;
+assign left_out      = int_left_out;
+assign right_in      = int_right_in;
+assign right_out     = int_right_out;
 assign width         = int_width;
 assign height        = int_height;
 // int_interrupt
@@ -452,43 +486,83 @@ always @(posedge ACLK) begin
     end
 end
 
-// int_in_img[31:0]
+// int_left_in[31:0]
 always @(posedge ACLK) begin
     if (ARESET)
-        int_in_img[31:0] <= 0;
+        int_left_in[31:0] <= 0;
     else if (ACLK_EN) begin
-        if (w_hs && waddr == ADDR_IN_IMG_DATA_0)
-            int_in_img[31:0] <= (WDATA[31:0] & wmask) | (int_in_img[31:0] & ~wmask);
+        if (w_hs && waddr == ADDR_LEFT_IN_DATA_0)
+            int_left_in[31:0] <= (WDATA[31:0] & wmask) | (int_left_in[31:0] & ~wmask);
     end
 end
 
-// int_in_img[63:32]
+// int_left_in[63:32]
 always @(posedge ACLK) begin
     if (ARESET)
-        int_in_img[63:32] <= 0;
+        int_left_in[63:32] <= 0;
     else if (ACLK_EN) begin
-        if (w_hs && waddr == ADDR_IN_IMG_DATA_1)
-            int_in_img[63:32] <= (WDATA[31:0] & wmask) | (int_in_img[63:32] & ~wmask);
+        if (w_hs && waddr == ADDR_LEFT_IN_DATA_1)
+            int_left_in[63:32] <= (WDATA[31:0] & wmask) | (int_left_in[63:32] & ~wmask);
     end
 end
 
-// int_out_img[31:0]
+// int_left_out[31:0]
 always @(posedge ACLK) begin
     if (ARESET)
-        int_out_img[31:0] <= 0;
+        int_left_out[31:0] <= 0;
     else if (ACLK_EN) begin
-        if (w_hs && waddr == ADDR_OUT_IMG_DATA_0)
-            int_out_img[31:0] <= (WDATA[31:0] & wmask) | (int_out_img[31:0] & ~wmask);
+        if (w_hs && waddr == ADDR_LEFT_OUT_DATA_0)
+            int_left_out[31:0] <= (WDATA[31:0] & wmask) | (int_left_out[31:0] & ~wmask);
     end
 end
 
-// int_out_img[63:32]
+// int_left_out[63:32]
 always @(posedge ACLK) begin
     if (ARESET)
-        int_out_img[63:32] <= 0;
+        int_left_out[63:32] <= 0;
     else if (ACLK_EN) begin
-        if (w_hs && waddr == ADDR_OUT_IMG_DATA_1)
-            int_out_img[63:32] <= (WDATA[31:0] & wmask) | (int_out_img[63:32] & ~wmask);
+        if (w_hs && waddr == ADDR_LEFT_OUT_DATA_1)
+            int_left_out[63:32] <= (WDATA[31:0] & wmask) | (int_left_out[63:32] & ~wmask);
+    end
+end
+
+// int_right_in[31:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_right_in[31:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_RIGHT_IN_DATA_0)
+            int_right_in[31:0] <= (WDATA[31:0] & wmask) | (int_right_in[31:0] & ~wmask);
+    end
+end
+
+// int_right_in[63:32]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_right_in[63:32] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_RIGHT_IN_DATA_1)
+            int_right_in[63:32] <= (WDATA[31:0] & wmask) | (int_right_in[63:32] & ~wmask);
+    end
+end
+
+// int_right_out[31:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_right_out[31:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_RIGHT_OUT_DATA_0)
+            int_right_out[31:0] <= (WDATA[31:0] & wmask) | (int_right_out[31:0] & ~wmask);
+    end
+end
+
+// int_right_out[63:32]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_right_out[63:32] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_RIGHT_OUT_DATA_1)
+            int_right_out[63:32] <= (WDATA[31:0] & wmask) | (int_right_out[63:32] & ~wmask);
     end
 end
 

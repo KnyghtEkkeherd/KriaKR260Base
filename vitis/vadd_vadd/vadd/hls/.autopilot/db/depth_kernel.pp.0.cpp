@@ -153,29 +153,53 @@ extern "C" {
 }
 # 2 "<built-in>" 2
 # 1 "src/depth_kernel.cpp" 2
-extern "C" __attribute__((sdx_kernel("depth_kernel", 0))) void depth_kernel(
+# 10 "src/depth_kernel.cpp"
+static void process_image(
     const unsigned char *in_img,
     unsigned char *out_img,
     int width,
     int height)
 {
+#pragma HLS INLINE off
+
+    int size = width * height;
+
+    VITIS_LOOP_20_1: for (int i = 0; i < size; i++) {
+#pragma HLS PIPELINE II=1
+        unsigned char pixel = in_img[i];
+        out_img[i] = 255 - pixel;
+
+    }
+}
+
+extern "C" __attribute__((sdx_kernel("depth_kernel", 0))) void depth_kernel(
+    const unsigned char *left_in,
+    unsigned char *left_out,
+    const unsigned char *right_in,
+    unsigned char *right_out,
+    int width,
+    int height)
+{
 #line 1 "directive"
 #pragma HLSDIRECTIVE TOP name=depth_kernel
-# 6 "src/depth_kernel.cpp"
+# 35 "src/depth_kernel.cpp"
 
-#pragma HLS INTERFACE m_axi port=in_img offset=slave bundle=gmem0
-#pragma HLS INTERFACE m_axi port=out_img offset=slave bundle=gmem1
-#pragma HLS INTERFACE s_axilite port=in_img bundle=control
-#pragma HLS INTERFACE s_axilite port=out_img bundle=control
+#pragma HLS INTERFACE m_axi port=left_in offset=slave bundle=gmem0
+#pragma HLS INTERFACE m_axi port=left_out offset=slave bundle=gmem1
+#pragma HLS INTERFACE m_axi port=right_in offset=slave bundle=gmem2
+#pragma HLS INTERFACE m_axi port=right_out offset=slave bundle=gmem3
+#pragma HLS INTERFACE s_axilite port=left_in bundle=control
+#pragma HLS INTERFACE s_axilite port=left_out bundle=control
+#pragma HLS INTERFACE s_axilite port=right_in bundle=control
+#pragma HLS INTERFACE s_axilite port=right_out bundle=control
 #pragma HLS INTERFACE s_axilite port=width bundle=control
 #pragma HLS INTERFACE s_axilite port=height bundle=control
 #pragma HLS INTERFACE s_axilite port=return bundle=control
 
-    int size = width * height;
+#pragma HLS DATAFLOW
+    process_image(left_in, left_out, width, height);
+    process_image(right_in, right_out, width, height);
 
-    VITIS_LOOP_17_1: for (int i = 0; i < size; i++) {
-#pragma HLS PIPELINE II=1
-        unsigned char pixel = in_img[i];
-        out_img[i] = 255 - pixel;
-    }
+
+
 }

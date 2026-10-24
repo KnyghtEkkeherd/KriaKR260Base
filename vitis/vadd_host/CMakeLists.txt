@@ -29,7 +29,7 @@ set_property(CACHE VITIS_TARGET
 )
 
 set(VITIS_PLATFORM_PATH
-/home/ws/vitis/kr260_pfm/export/kr260_pfm/kr260_pfm.xpfm
+/home/ws/vitis/kr260_pfm_v3/export/kr260_pfm_v3/kr260_pfm_v3.xpfm
 CACHE STRING
 "Vitis Platform"
 )

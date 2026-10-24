@@ -1,7 +1,7 @@
 sdt: hw_artifacts/psu_cortexa53_0_baremetal.dts
 family: ZynqMP
 path: /home/ws/vitis/kr260_pfm/zynqmp_fsbl/zynqmp_fsbl_bsp
-config: None
+config: default
 os: standalone
 os_info:
   standalone:
@@ -218,6 +218,10 @@ drv_info:
     driver: intc
     ip_name: axi_intc
     path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/intc_v3_22
+  axi_timer_0:
+    driver: tmrctr
+    ip_name: axi_timer
+    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/tmrctr_v4_15
   psu_acpu_gic:
     driver: scugic
     ip_name: psu_acpu_gic
@@ -503,6 +507,7 @@ lib_config:
       default: Default
       options:
       - Default
+      - axi_timer_0
       - psu_ttc_9
       - psu_ttc_6
       - psu_ttc_3
@@ -516,6 +521,7 @@ lib_config:
       default: None
       options:
       - None
+      - axi_timer_0
       - psu_ttc_9
       - psu_ttc_6
       - psu_ttc_3

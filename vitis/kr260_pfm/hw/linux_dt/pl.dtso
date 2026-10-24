@@ -2,7 +2,15 @@
 /plugin/;
 
 &fpga_full {
-        firmware-name = ".bin";
+        firmware-name = "kr_bd_wrapper.bit.bin";
+
+        misc_clk_1: misc_clk_1 {
+                #clock-cells = <0x0>;
+                clocks = <&zynqmp_clk 0x47>;
+                clock-mult = <0x3e8>;
+                compatible = "fixed-factor-clock";
+                clock-div = <0x3e8>;
+        };
 
         misc_clk_0: misc_clk_0 {
                 #clock-cells = <0x0>;
@@ -81,11 +89,33 @@
                 xlnx,has-ivr = <0x1>;
                 xlnx,irq-is-level = <0x1>;
                 xlnx,kind-of-edge = <0xffffffff>;
-                xlnx,kind-of-intr = <0x1>;
+                xlnx,kind-of-intr = <0x0>;
                 xlnx,edk-special = "INTR_CTRL";
                 xlnx,sense-of-irq-edge-type = "Rising";
                 interrupts = <0x0 0x59 0x4>;
                 #interrupt-cells = <0x2>;
+        };
+
+        axi_timer_0: timer@80010000 {
+                xlnx,name = "axi_timer_0";
+                interrupt-names = "interrupt";
+                xlnx,enable-timer2 = <0x1>;
+                clock-names = "s_axi_aclk";
+                xlnx,trig1-assert = <0x1>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,mode-64bit = <0x0>;
+                xlnx,gen0-assert = <0x1>;
+                clocks = <&misc_clk_1>;
+                reg = <0x0 0x80010000 0x0 0x10000>;
+                xlnx,one-timer-only = <0x0>;
+                xlnx,ip-name = "axi_timer";
+                xlnx,count-width = <0x20>;
+                interrupt-parent = <&axi_intc_0>;
+                xlnx,trig0-assert = <0x1>;
+                clock-frequency = <0x5f5dd18>;
+                xlnx,gen1-assert = <0x1>;
+                compatible = "xlnx,axi-timer-2.0", "xlnx,xps-timer-1.00.a";
+                interrupts = <0x0 0x2>;
         };
 };
 

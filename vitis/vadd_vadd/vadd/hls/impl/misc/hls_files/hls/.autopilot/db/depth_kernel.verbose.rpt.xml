@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'depth_kernel'" level="0">
-<item name = "Date">Thu Sep 24 20:00:06 2026
+<item name = "Date">Sat Oct 24 09:54:23 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">vadd</item>
@@ -24,14 +24,15 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">?, ?, ?, ?, ?, ?, no</column>
+<column name="">?, ?, ?, ?, ?, ?, dataflow</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115">depth_kernel_Pipeline_VITIS_LOOP_17_1, ?, ?, ?, ?, 0, 0, loop pipeline stp</column>
+<column name="process_image_U0">process_image, ?, ?, ?, ?, ?, ?, no</column>
+<column name="process_image_1_U0">process_image_1, ?, ?, ?, ?, ?, ?, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -48,25 +49,27 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 82, -</column>
+<column name="Expression">-, -, 0, 28, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">2, 3, 1660, 2121, 0</column>
+<column name="Instance">4, 6, 4004, 6380, 0</column>
 <column name="Memory">-, -, -, -, -</column>
-<column name="Multiplexer">-, -, 0, 916, -</column>
-<column name="Register">-, -, 438, -, -</column>
+<column name="Multiplexer">-, -, 0, 18, -</column>
+<column name="Register">-, -, 8, -, -</column>
 <specialColumn name="Available">288, 1248, 234240, 117120, 64</specialColumn>
-<specialColumn name="Utilization (%)">~0, ~0, ~0, 2, 0</specialColumn>
+<specialColumn name="Utilization (%)">1, ~0, 1, 5, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="control_s_axi_U">control_s_axi, 0, 0, 252, 424, 0</column>
-<column name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115">depth_kernel_Pipeline_VITIS_LOOP_17_1, 0, 0, 54, 153, 0</column>
+<column name="control_s_axi_U">control_s_axi, 0, 0, 392, 680, 0</column>
 <column name="gmem0_m_axi_U">gmem0_m_axi, 2, 0, 707, 757, 0</column>
 <column name="gmem1_m_axi_U">gmem1_m_axi, 0, 0, 647, 767, 0</column>
-<column name="mul_32s_32s_32_1_1_U6">mul_32s_32s_32_1_1, 0, 3, 0, 20, 0</column>
+<column name="gmem2_m_axi_U">gmem2_m_axi, 2, 0, 707, 757, 0</column>
+<column name="gmem3_m_axi_U">gmem3_m_axi, 0, 0, 647, 767, 0</column>
+<column name="process_image_U0">process_image, 0, 3, 452, 1326, 0</column>
+<column name="process_image_1_U0">process_image_1, 0, 3, 452, 1326, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -83,52 +86,38 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="ap_ext_blocking_cur_n">and, 0, 0, 2, 1, 1</column>
 <column name="ap_ext_blocking_n">and, 0, 0, 2, 1, 1</column>
-<column name="ap_int_blocking_n">and, 0, 0, 2, 1, 2</column>
-<column name="ap_str_blocking_n">and, 0, 0, 2, 1, 2</column>
-<column name="icmp_ln17_fu_134_p2">icmp, 0, 0, 39, 32, 1</column>
-<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state4_io">or, 0, 0, 2, 1, 1</column>
-<column name="empty_fu_139_p3">select, 0, 0, 31, 1, 31</column>
+<column name="ap_ext_blocking_sub_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_idle">and, 0, 0, 2, 1, 1</column>
+<column name="ap_int_blocking_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_int_blocking_sub_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_str_blocking_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_str_blocking_sub_n">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_continue">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_done">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_ready">and, 0, 0, 2, 1, 1</column>
+<column name="process_image_1_U0_ap_start">and, 0, 0, 2, 1, 1</column>
+<column name="process_image_U0_ap_start">and, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_process_image_1_U0_ap_ready">or, 0, 0, 2, 1, 1</column>
+<column name="ap_sync_process_image_U0_ap_ready">or, 0, 0, 2, 1, 1</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_NS_fsm">764, 145, 1, 145</column>
-<column name="ap_done">9, 2, 1, 2</column>
-<column name="gmem0_0_ARADDR">14, 3, 64, 192</column>
-<column name="gmem0_0_ARLEN">14, 3, 32, 96</column>
-<column name="gmem0_0_ARVALID">14, 3, 1, 3</column>
-<column name="gmem0_0_RREADY">9, 2, 1, 2</column>
-<column name="gmem0_blk_n_AR">9, 2, 1, 2</column>
-<column name="gmem1_0_AWADDR">14, 3, 64, 192</column>
-<column name="gmem1_0_AWLEN">14, 3, 32, 96</column>
-<column name="gmem1_0_AWVALID">14, 3, 1, 3</column>
-<column name="gmem1_0_BREADY">14, 3, 1, 3</column>
-<column name="gmem1_0_WVALID">9, 2, 1, 2</column>
-<column name="gmem1_blk_n_AW">9, 2, 1, 2</column>
-<column name="gmem1_blk_n_B">9, 2, 1, 2</column>
+<column name="ap_sync_reg_process_image_1_U0_ap_ready">9, 2, 1, 2</column>
+<column name="ap_sync_reg_process_image_U0_ap_ready">9, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="ap_CS_fsm">144, 0, 144, 0</column>
-<column name="ap_done_reg">1, 0, 1, 0</column>
 <column name="ap_ext_blocking_n_reg">1, 0, 1, 0</column>
 <column name="ap_int_blocking_n_reg">1, 0, 1, 0</column>
 <column name="ap_rst_n_inv">1, 0, 1, 0</column>
 <column name="ap_rst_reg_1">1, 0, 1, 0</column>
 <column name="ap_rst_reg_2">1, 0, 1, 0</column>
 <column name="ap_str_blocking_n_reg">1, 0, 1, 0</column>
-<column name="empty_reg_196">31, 0, 31, 0</column>
-<column name="grp_depth_kernel_Pipeline_VITIS_LOOP_17_1_fu_115_ap_start_reg">1, 0, 1, 0</column>
-<column name="height_read_reg_163">32, 0, 32, 0</column>
-<column name="in_img_read_reg_190">64, 0, 64, 0</column>
-<column name="out_img_read_reg_184">64, 0, 64, 0</column>
-<column name="size_reg_173">32, 0, 32, 0</column>
-<column name="trunc_ln17_reg_179">31, 0, 31, 0</column>
-<column name="width_read_reg_168">32, 0, 32, 0</column>
+<column name="ap_sync_reg_process_image_1_U0_ap_ready">1, 0, 1, 0</column>
+<column name="ap_sync_reg_process_image_U0_ap_ready">1, 0, 1, 0</column>
 </table>
 </item>
 </section>
@@ -140,14 +129,14 @@
 <keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
 <column name="s_axi_control_AWVALID">in, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_AWREADY">out, 1, s_axi, control, scalar</column>
-<column name="s_axi_control_AWADDR">in, 6, s_axi, control, scalar</column>
+<column name="s_axi_control_AWADDR">in, 7, s_axi, control, scalar</column>
 <column name="s_axi_control_WVALID">in, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_WREADY">out, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_WDATA">in, 32, s_axi, control, scalar</column>
 <column name="s_axi_control_WSTRB">in, 4, s_axi, control, scalar</column>
 <column name="s_axi_control_ARVALID">in, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_ARREADY">out, 1, s_axi, control, scalar</column>
-<column name="s_axi_control_ARADDR">in, 6, s_axi, control, scalar</column>
+<column name="s_axi_control_ARADDR">in, 7, s_axi, control, scalar</column>
 <column name="s_axi_control_RVALID">out, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_RREADY">in, 1, s_axi, control, scalar</column>
 <column name="s_axi_control_RDATA">out, 32, s_axi, control, scalar</column>
@@ -256,6 +245,96 @@
 <column name="m_axi_gmem1_BRESP">in, 2, m_axi, gmem1, pointer</column>
 <column name="m_axi_gmem1_BID">in, 1, m_axi, gmem1, pointer</column>
 <column name="m_axi_gmem1_BUSER">in, 1, m_axi, gmem1, pointer</column>
+<column name="m_axi_gmem2_AWVALID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWREADY">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWADDR">out, 64, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWLEN">out, 8, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWSIZE">out, 3, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWBURST">out, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWLOCK">out, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWCACHE">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWPROT">out, 3, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWQOS">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWREGION">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_AWUSER">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WVALID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WREADY">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WDATA">out, 32, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WSTRB">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WLAST">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_WUSER">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARVALID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARREADY">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARADDR">out, 64, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARID">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARLEN">out, 8, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARSIZE">out, 3, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARBURST">out, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARLOCK">out, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARCACHE">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARPROT">out, 3, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARQOS">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARREGION">out, 4, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_ARUSER">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RVALID">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RREADY">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RDATA">in, 32, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RLAST">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RID">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RUSER">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_RRESP">in, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_BVALID">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_BREADY">out, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_BRESP">in, 2, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_BID">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem2_BUSER">in, 1, m_axi, gmem2, pointer</column>
+<column name="m_axi_gmem3_AWVALID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWREADY">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWADDR">out, 64, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWLEN">out, 8, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWSIZE">out, 3, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWBURST">out, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWLOCK">out, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWCACHE">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWPROT">out, 3, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWQOS">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWREGION">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_AWUSER">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WVALID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WREADY">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WDATA">out, 32, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WSTRB">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WLAST">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_WUSER">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARVALID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARREADY">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARADDR">out, 64, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARID">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARLEN">out, 8, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARSIZE">out, 3, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARBURST">out, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARLOCK">out, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARCACHE">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARPROT">out, 3, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARQOS">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARREGION">out, 4, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_ARUSER">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RVALID">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RREADY">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RDATA">in, 32, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RLAST">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RID">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RUSER">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_RRESP">in, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_BVALID">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_BREADY">out, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_BRESP">in, 2, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_BID">in, 1, m_axi, gmem3, pointer</column>
+<column name="m_axi_gmem3_BUSER">in, 1, m_axi, gmem3, pointer</column>
 </table>
 </item>
 </section>

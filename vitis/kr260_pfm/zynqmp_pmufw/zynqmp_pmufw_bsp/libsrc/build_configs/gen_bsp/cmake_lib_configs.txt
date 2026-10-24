@@ -12,7 +12,7 @@
 -- Detecting CXX compile features - done
 -- The ASM compiler identification is GNU
 -- Found assembler: /opt/Xilinx/2026.1/Vitis/gnu/microblaze/lin/bin/mb-gcc
--- Configuring done (0.8s)
+-- Configuring done (0.9s)
 -- Generating done (0.1s)
 -- Build files have been written to: /home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp
 -- Cache values

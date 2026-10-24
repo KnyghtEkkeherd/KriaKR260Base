@@ -5,7 +5,7 @@ XIntc_Config XIntc_ConfigTable[] __attribute__ ((section (".drvcfg_sec"))) = {
 	{
 		"xlnx,axi-intc-4.1", /* compatible */
 		0x80000000, /* reg */
-		0x1, /* xlnx,kind-of-intr */
+		0x0, /* xlnx,kind-of-intr */
 		0x0, /* xlnx,is-fast */
 		0x10, /* xlnx,ivar-rst-val */
 		0x20, /* xlnx,num-intr-inputs */

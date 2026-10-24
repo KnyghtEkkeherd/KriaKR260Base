@@ -369,24 +369,6 @@ XILTIMER_tick_timer:STRING=None
 YOCTO:BOOL=OFF
 
 //Value Computed by CMake
-avbuf_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/avbuf/src
-
-//Value Computed by CMake
-avbuf_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-avbuf_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/avbuf/src
-
-//Value Computed by CMake
-axipmon_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/axipmon/src
-
-//Value Computed by CMake
-axipmon_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-axipmon_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/axipmon/src
-
-//Value Computed by CMake
 bsp_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp
 
 //Value Computed by CMake
@@ -394,96 +376,6 @@ bsp_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
 bsp_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp
-
-//Value Computed by CMake
-clockps_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/clockps/src
-
-//Value Computed by CMake
-clockps_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-clockps_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/clockps/src
-
-//Value Computed by CMake
-common_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/common/src
-
-//Value Computed by CMake
-common_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-common_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/common/src
-
-//Value Computed by CMake
-csudma_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/csudma/src
-
-//Value Computed by CMake
-csudma_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-csudma_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/csudma/src
-
-//Value Computed by CMake
-ddrcpsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/ddrcpsu/src
-
-//Value Computed by CMake
-ddrcpsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-ddrcpsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/ddrcpsu/src
-
-//Value Computed by CMake
-dpdma_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/dpdma/src
-
-//Value Computed by CMake
-dpdma_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-dpdma_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/dpdma/src
-
-//Value Computed by CMake
-dppsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src
-
-//Value Computed by CMake
-dppsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-dppsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/dppsu/src
-
-//Value Computed by CMake
-gpiops_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src
-
-//Value Computed by CMake
-gpiops_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-gpiops_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/gpiops/src
-
-//Value Computed by CMake
-intc_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/intc/src
-
-//Value Computed by CMake
-intc_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-intc_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/intc/src
-
-//Value Computed by CMake
-ipipsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/ipipsu/src
-
-//Value Computed by CMake
-ipipsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-ipipsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/ipipsu/src
-
-//Value Computed by CMake
-libxil_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc
-
-//Value Computed by CMake
-libxil_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-libxil_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc
 
 //Archiver used to archive libraries for both BSP generation as
 // well as applications.
@@ -504,42 +396,6 @@ proc_compiler_flags:STRING= -O2  -mlittle-endian -mxl-barrel-shift -mxl-pattern-
 
 //Extra Compiler Flags used in BSP and library generation
 proc_extra_compiler_flags:STRING= -g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distribute-patterns
-
-//Value Computed by CMake
-qspipsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/qspipsu/src
-
-//Value Computed by CMake
-qspipsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-qspipsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/qspipsu/src
-
-//Value Computed by CMake
-resetps_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/resetps/src
-
-//Value Computed by CMake
-resetps_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-resetps_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/resetps/src
-
-//Value Computed by CMake
-rtcpsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/rtcpsu/src
-
-//Value Computed by CMake
-rtcpsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-rtcpsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/rtcpsu/src
-
-//Value Computed by CMake
-spips_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src
-
-//Value Computed by CMake
-spips_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-spips_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/spips/src
 
 //This option is not supported in the Unified Vitis IDE in this
 // version. Change to the classic IDE if you want to use this option
@@ -569,42 +425,6 @@ standalone_ttc_select_cntr:STRING=None
 
 //Enable xpm support
 standalone_xpm_support:BOOL=OFF
-
-//Value Computed by CMake
-sysmonpsu_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src
-
-//Value Computed by CMake
-sysmonpsu_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-sysmonpsu_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/sysmonpsu/src
-
-//Value Computed by CMake
-ttcps_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src
-
-//Value Computed by CMake
-ttcps_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-ttcps_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/ttcps/src
-
-//Value Computed by CMake
-video_common_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src
-
-//Value Computed by CMake
-video_common_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-video_common_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/video_common/src
-
-//Value Computed by CMake
-wdtps_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src
-
-//Value Computed by CMake
-wdtps_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-wdtps_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/wdtps/src
 
 //Value Computed by CMake
 xilfpga_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/xilfpga/src
@@ -650,15 +470,6 @@ xiltimer_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
 xiltimer_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/xiltimer/src
-
-//Value Computed by CMake
-zdma_BINARY_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/zdma/src
-
-//Value Computed by CMake
-zdma_IS_TOP_LEVEL:STATIC=OFF
-
-//Value Computed by CMake
-zdma_SOURCE_DIR:STATIC=/home/ws/vitis/kr260_pfm/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/zdma/src
 
 
 ########################
@@ -776,7 +587,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=35
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=14
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP
@@ -824,9 +635,9 @@ CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //STRINGS property for variable: XILSKEY_device_series
 XILSKEY_device_series-STRINGS:INTERNAL=XSK_FPGA_SERIES_ZYNQ;XSK_FPGA_SERIES_ULTRA;XSK_FPGA_SERIES_ULTRA_PLUS
 //STRINGS property for variable: XILTIMER_sleep_timer
-XILTIMER_sleep_timer-STRINGS:INTERNAL=Default;psu_ttc_9;psu_ttc_6;psu_ttc_3;psu_ttc_0
+XILTIMER_sleep_timer-STRINGS:INTERNAL=Default;axi_timer_0;psu_ttc_9;psu_ttc_6;psu_ttc_3;psu_ttc_0
 //STRINGS property for variable: XILTIMER_tick_timer
-XILTIMER_tick_timer-STRINGS:INTERNAL=None;psu_ttc_9;psu_ttc_6;psu_ttc_3;psu_ttc_0
+XILTIMER_tick_timer-STRINGS:INTERNAL=None;axi_timer_0;psu_ttc_9;psu_ttc_6;psu_ttc_3;psu_ttc_0
 //STRINGS property for variable: standalone_enable_sw_intrusive_profiling
 standalone_enable_sw_intrusive_profiling-STRINGS:INTERNAL=None
 //STRINGS property for variable: standalone_microblaze_exceptions

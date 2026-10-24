@@ -3,6 +3,7 @@ addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_conf
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/libwdtps.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/libvideo_common.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/libttcps.a
+addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/tmrctr/src/libtmrctr.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src/libsysmonpsu.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src/libspips.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/libscugic.a

@@ -1,10 +1,16 @@
 <pragmas>
-<pragma file="src/depth_kernel.cpp" line="18" pragmaType="pipeline" parentfunction="depth_kernel" off="0" ii="1" rewind="0" style=""/>
-<pragma file="src/depth_kernel.cpp" line="7" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="in_img" bundle="gmem0" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
-<pragma file="src/depth_kernel.cpp" line="8" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="out_img" bundle="gmem1" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
-<pragma file="src/depth_kernel.cpp" line="9" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="in_img" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/depth_kernel.cpp" line="10" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="out_img" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/depth_kernel.cpp" line="11" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="width" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/depth_kernel.cpp" line="12" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="height" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
-<pragma file="src/depth_kernel.cpp" line="13" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="48" pragmaType="dataflow" parentfunction="depth_kernel" disable_start_propagation="0"/>
+<pragma file="src/depth_kernel.cpp" line="36" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="left_in" bundle="gmem0" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/depth_kernel.cpp" line="37" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="left_out" bundle="gmem1" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/depth_kernel.cpp" line="38" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="right_in" bundle="gmem2" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/depth_kernel.cpp" line="39" pragmaType="interface" parentfunction="depth_kernel" mode="m_axi" port="right_out" bundle="gmem3" offset="slave" name="" depth="-1" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="src/depth_kernel.cpp" line="40" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="left_in" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="41" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="left_out" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="42" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="right_in" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="43" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="right_out" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="44" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="width" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="45" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="height" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="46" pragmaType="interface" parentfunction="depth_kernel" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="src/depth_kernel.cpp" line="16" pragmaType="inline" parentfunction="process_image" off="1" region="0" recursive="0"/>
+<pragma file="src/depth_kernel.cpp" line="21" pragmaType="pipeline" parentfunction="process_image" off="0" ii="1" rewind="0" style=""/>
 </pragmas>

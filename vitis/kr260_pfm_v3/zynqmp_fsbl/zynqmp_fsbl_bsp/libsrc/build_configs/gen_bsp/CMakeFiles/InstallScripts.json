@@ -35,6 +35,7 @@
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/scugic/src/cmake_install.cmake",
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/spips/src/cmake_install.cmake",
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/sysmonpsu/src/cmake_install.cmake",
+		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/tmrctr/src/cmake_install.cmake",
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ttcps/src/cmake_install.cmake",
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/video_common/src/cmake_install.cmake",
 		"/home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/wdtps/src/cmake_install.cmake",
