@@ -1,0 +1,156 @@
+<ENTRY>
+{
+ "thisFile": "/home/ws/vitis/vadd_vadd/vadd/vadd.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sat Oct 24 10:48:38 2026",
+ "timestampMillis": "1792838918520",
+ "buildStep": {
+  "cmdId": "4716417d-96b0-4821-8f9e-5519e44f358b",
+  "name": "vitis-run",
+  "logFile": "/home/ws/vitis/vadd_vadd/vadd/logs/vadd.steps.log",
+  "commandLine": "/opt/Xilinx/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /home/ws/vitis/vadd_vadd/hls_config.cfg --work_dir vadd ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/home/ws/vitis/vadd_vadd/hls_config.cfg",
+   "--work_dir",
+   "vadd"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/ws/vitis/vadd_vadd"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Oct 24 10:48:38 2026",
+ "timestampMillis": "1792838918520",
+ "status": {
+  "cmdId": "4716417d-96b0-4821-8f9e-5519e44f358b",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sat Oct 24 10:48:41 2026",
+ "timestampMillis": "1792838921644",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "depth_kernel",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/ws/vitis/vadd_vadd/src/depth_kernel.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sat Oct 24 10:48:41 2026",
+ "timestampMillis": "1792838921644",
+ "buildStep": {
+  "cmdId": "adfe48cb-d187-4f38-8c8c-10455a409484",
+  "name": "",
+  "logFile": "/home/ws/vitis/vadd_vadd/vadd/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/ws/vitis/vadd_vadd"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Oct 24 10:48:41 2026",
+ "timestampMillis": "1792838921644",
+ "status": {
+  "cmdId": "adfe48cb-d187-4f38-8c8c-10455a409484",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Oct 24 10:48:42 2026",
+ "timestampMillis": "1792838922568",
+ "status": {
+  "cmdId": "adfe48cb-d187-4f38-8c8c-10455a409484",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Oct 24 10:48:42 2026",
+ "timestampMillis": "1792838922619",
+ "status": {
+  "cmdId": "4716417d-96b0-4821-8f9e-5519e44f358b",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Oct 24 10:48:42 2026",
+ "timestampMillis": "1792838922620",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Oct 24 10:48:42 2026",
+ "timestampMillis": "1792838922620",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

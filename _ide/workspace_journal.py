@@ -50,3 +50,10 @@ status = platform.build()
 comp = client.get_component(name="vadd_host")
 comp.build(target="hw")
 
+comp = client.get_component(name="vadd_vadd")
+comp.run(operation="C_SIMULATION")
+
+comp.run(operation="C_SIMULATION")
+
+vitis.dispose()
+
