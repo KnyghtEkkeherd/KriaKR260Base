@@ -13,3 +13,5 @@ comp.run(operation="IMPLEMENTATION")
 
 proj.build(target = "hw",comp_name = ["vadd_vadd", "vadd_host"],build_comps = False)
 
+vitis.dispose()
+
