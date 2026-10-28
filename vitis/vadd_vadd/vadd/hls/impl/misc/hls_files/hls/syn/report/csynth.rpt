@@ -4,7 +4,7 @@
 == Synthesis Summary Report of 'depth_kernel'
 ================================================================
 + General Information: 
-    * Date:           Sat Oct 24 09:54:23 2026
+    * Date:           Wed Oct 28 12:16:41 2026
     * Version:        2026.1 (Build 6493734 on Jun 16 2026)
     * Project:        vadd
     * Solution:       hls (Vitis Kernel Flow Target)

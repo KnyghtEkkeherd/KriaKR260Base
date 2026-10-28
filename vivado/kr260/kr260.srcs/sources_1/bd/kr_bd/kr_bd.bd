@@ -1,11 +1,11 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x9C3D38249C3D3824",
+      "boundary_crc": "0x719D94D4C325DFF8",
       "device": "xck26-sfvc784-2LV-c",
       "gen_directory": "../../../../kr260.gen/sources_1/bd/kr_bd",
       "name": "kr_bd",
-      "pfm_name": "Cognimatica:kr260_som:kr60_pf:0.1",
+      "pfm_name": "Cognimatica:kr260_som:kr60_pf:0.2",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
       "tool_version": "2026.1",
@@ -18,7 +18,10 @@
       "proc_sys_reset_1": "",
       "axi_intc_0": "",
       "axi_smc": "",
-      "axi_timer_0": ""
+      "axi_timer_0": "",
+      "xlconcat_0": "",
+      "axi_gpio_0": "",
+      "axi_timer_1": ""
     },
     "ports": {
       "trig_cam_left_o": {
@@ -26,6 +29,26 @@
       },
       "trig_cam_right_o": {
         "direction": "O"
+      },
+      "exp_cam_left_i": {
+        "type": "data",
+        "direction": "I",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "exp_cam_right_i": {
+        "type": "data",
+        "direction": "I",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
       }
     },
     "components": {
@@ -1425,7 +1448,7 @@
             "value": "2"
           },
           "NUM_MI": {
-            "value": "2"
+            "value": "4"
           },
           "NUM_SI": {
             "value": "1"
@@ -1438,11 +1461,13 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "bridges": [
               "M00_AXI",
-              "M01_AXI"
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI"
             ],
             "bd_attributes": {
               "BRIDGES": {
-                "value": "M00_AXI:M01_AXI",
+                "value": "M00_AXI:M01_AXI:M02_AXI:M03_AXI",
                 "value_src": "auto"
               },
               "TYPE": {
@@ -1472,10 +1497,32 @@
                 "value_src": "default"
               }
             }
+          },
+          "M02_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M03_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           }
         },
         "pfm_attributes": {
-          "AXI_PORT": "M02_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M03_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M04_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M05_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M06_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M07_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M08_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } "
+          "AXI_PORT": "M04_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M05_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M06_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M07_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } M08_AXI { memport \"M_AXI_GP\" sptag \"\" memory \"\" is_range \"true\" } "
         }
       },
       "axi_timer_0": {
@@ -1485,6 +1532,43 @@
         "xci_path": "ip/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0.xci",
         "inst_hier_path": "axi_timer_0",
         "has_run_ip_tcl": "true"
+      },
+      "xlconcat_0": {
+        "vlnv": "xilinx.com:ip:xlconcat:2.1",
+        "ip_revision": "7",
+        "xci_name": "kr_bd_xlconcat_0_0",
+        "xci_path": "ip/kr_bd_xlconcat_0_0/kr_bd_xlconcat_0_0.xci",
+        "inst_hier_path": "xlconcat_0",
+        "has_run_ip_tcl": "true"
+      },
+      "axi_gpio_0": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "ip_revision": "38",
+        "xci_name": "kr_bd_axi_gpio_0_0",
+        "xci_path": "ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0.xci",
+        "inst_hier_path": "axi_gpio_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_GPIO_WIDTH": {
+            "value": "2"
+          }
+        }
+      },
+      "axi_timer_1": {
+        "vlnv": "xilinx.com:ip:axi_timer:2.0",
+        "ip_revision": "38",
+        "xci_name": "kr_bd_axi_timer_1_0",
+        "xci_path": "ip/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0.xci",
+        "inst_hier_path": "axi_timer_1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "TRIG0_ASSERT": {
+            "value": "Active_Low"
+          },
+          "TRIG1_ASSERT": {
+            "value": "Active_Low"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -1498,6 +1582,18 @@
         "interface_ports": [
           "axi_smc/M01_AXI",
           "axi_timer_0/S_AXI"
+        ]
+      },
+      "axi_smc_M02_AXI": {
+        "interface_ports": [
+          "axi_smc/M02_AXI",
+          "axi_gpio_0/S_AXI"
+        ]
+      },
+      "axi_smc_M03_AXI": {
+        "interface_ports": [
+          "axi_smc/M03_AXI",
+          "axi_timer_1/S_AXI"
         ]
       },
       "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD": {
@@ -1541,7 +1637,23 @@
           "proc_sys_reset_1/slowest_sync_clk",
           "axi_smc/aclk",
           "zynq_ultra_ps_e_0/maxihpm0_lpd_aclk",
-          "axi_intc_0/s_axi_aclk"
+          "axi_intc_0/s_axi_aclk",
+          "axi_gpio_0/s_axi_aclk",
+          "axi_timer_1/s_axi_aclk"
+        ]
+      },
+      "exp_cam_left_i_1": {
+        "ports": [
+          "exp_cam_left_i",
+          "xlconcat_0/In0",
+          "axi_timer_1/capturetrig0"
+        ]
+      },
+      "exp_cam_right_i_1": {
+        "ports": [
+          "exp_cam_right_i",
+          "xlconcat_0/In1",
+          "axi_timer_1/capturetrig1"
         ]
       },
       "proc_sys_reset_0_peripheral_aresetn": {
@@ -1554,7 +1666,15 @@
         "ports": [
           "proc_sys_reset_1/peripheral_aresetn",
           "axi_intc_0/s_axi_aresetn",
-          "axi_smc/aresetn"
+          "axi_smc/aresetn",
+          "axi_gpio_0/s_axi_aresetn",
+          "axi_timer_1/s_axi_aresetn"
+        ]
+      },
+      "xlconcat_0_dout": {
+        "ports": [
+          "xlconcat_0/dout",
+          "axi_gpio_0/gpio_io_i"
         ]
       },
       "zynq_ultra_ps_e_0_pl_clk0": {
@@ -1577,6 +1697,11 @@
         "address_spaces": {
           "Data": {
             "segments": {
+              "SEG_axi_gpio_0_Reg": {
+                "address_block": "/axi_gpio_0/S_AXI/Reg",
+                "offset": "0x0080020000",
+                "range": "64K"
+              },
               "SEG_axi_intc_0_Reg": {
                 "address_block": "/axi_intc_0/S_AXI/Reg",
                 "offset": "0x0080000000",
@@ -1585,6 +1710,11 @@
               "SEG_axi_timer_0_Reg": {
                 "address_block": "/axi_timer_0/S_AXI/Reg",
                 "offset": "0x0080010000",
+                "range": "64K"
+              },
+              "SEG_axi_timer_1_Reg": {
+                "address_block": "/axi_timer_1/S_AXI/Reg",
+                "offset": "0x0080030000",
                 "range": "64K"
               }
             }

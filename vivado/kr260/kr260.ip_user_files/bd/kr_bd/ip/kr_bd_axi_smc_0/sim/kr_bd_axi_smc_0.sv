@@ -133,12 +133,50 @@ module kr_bd_axi_smc_0 (
   M01_AXI_rdata,
   M01_AXI_rresp,
   M01_AXI_rvalid,
-  M01_AXI_rready
+  M01_AXI_rready,
+  M02_AXI_awaddr,
+  M02_AXI_awprot,
+  M02_AXI_awvalid,
+  M02_AXI_awready,
+  M02_AXI_wdata,
+  M02_AXI_wstrb,
+  M02_AXI_wvalid,
+  M02_AXI_wready,
+  M02_AXI_bresp,
+  M02_AXI_bvalid,
+  M02_AXI_bready,
+  M02_AXI_araddr,
+  M02_AXI_arprot,
+  M02_AXI_arvalid,
+  M02_AXI_arready,
+  M02_AXI_rdata,
+  M02_AXI_rresp,
+  M02_AXI_rvalid,
+  M02_AXI_rready,
+  M03_AXI_awaddr,
+  M03_AXI_awprot,
+  M03_AXI_awvalid,
+  M03_AXI_awready,
+  M03_AXI_wdata,
+  M03_AXI_wstrb,
+  M03_AXI_wvalid,
+  M03_AXI_wready,
+  M03_AXI_bresp,
+  M03_AXI_bvalid,
+  M03_AXI_bready,
+  M03_AXI_araddr,
+  M03_AXI_arprot,
+  M03_AXI_arvalid,
+  M03_AXI_arready,
+  M03_AXI_rdata,
+  M03_AXI_rresp,
+  M03_AXI_rvalid,
+  M03_AXI_rready
 );
 
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.aclk CLK" *)
 (* X_INTERFACE_MODE = "slave" *)
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.aclk, FREQ_HZ 199998000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN kr_bd_clk_wiz_0_0_clk_out1, ASSOCIATED_BUSIF M00_AXI:S00_AXI, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.aclk, FREQ_HZ 199998000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN kr_bd_clk_wiz_0_0_clk_out1, ASSOCIATED_BUSIF M00_AXI:M02_AXI:M03_AXI:S00_AXI, INSERT_VIP 0" *)
 input wire aclk;
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.aclk1 CLK" *)
 (* X_INTERFACE_MODE = "slave" *)
@@ -311,6 +349,88 @@ input wire [1 : 0] M01_AXI_rresp;
 input wire M01_AXI_rvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M01_AXI RREADY" *)
 output wire M01_AXI_rready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI AWADDR" *)
+(* X_INTERFACE_MODE = "master" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M02_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 199998000, ID_WIDTH 0, ADDR_WIDTH 9, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN kr_bd_clk_wiz_0_0_clk_out1, NUM_READ_THREADS 1, NUM_WRITE_T\
+HREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+output wire [8 : 0] M02_AXI_awaddr;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI AWPROT" *)
+output wire [2 : 0] M02_AXI_awprot;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI AWVALID" *)
+output wire M02_AXI_awvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI AWREADY" *)
+input wire M02_AXI_awready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI WDATA" *)
+output wire [31 : 0] M02_AXI_wdata;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI WSTRB" *)
+output wire [3 : 0] M02_AXI_wstrb;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI WVALID" *)
+output wire M02_AXI_wvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI WREADY" *)
+input wire M02_AXI_wready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI BRESP" *)
+input wire [1 : 0] M02_AXI_bresp;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI BVALID" *)
+input wire M02_AXI_bvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI BREADY" *)
+output wire M02_AXI_bready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI ARADDR" *)
+output wire [8 : 0] M02_AXI_araddr;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI ARPROT" *)
+output wire [2 : 0] M02_AXI_arprot;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI ARVALID" *)
+output wire M02_AXI_arvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI ARREADY" *)
+input wire M02_AXI_arready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI RDATA" *)
+input wire [31 : 0] M02_AXI_rdata;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI RRESP" *)
+input wire [1 : 0] M02_AXI_rresp;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI RVALID" *)
+input wire M02_AXI_rvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M02_AXI RREADY" *)
+output wire M02_AXI_rready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI AWADDR" *)
+(* X_INTERFACE_MODE = "master" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M03_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 199998000, ID_WIDTH 0, ADDR_WIDTH 5, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN kr_bd_clk_wiz_0_0_clk_out1, NUM_READ_THREADS 1, NUM_WRITE_T\
+HREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
+output wire [4 : 0] M03_AXI_awaddr;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI AWPROT" *)
+output wire [2 : 0] M03_AXI_awprot;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI AWVALID" *)
+output wire M03_AXI_awvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI AWREADY" *)
+input wire M03_AXI_awready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI WDATA" *)
+output wire [31 : 0] M03_AXI_wdata;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI WSTRB" *)
+output wire [3 : 0] M03_AXI_wstrb;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI WVALID" *)
+output wire M03_AXI_wvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI WREADY" *)
+input wire M03_AXI_wready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI BRESP" *)
+input wire [1 : 0] M03_AXI_bresp;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI BVALID" *)
+input wire M03_AXI_bvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI BREADY" *)
+output wire M03_AXI_bready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI ARADDR" *)
+output wire [4 : 0] M03_AXI_araddr;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI ARPROT" *)
+output wire [2 : 0] M03_AXI_arprot;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI ARVALID" *)
+output wire M03_AXI_arvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI ARREADY" *)
+input wire M03_AXI_arready;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI RDATA" *)
+input wire [31 : 0] M03_AXI_rdata;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI RRESP" *)
+input wire [1 : 0] M03_AXI_rresp;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI RVALID" *)
+input wire M03_AXI_rvalid;
+(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M03_AXI RREADY" *)
+output wire M03_AXI_rready;
 
   bd_21aa inst (
     .aclk(aclk),
@@ -392,6 +512,44 @@ output wire M01_AXI_rready;
     .M01_AXI_rdata(M01_AXI_rdata),
     .M01_AXI_rresp(M01_AXI_rresp),
     .M01_AXI_rvalid(M01_AXI_rvalid),
-    .M01_AXI_rready(M01_AXI_rready)
+    .M01_AXI_rready(M01_AXI_rready),
+    .M02_AXI_awaddr(M02_AXI_awaddr),
+    .M02_AXI_awprot(M02_AXI_awprot),
+    .M02_AXI_awvalid(M02_AXI_awvalid),
+    .M02_AXI_awready(M02_AXI_awready),
+    .M02_AXI_wdata(M02_AXI_wdata),
+    .M02_AXI_wstrb(M02_AXI_wstrb),
+    .M02_AXI_wvalid(M02_AXI_wvalid),
+    .M02_AXI_wready(M02_AXI_wready),
+    .M02_AXI_bresp(M02_AXI_bresp),
+    .M02_AXI_bvalid(M02_AXI_bvalid),
+    .M02_AXI_bready(M02_AXI_bready),
+    .M02_AXI_araddr(M02_AXI_araddr),
+    .M02_AXI_arprot(M02_AXI_arprot),
+    .M02_AXI_arvalid(M02_AXI_arvalid),
+    .M02_AXI_arready(M02_AXI_arready),
+    .M02_AXI_rdata(M02_AXI_rdata),
+    .M02_AXI_rresp(M02_AXI_rresp),
+    .M02_AXI_rvalid(M02_AXI_rvalid),
+    .M02_AXI_rready(M02_AXI_rready),
+    .M03_AXI_awaddr(M03_AXI_awaddr),
+    .M03_AXI_awprot(M03_AXI_awprot),
+    .M03_AXI_awvalid(M03_AXI_awvalid),
+    .M03_AXI_awready(M03_AXI_awready),
+    .M03_AXI_wdata(M03_AXI_wdata),
+    .M03_AXI_wstrb(M03_AXI_wstrb),
+    .M03_AXI_wvalid(M03_AXI_wvalid),
+    .M03_AXI_wready(M03_AXI_wready),
+    .M03_AXI_bresp(M03_AXI_bresp),
+    .M03_AXI_bvalid(M03_AXI_bvalid),
+    .M03_AXI_bready(M03_AXI_bready),
+    .M03_AXI_araddr(M03_AXI_araddr),
+    .M03_AXI_arprot(M03_AXI_arprot),
+    .M03_AXI_arvalid(M03_AXI_arvalid),
+    .M03_AXI_arready(M03_AXI_arready),
+    .M03_AXI_rdata(M03_AXI_rdata),
+    .M03_AXI_rresp(M03_AXI_rresp),
+    .M03_AXI_rvalid(M03_AXI_rvalid),
+    .M03_AXI_rready(M03_AXI_rready)
   );
 endmodule

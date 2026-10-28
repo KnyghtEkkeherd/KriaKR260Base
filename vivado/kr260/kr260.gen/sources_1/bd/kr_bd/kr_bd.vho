@@ -54,7 +54,9 @@
 COMPONENT kr_bd
   PORT (
     trig_cam_left_o : OUT STD_LOGIC;
-    trig_cam_right_o : OUT STD_LOGIC
+    trig_cam_right_o : OUT STD_LOGIC;
+    exp_cam_left_i : IN STD_LOGIC;
+    exp_cam_right_i : IN STD_LOGIC
   );
 END COMPONENT;
 -- COMP_TAG_END ------  End cut for COMPONENT Declaration  ------
@@ -66,7 +68,9 @@ END COMPONENT;
 your_instance_name : kr_bd
   PORT MAP (
     trig_cam_left_o => trig_cam_left_o,
-    trig_cam_right_o => trig_cam_right_o
+    trig_cam_right_o => trig_cam_right_o,
+    exp_cam_left_i => exp_cam_left_i,
+    exp_cam_right_i => exp_cam_right_i
   );
 -- INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 

@@ -86,6 +86,13 @@
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src/CMakeFiles/install.dir
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src/CMakeFiles/install/local.dir
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src/CMakeFiles/install/strip.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/gpio.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/edit_cache.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/rebuild_cache.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/list_install_components.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/install.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/install/local.dir
+/home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/CMakeFiles/install/strip.dir
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/CMakeFiles/gpiops.dir
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/CMakeFiles/edit_cache.dir
 /home/ws/vitis/kr260_pfm_v3/zynqmp_pmufw/zynqmp_pmufw_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/CMakeFiles/rebuild_cache.dir

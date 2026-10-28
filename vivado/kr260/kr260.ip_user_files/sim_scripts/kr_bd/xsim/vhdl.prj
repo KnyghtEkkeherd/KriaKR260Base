@@ -3,6 +3,8 @@ vhdl xil_defaultlib  \
 "../../../bd/kr_bd/ip/kr_bd_proc_sys_reset_1_0/sim/kr_bd_proc_sys_reset_1_0.vhd" \
 "../../../bd/kr_bd/ip/kr_bd_axi_intc_0_0/sim/kr_bd_axi_intc_0_0.vhd" \
 "../../../bd/kr_bd/ip/kr_bd_axi_timer_0_0/sim/kr_bd_axi_timer_0_0.vhd" \
+"../../../bd/kr_bd/ip/kr_bd_axi_gpio_0_0/sim/kr_bd_axi_gpio_0_0.vhd" \
+"../../../bd/kr_bd/ip/kr_bd_axi_timer_1_0/sim/kr_bd_axi_timer_1_0.vhd" \
 
 # Do not sort compile order
 nosort

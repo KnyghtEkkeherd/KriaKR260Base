@@ -56,12 +56,18 @@ module kr_bd_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   output wire trig_cam_left_o,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire trig_cam_right_o
+  output wire trig_cam_right_o,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire exp_cam_left_i,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire exp_cam_right_i
 );
 
   kr_bd inst (
     .trig_cam_left_o(trig_cam_left_o),
-    .trig_cam_right_o(trig_cam_right_o)
+    .trig_cam_right_o(trig_cam_right_o),
+    .exp_cam_left_i(exp_cam_left_i),
+    .exp_cam_right_i(exp_cam_right_i)
   );
 
 endmodule

@@ -214,11 +214,19 @@ include_folder: include
 lib_folder: lib
 libsrc_folder: libsrc
 drv_info:
+  axi_gpio_0:
+    driver: gpio
+    ip_name: axi_gpio
+    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/gpio_v4_13
   axi_intc_0:
     driver: intc
     ip_name: axi_intc
     path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/intc_v3_22
   axi_timer_0:
+    driver: tmrctr
+    ip_name: axi_timer
+    path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/tmrctr_v4_15
+  axi_timer_1:
     driver: tmrctr
     ip_name: axi_timer
     path: /opt/Xilinx/2026.1/Vitis/data/embeddedsw/XilinxProcessorIPLib/drivers/tmrctr_v4_15
@@ -508,6 +516,7 @@ lib_config:
       options:
       - Default
       - axi_timer_0
+      - axi_timer_1
       - psu_ttc_9
       - psu_ttc_6
       - psu_ttc_3
@@ -522,6 +531,7 @@ lib_config:
       options:
       - None
       - axi_timer_0
+      - axi_timer_1
       - psu_ttc_9
       - psu_ttc_6
       - psu_ttc_3

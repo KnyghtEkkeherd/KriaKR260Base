@@ -4,18 +4,18 @@
 &fpga_full {
         firmware-name = "kr_bd_wrapper.bit.bin";
 
-        misc_clk_1: misc_clk_1 {
-                #clock-cells = <0x0>;
-                clocks = <&zynqmp_clk 0x47>;
-                clock-mult = <0x3e8>;
-                compatible = "fixed-factor-clock";
-                clock-div = <0x3e8>;
-        };
-
         misc_clk_0: misc_clk_0 {
                 #clock-cells = <0x0>;
                 clocks = <&zynqmp_clk 0x47>;
                 clock-mult = <0x7d0>;
+                compatible = "fixed-factor-clock";
+                clock-div = <0x3e8>;
+        };
+
+        misc_clk_1: misc_clk_1 {
+                #clock-cells = <0x0>;
+                clocks = <&zynqmp_clk 0x47>;
+                clock-mult = <0x3e8>;
                 compatible = "fixed-factor-clock";
                 clock-div = <0x3e8>;
         };
@@ -96,6 +96,33 @@
                 #interrupt-cells = <0x2>;
         };
 
+        axi_gpio_0: gpio@80020000 {
+                xlnx,all-inputs = <0x0>;
+                xlnx,name = "axi_gpio_0";
+                xlnx,tri-default = <0xffffffff>;
+                clock-names = "s_axi_aclk";
+                xlnx,gpio2-width = <0x20>;
+                xlnx,dout-default-2 = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,gpio2-board-interface = "Custom";
+                xlnx,interrupt-present = <0x0>;
+                device_type = "gpio";
+                gpio-controller;
+                xlnx,all-outputs-2 = <0x0>;
+                clocks = <&misc_clk_0>;
+                xlnx,all-inputs-2 = <0x0>;
+                reg = <0x0 0x80020000 0x0 0x10000>;
+                xlnx,tri-default-2 = <0xffffffff>;
+                xlnx,ip-name = "axi_gpio";
+                xlnx,is-dual = <0x0>;
+                xlnx,dout-default = <0x0>;
+                xlnx,gpio-width = <0x2>;
+                #gpio-cells = <0x2>;
+                xlnx,all-outputs = <0x0>;
+                compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                xlnx,gpio-board-interface = "Custom";
+        };
+
         axi_timer_0: timer@80010000 {
                 xlnx,name = "axi_timer_0";
                 interrupt-names = "interrupt";
@@ -116,6 +143,25 @@
                 xlnx,gen1-assert = <0x1>;
                 compatible = "xlnx,axi-timer-2.0", "xlnx,xps-timer-1.00.a";
                 interrupts = <0x0 0x2>;
+        };
+
+        axi_timer_1: timer@80030000 {
+                xlnx,name = "axi_timer_1";
+                xlnx,enable-timer2 = <0x1>;
+                clock-names = "s_axi_aclk";
+                xlnx,trig1-assert = <0x0>;
+                xlnx,edk-iptype = "PERIPHERAL";
+                xlnx,mode-64bit = <0x0>;
+                xlnx,gen0-assert = <0x1>;
+                clocks = <&misc_clk_0>;
+                reg = <0x0 0x80030000 0x0 0x10000>;
+                xlnx,one-timer-only = <0x0>;
+                xlnx,ip-name = "axi_timer";
+                xlnx,count-width = <0x20>;
+                xlnx,trig0-assert = <0x0>;
+                clock-frequency = <0xbebba30>;
+                xlnx,gen1-assert = <0x1>;
+                compatible = "xlnx,axi-timer-2.0", "xlnx,xps-timer-1.00.a";
         };
 
         zyxclmm_drm {

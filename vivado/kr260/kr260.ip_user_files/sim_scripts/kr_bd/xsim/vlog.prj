@@ -14,6 +14,7 @@ sv xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef"
 
 verilog xil_defaultlib -i "../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" --include "/opt/Xilinx/2026.1/data/xilinx_vip/include" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" --include "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" \
 "../../../bd/kr_bd/sim/kr_bd.v" \
+"../../../bd/kr_bd/ip/kr_bd_xlconcat_0_0/sim/kr_bd_xlconcat_0_0.v" \
 
 verilog xil_defaultlib "glbl.v"
 

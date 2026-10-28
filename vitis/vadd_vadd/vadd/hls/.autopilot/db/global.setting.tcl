@@ -44,12 +44,12 @@ set TargetInfo xck26:-sfvc784:-2LV-c
 set SourceFiles {sc {} c ../../src/depth_kernel.cpp}
 set SourceFlags {sc {} c {{-g -I/home/ws/vitis/vadd_common/src}}}
 set DirectiveFile {}
-set TBFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
+set TBFiles {verilog /home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp bc /home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp vhdl /home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp sc /home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp cas /home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp c {}}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
-set TBTops {bc "" c "" sc "" cas "" vhdl "" verilog ""}
-set TBInstNames {bc "" c "" sc "" cas "" vhdl "" verilog ""}
+set TBTops {verilog {} bc {} vhdl {} sc {} cas {} c {}}
+set TBInstNames {verilog {} bc {} vhdl {} sc {} cas {} c {}}
 set XDCFiles {}
 set ExtraGlobalOptions {"area_timing" 1 "clock_gate" 1 "impl_flow" map "power_gate" 0}
 set TBTVFileNotFound {}

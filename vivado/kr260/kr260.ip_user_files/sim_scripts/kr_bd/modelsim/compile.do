@@ -13,6 +13,9 @@ vlib modelsim_lib/msim/axi_intc_v4_1_23
 vlib modelsim_lib/msim/smartconnect_v1_0
 vlib modelsim_lib/msim/axi_register_slice_v2_1_37
 vlib modelsim_lib/msim/axi_timer_v2_0_38
+vlib modelsim_lib/msim/xlconcat_v2_1_7
+vlib modelsim_lib/msim/interrupt_control_v3_2_0
+vlib modelsim_lib/msim/axi_gpio_v2_0_38
 
 vmap xilinx_vip modelsim_lib/msim/xilinx_vip
 vmap xpm modelsim_lib/msim/xpm
@@ -26,6 +29,9 @@ vmap axi_intc_v4_1_23 modelsim_lib/msim/axi_intc_v4_1_23
 vmap smartconnect_v1_0 modelsim_lib/msim/smartconnect_v1_0
 vmap axi_register_slice_v2_1_37 modelsim_lib/msim/axi_register_slice_v2_1_37
 vmap axi_timer_v2_0_38 modelsim_lib/msim/axi_timer_v2_0_38
+vmap xlconcat_v2_1_7 modelsim_lib/msim/xlconcat_v2_1_7
+vmap interrupt_control_v3_2_0 modelsim_lib/msim/interrupt_control_v3_2_0
+vmap axi_gpio_v2_0_38 modelsim_lib/msim/axi_gpio_v2_0_38
 
 vlog -work xilinx_vip -64 -incr -mfcu  -sv -L axi_vip_v1_1_23 -L smartconnect_v1_0 -L zynq_ultra_ps_e_vip_v1_0_23 -L xilinx_vip "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
 "/opt/Xilinx/2026.1/data/xilinx_vip/hdl/axi4stream_vip_axi4streampc.sv" \
@@ -107,14 +113,30 @@ vlog -work axi_register_slice_v2_1_37 -64 -incr -mfcu  "+incdir+../../../../kr26
 vlog -work xil_defaultlib -64 -incr -mfcu  -sv -L axi_vip_v1_1_23 -L smartconnect_v1_0 -L zynq_ultra_ps_e_vip_v1_0_23 -L xilinx_vip "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" "+incdir+../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
 "../../../bd/kr_bd/ip/kr_bd_axi_smc_0/sim/kr_bd_axi_smc_0.sv" \
 
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" "+incdir+../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
-"../../../bd/kr_bd/sim/kr_bd.v" \
-
 vcom -work axi_timer_v2_0_38 -64 -93  \
 "../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/c960/hdl/axi_timer_v2_0_rfs.vhd" \
 
 vcom -work xil_defaultlib -64 -93  \
 "../../../bd/kr_bd/ip/kr_bd_axi_timer_0_0/sim/kr_bd_axi_timer_0_0.vhd" \
+
+vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" "+incdir+../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
+"../../../bd/kr_bd/sim/kr_bd.v" \
+
+vlog -work xlconcat_v2_1_7 -64 -incr -mfcu  "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" "+incdir+../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
+"../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/9c1a/hdl/xlconcat_v2_1_rfs.v" \
+
+vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ec67/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/cec9/hdl" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/ee6d" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/f0b6/hdl/verilog" "+incdir+../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/00fe/hdl/verilog" "+incdir+../../../../../../../../opt/Xilinx/2026.1/data/rsb/busdef" "+incdir+/opt/Xilinx/2026.1/data/xilinx_vip/include" \
+"../../../bd/kr_bd/ip/kr_bd_xlconcat_0_0/sim/kr_bd_xlconcat_0_0.v" \
+
+vcom -work interrupt_control_v3_2_0 -64 -93  \
+"../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/e2ca/hdl/interrupt_control_v3_2_rfs.vhd" \
+
+vcom -work axi_gpio_v2_0_38 -64 -93  \
+"../../../../kr260.gen/sources_1/bd/kr_bd/ipshared/6ccd/hdl/axi_gpio_v2_0_rfs.vhd" \
+
+vcom -work xil_defaultlib -64 -93  \
+"../../../bd/kr_bd/ip/kr_bd_axi_gpio_0_0/sim/kr_bd_axi_gpio_0_0.vhd" \
+"../../../bd/kr_bd/ip/kr_bd_axi_timer_1_0/sim/kr_bd_axi_timer_1_0.vhd" \
 
 vlog -work xil_defaultlib \
 "glbl.v"

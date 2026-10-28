@@ -13,6 +13,7 @@ addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_conf
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ipipsu/src/libipipsu.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/intc/src/libintc.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/gpiops/src/libgpiops.a
+addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/gpio/src/libgpio.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/dppsu/src/libdppsu.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/dpdma/src/libdpdma.a
 addlib /home/ws/vitis/kr260_pfm_v3/zynqmp_fsbl/zynqmp_fsbl_bsp/libsrc/build_configs/gen_bsp/libsrc/ddrcpsu/src/libddrcpsu.a

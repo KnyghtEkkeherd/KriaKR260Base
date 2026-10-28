@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date                      : Fri Oct 23 20:50:33 2026
+| Date                      : Wed Oct 28 11:40:27 2026
 | Host                      : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 | Command                   : report_io -file kr_bd_wrapper_io_placed.rpt
 | Design                    : kr_bd_wrapper
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|             2 |
+|             4 |
 +---------------+
 
 
@@ -391,7 +391,7 @@ Table of Contents
 | G7         |                          |                  | GND                                | GND           |             |         |            |                         |      |                   |                      |       0.0 |            |           |          |      |                  |              |                   |              |
 | G8         |                          | High Performance | IO_L16P_T2U_N6_QBC_AD3P_66         | User IO       |             |      66 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | G9         |                          | High Performance | VREF_66                            | Voltage       |             |      66 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
-| G10        |                          | High Density     | IO_L3N_AD13N_45                    | User IO       |             |      45 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
+| G10        | exp_cam_right_i          | High Density     | IO_L3N_AD13N_45                    | INPUT         | LVCMOS33    |      45 |            |                         |      |                   |                 NONE |           | FIXED      | PULLUP    |          |      | NONE             |              |                   |              |
 | G11        |                          | High Density     | IO_L5P_HDGC_45                     | GCLK          |             |      45 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | G12        |                          |                  | GND                                | GND           |             |         |            |                         |      |                   |                      |       0.0 |            |           |          |      |                  |              |                   |              |
 | G16        | DPAUX_DP_AUX_DATA_OE     |                  | PS_MIO29_501                       | PSS IO        | LVCMOS18    |         |          4 |                         | SLOW |               Ohm |                      |           |            | PULLUP    |          |      |                  |              |                   |              |
@@ -439,7 +439,7 @@ Table of Contents
 | J7         |                          | High Performance | IO_L21P_T3L_N4_AD8P_65             | User IO       |             |      65 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | J8         |                          |                  | GND                                | GND           |             |         |            |                         |      |                   |                      |       0.0 |            |           |          |      |                  |              |                   |              |
 | J9         |                          | High Performance | IO_L23N_T3U_N9_65                  | User IO       |             |      65 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
-| J10        |                          | High Density     | IO_L1N_AD15N_45                    | User IO       |             |      45 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
+| J10        | exp_cam_left_i           | High Density     | IO_L1N_AD15N_45                    | INPUT         | LVCMOS33    |      45 |            |                         |      |                   |                 NONE |           | FIXED      | PULLUP    |          |      | NONE             |              |                   |              |
 | J11        | trig_cam_left_o          | High Density     | IO_L1P_AD15P_45                    | OUTPUT        | LVCMOS33    |      45 |         12 |                         | SLOW |                   |            FP_VTT_50 |           | FIXED      |           |          |      | NONE             |              |                   |              |
 | J12        |                          | High Density     | IO_L4P_AD12P_45                    | User IO       |             |      45 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | J13        |                          |                  | GND                                | GND           |             |         |            |                         |      |                   |                      |       0.0 |            |           |          |      |                  |              |                   |              |

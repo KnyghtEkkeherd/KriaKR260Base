@@ -7421,8 +7421,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Depth_kernel</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114843063</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-10-24T10:23:36Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114848936</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-10-28T12:17:05Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>

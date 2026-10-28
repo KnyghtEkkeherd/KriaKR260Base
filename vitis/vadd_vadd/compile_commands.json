@@ -13,5 +13,19 @@
       "/home/ws/vitis/vadd_vadd/src/depth_kernel.cpp"
     ],
     "file": "/home/ws/vitis/vadd_vadd/src/depth_kernel.cpp"
+  },
+  {
+    "directory": "/home/ws/vitis/vadd_vadd",
+    "arguments": [
+      "/opt/Xilinx/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/opt/Xilinx/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/opt/Xilinx/2026.1/Vitis/include",
+      "-g",
+      "-I/home/ws/vitis/vadd_common/src",
+      "-c",
+      "/home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp"
+    ],
+    "file": "/home/ws/vitis/vadd_vadd/src/tb_depth_kernel.cpp"
   }
 ]
