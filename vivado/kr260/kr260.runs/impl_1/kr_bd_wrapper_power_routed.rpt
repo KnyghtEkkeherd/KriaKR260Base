@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date             : Wed Oct 28 11:40:38 2026
+| Date             : Sun Nov  1 21:29:00 2026
 | Host             : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 | Command          : report_power -file kr_bd_wrapper_power_routed.rpt -pb kr_bd_wrapper_power_summary_routed.pb -rpx kr_bd_wrapper_power_routed.rpx
 | Design           : kr_bd_wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 2.856        |
+| Total On-Chip Power (W)  | 2.860        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 2.532        |
+| Dynamic (W)              | 2.537        |
 | Device Static (W)        | 0.324        |
 | Effective TJA (C/W)      | 2.3          |
 | Max Ambient (C)          | 78.4         |
@@ -52,22 +52,22 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.007 |        7 |       --- |             --- |
-| CLB Logic               |     0.005 |     3291 |       --- |             --- |
-|   LUT as Logic          |     0.004 |     1242 |    117120 |            1.06 |
-|   Register              |    <0.001 |     1382 |    234240 |            0.59 |
-|   CARRY8                |    <0.001 |       90 |     14640 |            0.61 |
-|   LUT as Shift Register |    <0.001 |        3 |     57600 |           <0.01 |
-|   Others                |     0.000 |      259 |       --- |             --- |
+| Clocks                  |     0.009 |        6 |       --- |             --- |
+| CLB Logic               |     0.006 |     4214 |       --- |             --- |
+|   LUT as Logic          |     0.005 |     1589 |    117120 |            1.36 |
+|   Register              |    <0.001 |     1762 |    234240 |            0.75 |
+|   CARRY8                |    <0.001 |      130 |     14640 |            0.89 |
+|   LUT as Shift Register |    <0.001 |        4 |     57600 |           <0.01 |
+|   Others                |     0.000 |      356 |       --- |             --- |
 |   F7/F8 Muxes           |     0.000 |        1 |    117120 |           <0.01 |
-| Signals                 |     0.004 |     2301 |       --- |             --- |
+| Signals                 |     0.006 |     2826 |       --- |             --- |
 | MMCM                    |     0.098 |        0 |       --- |             --- |
-| I/O                     |     0.001 |        4 |       189 |            2.12 |
+| I/O                     |     0.001 |        5 |       189 |            2.65 |
 | PS8                     |     2.417 |        1 |       --- |             --- |
 | Static Power            |     0.324 |          |           |                 |
 |   PS Static             |     0.000 |          |           |                 |
 |   PL Static             |     0.324 |          |           |                 |
-| Total                   |     2.856 |          |           |                 |
+| Total                   |     2.860 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -77,11 +77,11 @@ Table of Contents
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint           |       0.720 |     0.110 |       0.023 |      0.087 |       NA    | Unspecified | NA         |
+| Vccint           |       0.720 |     0.116 |       0.028 |      0.087 |       NA    | Unspecified | NA         |
 | Vccint_io        |       0.850 |     0.036 |       0.000 |      0.036 |       NA    | Unspecified | NA         |
 | Vccbram          |       0.850 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | Vccaux           |       1.800 |     0.130 |       0.054 |      0.075 |       NA    | Unspecified | NA         |
-| Vccaux_io        |       1.800 |     0.031 |       0.000 |      0.031 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.032 |       0.000 |      0.031 |       NA    | Unspecified | NA         |
 | Vcco33           |       3.300 |     0.007 |       0.000 |      0.007 |       NA    | Unspecified | NA         |
 | Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -153,7 +153,6 @@ Table of Contents
 +----------------------------+-----------------------------------------------------+-----------------+
 | clk_out1_kr_bd_clk_wiz_0_0 | kr_bd_i/clk_wiz_0/inst/clk_out1_kr_bd_clk_wiz_0_0   |            10.0 |
 | clk_out2_kr_bd_clk_wiz_0_0 | kr_bd_i/clk_wiz_0/inst/clk_out2_kr_bd_clk_wiz_0_0   |             5.0 |
-| clk_pl_0                   | kr_bd_i/zynq_ultra_ps_e_0/inst/pl_clk0              |            10.0 |
 | clk_pl_0                   | kr_bd_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0] |            10.0 |
 +----------------------------+-----------------------------------------------------+-----------------+
 
@@ -167,14 +166,16 @@ Table of Contents
 +-----------------------+-----------+
 | Name                  | Power (W) |
 +-----------------------+-----------+
-| kr_bd_wrapper         |     2.532 |
-|   kr_bd_i             |     2.531 |
-|     axi_smc           |     0.008 |
-|       inst            |     0.008 |
+| kr_bd_wrapper         |     2.537 |
+|   kr_bd_i             |     2.535 |
+|     axi_smc           |     0.009 |
+|       inst            |     0.009 |
 |     axi_timer_0       |     0.002 |
 |       U0              |     0.002 |
 |     axi_timer_1       |     0.004 |
 |       U0              |     0.004 |
+|     axi_timer_2       |     0.002 |
+|       U0              |     0.002 |
 |     clk_wiz_0         |     0.098 |
 |       inst            |     0.098 |
 |     zynq_ultra_ps_e_0 |     2.417 |

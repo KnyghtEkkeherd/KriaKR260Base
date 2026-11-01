@@ -56,7 +56,8 @@ COMPONENT kr_bd
     trig_cam_left_o : OUT STD_LOGIC;
     trig_cam_right_o : OUT STD_LOGIC;
     exp_cam_left_i : IN STD_LOGIC;
-    exp_cam_right_i : IN STD_LOGIC
+    exp_cam_right_i : IN STD_LOGIC;
+    trig_cam_tof : OUT STD_LOGIC
   );
 END COMPONENT;
 -- COMP_TAG_END ------  End cut for COMPONENT Declaration  ------
@@ -70,7 +71,8 @@ your_instance_name : kr_bd
     trig_cam_left_o => trig_cam_left_o,
     trig_cam_right_o => trig_cam_right_o,
     exp_cam_left_i => exp_cam_left_i,
-    exp_cam_right_i => exp_cam_right_i
+    exp_cam_right_i => exp_cam_right_i,
+    trig_cam_tof => trig_cam_tof
   );
 -- INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 

@@ -56,7 +56,13 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "kr_bd_clk_wiz_0_0_synth_1" START { ROLLUP_AUTO }
+set_param power.BramSDPPropagationFix 1
+set_param power.enableLutRouteBelPower 1
+set_param power.enableCarry8RouteBelPower 1
+set_param power.enableUnconnectedCarry8PinPower 1
 set_param general.usePosixSpawnForFork 1
+set_param bd.open.in_stealth_mode 1
+set_param chipscope.maxJobs 1
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
@@ -80,6 +86,7 @@ read_ip -quiet /home/ws/vivado/kr260/kr260.srcs/sources_1/bd/kr_bd/ip/kr_bd_clk_
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_late.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

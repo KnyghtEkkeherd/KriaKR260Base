@@ -36,4 +36,7 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==kr_bd_axi_g
 # IP: bd/kr_bd/ip/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==kr_bd_axi_timer_1_0 || ORIG_REF_NAME==kr_bd_axi_timer_1_0} -quiet] -quiet
 
+# IP: bd/kr_bd/ip/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==kr_bd_axi_timer_0_1 || ORIG_REF_NAME==kr_bd_axi_timer_0_1} -quiet] -quiet
+
 # XDC: /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/kr_bd_ooc.xdc

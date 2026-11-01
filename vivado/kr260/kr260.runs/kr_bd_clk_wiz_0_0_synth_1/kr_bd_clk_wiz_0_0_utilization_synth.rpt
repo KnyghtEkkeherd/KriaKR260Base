@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Thu Sep 24 08:54:23 2026
+| Date         : Sun Nov  1 21:24:46 2026
 | Host         : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file kr_bd_clk_wiz_0_0_utilization_synth.rpt -pb kr_bd_clk_wiz_0_0_utilization_synth.pb
 | Design       : kr_bd_clk_wiz_0_0
@@ -99,7 +99,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------------+------+-------+------------+-----------+-------+
 |     Site Type    | Used | Fixed | Prohibited | Available | Util% |
 +------------------+------+-------+------------+-----------+-------+
-| Bonded IOB       |    1 |     0 |          0 |       189 |  0.53 |
+| Bonded IOB       |    0 |     0 |          0 |       189 |  0.00 |
 |   HPIOB_M        |    0 |     0 |          0 |        58 |  0.00 |
 |   HPIOB_S        |    0 |     0 |          0 |        58 |  0.00 |
 |   HDIOB_M        |    0 |     0 |          0 |        35 |  0.00 |
@@ -174,8 +174,6 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | BUFGCE     |    2 |               Clock |
 | MMCME4_ADV |    1 |               Clock |
 | LUT1       |    1 |                 CLB |
-| INBUF      |    1 |                 I/O |
-| IBUFCTRL   |    1 |                 I/O |
 +------------+------+---------------------+
 
 

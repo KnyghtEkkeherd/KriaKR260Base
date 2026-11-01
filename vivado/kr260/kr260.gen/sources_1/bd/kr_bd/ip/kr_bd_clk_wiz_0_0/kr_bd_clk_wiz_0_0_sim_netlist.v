@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-// Date        : Thu Sep 24 08:54:23 2026
+// Date        : Sun Nov  1 21:24:46 2026
 // Host        : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_sim_netlist.v
@@ -26,7 +26,7 @@ module kr_bd_clk_wiz_0_0
   output locked;
   input clk_in1;
 
-  (* IBUF_LOW_PWR *) wire clk_in1;
+  wire clk_in1;
   wire clk_out1;
   wire clk_out2;
   wire locked;
@@ -53,7 +53,6 @@ module kr_bd_clk_wiz_0_0_clk_wiz
   input clk_in1;
 
   wire clk_in1;
-  wire clk_in1_kr_bd_clk_wiz_0_0;
   wire clk_out1;
   wire clk_out1_kr_bd_clk_wiz_0_0;
   wire clk_out2;
@@ -80,15 +79,6 @@ module kr_bd_clk_wiz_0_0_clk_wiz
   wire NLW_mmcme4_adv_inst_PSDONE_UNCONNECTED;
   wire [15:0]NLW_mmcme4_adv_inst_DO_UNCONNECTED;
 
-  (* BOX_TYPE = "PRIMITIVE" *) 
-  (* CAPACITANCE = "DONT_CARE" *) 
-  (* IBUF_DELAY_VALUE = "0" *) 
-  (* IFD_DELAY_VALUE = "AUTO" *) 
-  IBUF #(
-    .IOSTANDARD("DEFAULT")) 
-    clkin1_ibuf
-       (.I(clk_in1),
-        .O(clk_in1_kr_bd_clk_wiz_0_0));
   (* BOX_TYPE = "PRIMITIVE" *) 
   (* XILINX_LEGACY_PRIM = "BUFG" *) 
   (* XILINX_TRANSFORM_PINMAP = "VCC:CE" *) 
@@ -170,7 +160,7 @@ module kr_bd_clk_wiz_0_0_clk_wiz
         .CLKFBOUT(NLW_mmcme4_adv_inst_CLKFBOUT_UNCONNECTED),
         .CLKFBOUTB(NLW_mmcme4_adv_inst_CLKFBOUTB_UNCONNECTED),
         .CLKFBSTOPPED(NLW_mmcme4_adv_inst_CLKFBSTOPPED_UNCONNECTED),
-        .CLKIN1(clk_in1_kr_bd_clk_wiz_0_0),
+        .CLKIN1(clk_in1),
         .CLKIN2(1'b0),
         .CLKINSEL(1'b1),
         .CLKINSTOPPED(NLW_mmcme4_adv_inst_CLKINSTOPPED_UNCONNECTED),

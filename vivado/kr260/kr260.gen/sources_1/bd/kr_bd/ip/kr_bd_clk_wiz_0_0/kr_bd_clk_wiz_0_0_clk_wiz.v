@@ -80,9 +80,7 @@ module kr_bd_clk_wiz_0_0_clk_wiz
 wire clk_in1_kr_bd_clk_wiz_0_0;
 wire clk_in1_kr_bd_clk_wiz_0_0_buf;
 wire clk_in2_kr_bd_clk_wiz_0_0;
-  IBUF clkin1_ibuf
-   (.O (clk_in1_kr_bd_clk_wiz_0_0),
-    .I (clk_in1));
+  assign clk_in1_kr_bd_clk_wiz_0_0 = clk_in1;
 
 
 

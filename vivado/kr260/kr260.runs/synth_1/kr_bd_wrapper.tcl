@@ -81,6 +81,7 @@ set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0.xdc]
+set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_late.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_proc_sys_reset_0_0/kr_bd_proc_sys_reset_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_proc_sys_reset_0_0/kr_bd_proc_sys_reset_0_0_ooc.xdc]
@@ -96,6 +97,7 @@ set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/kr_bd_ooc.xdc]
 
 OPTRACE "Adding files" END { }
