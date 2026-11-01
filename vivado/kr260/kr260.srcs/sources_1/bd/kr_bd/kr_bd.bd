@@ -19,8 +19,6 @@
       "axi_intc_0": "",
       "axi_smc": "",
       "axi_timer_0": "",
-      "xlconcat_0": "",
-      "axi_gpio_0": "",
       "axi_timer_1": "",
       "axi_timer_2": ""
     },
@@ -1510,6 +1508,14 @@
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "MAX_BURST_LENGTH": {
+                "value": "256"
+              },
+              "SUPPORTS_NARROW_BURST": {
+                "value": "0"
+              }
+            },
             "bd_attributes": {
               "TYPE": {
                 "value": "interior",
@@ -1552,27 +1558,6 @@
         "inst_hier_path": "axi_timer_0",
         "has_run_ip_tcl": "true"
       },
-      "xlconcat_0": {
-        "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "ip_revision": "7",
-        "xci_name": "kr_bd_xlconcat_0_0",
-        "xci_path": "ip/kr_bd_xlconcat_0_0/kr_bd_xlconcat_0_0.xci",
-        "inst_hier_path": "xlconcat_0",
-        "has_run_ip_tcl": "true"
-      },
-      "axi_gpio_0": {
-        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
-        "ip_revision": "38",
-        "xci_name": "kr_bd_axi_gpio_0_0",
-        "xci_path": "ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0.xci",
-        "inst_hier_path": "axi_gpio_0",
-        "has_run_ip_tcl": "true",
-        "parameters": {
-          "C_GPIO_WIDTH": {
-            "value": "2"
-          }
-        }
-      },
       "axi_timer_1": {
         "vlnv": "xilinx.com:ip:axi_timer:2.0",
         "ip_revision": "38",
@@ -1609,12 +1594,6 @@
         "interface_ports": [
           "axi_smc/M01_AXI",
           "axi_timer_0/S_AXI"
-        ]
-      },
-      "axi_smc_M02_AXI": {
-        "interface_ports": [
-          "axi_smc/M02_AXI",
-          "axi_gpio_0/S_AXI"
         ]
       },
       "axi_smc_M03_AXI": {
@@ -1678,21 +1657,18 @@
           "axi_smc/aclk",
           "zynq_ultra_ps_e_0/maxihpm0_lpd_aclk",
           "axi_intc_0/s_axi_aclk",
-          "axi_gpio_0/s_axi_aclk",
           "axi_timer_1/s_axi_aclk"
         ]
       },
       "exp_cam_left_i_1": {
         "ports": [
           "exp_cam_left_i",
-          "xlconcat_0/In0",
           "axi_timer_1/capturetrig0"
         ]
       },
       "exp_cam_right_i_1": {
         "ports": [
           "exp_cam_right_i",
-          "xlconcat_0/In1",
           "axi_timer_1/capturetrig1"
         ]
       },
@@ -1708,14 +1684,7 @@
           "proc_sys_reset_1/peripheral_aresetn",
           "axi_intc_0/s_axi_aresetn",
           "axi_smc/aresetn",
-          "axi_gpio_0/s_axi_aresetn",
           "axi_timer_1/s_axi_aresetn"
-        ]
-      },
-      "xlconcat_0_dout": {
-        "ports": [
-          "xlconcat_0/dout",
-          "axi_gpio_0/gpio_io_i"
         ]
       },
       "zynq_ultra_ps_e_0_pl_clk0": {
@@ -1738,11 +1707,6 @@
         "address_spaces": {
           "Data": {
             "segments": {
-              "SEG_axi_gpio_0_Reg": {
-                "address_block": "/axi_gpio_0/S_AXI/Reg",
-                "offset": "0x0080020000",
-                "range": "64K"
-              },
               "SEG_axi_intc_0_Reg": {
                 "address_block": "/axi_intc_0/S_AXI/Reg",
                 "offset": "0x0080000000",

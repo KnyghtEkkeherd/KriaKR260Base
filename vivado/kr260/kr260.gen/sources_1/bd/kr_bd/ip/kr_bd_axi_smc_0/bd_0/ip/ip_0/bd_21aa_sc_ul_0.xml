@@ -3960,7 +3960,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>PROTOCOL</spirit:name>
-          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.PROTOCOL">AXI4LITE</spirit:value>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.PROTOCOL">AXI4</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -3987,7 +3987,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>ADDR_WIDTH</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.ADDR_WIDTH">9</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.ADDR_WIDTH">32</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4050,7 +4050,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>HAS_BURST</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_BURST">0</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_BURST">1</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4059,7 +4059,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>HAS_LOCK</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_LOCK">0</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_LOCK">1</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4077,7 +4077,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>HAS_CACHE</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_CACHE">0</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_CACHE">1</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4086,7 +4086,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>HAS_QOS</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_QOS">0</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.HAS_QOS">1</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4140,7 +4140,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>NUM_READ_OUTSTANDING</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.NUM_READ_OUTSTANDING">1</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.NUM_READ_OUTSTANDING">2</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4149,7 +4149,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>NUM_WRITE_OUTSTANDING</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.NUM_WRITE_OUTSTANDING">1</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.NUM_WRITE_OUTSTANDING">2</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4158,7 +4158,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>MAX_BURST_LENGTH</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.MAX_BURST_LENGTH">1</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M02_AXI.MAX_BURST_LENGTH">256</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -23747,7 +23747,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:fb822e61</spirit:value>
+            <spirit:value>9:9e9c32ca</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -23772,7 +23772,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:65c33fd4</spirit:value>
+            <spirit:value>9:06781411</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -23783,7 +23783,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:65c33fd4</spirit:value>
+            <spirit:value>9:06781411</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -23799,11 +23799,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 01 21:26:48 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 01 21:44:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:fb822e61</spirit:value>
+            <spirit:value>9:9e9c32ca</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -23819,11 +23819,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Sun Nov 01 21:26:48 UTC 2026</spirit:value>
+            <spirit:value>Sun Nov 01 21:44:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:65c33fd4</spirit:value>
+            <spirit:value>9:06781411</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -29417,7 +29417,7 @@
         <spirit:wire>
           <spirit:direction>out</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_ADDR_WIDTH&apos;))-1)">8</spirit:left>
+            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_ADDR_WIDTH&apos;))-1)">31</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -29455,7 +29455,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arburst" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arburst" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29479,7 +29479,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arcache" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arcache" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29503,7 +29503,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arlen" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arlen" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29527,7 +29527,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arlock" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arlock" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29575,7 +29575,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arqos" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arqos" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29622,7 +29622,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arsize" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_arsize" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29676,7 +29676,7 @@
         <spirit:wire>
           <spirit:direction>out</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_ADDR_WIDTH&apos;))-1)">8</spirit:left>
+            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_ADDR_WIDTH&apos;))-1)">31</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -29714,7 +29714,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awburst" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awburst" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29738,7 +29738,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awcache" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awcache" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29762,7 +29762,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awlen" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awlen" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29786,7 +29786,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awlock" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awlock" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29834,7 +29834,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awqos" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awqos" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -29881,7 +29881,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awsize" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_awsize" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -30072,7 +30072,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_rlast" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_rlast" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_READ&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -30213,7 +30213,7 @@
         <spirit:vendorExtensions>
           <xilinx:portInfo>
             <xilinx:enablement>
-              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_wlast" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">false</xilinx:isEnabled>
+              <xilinx:isEnabled xilinx:resolve="dependent" xilinx:id="PORT_ENABLEMENT.m02_axi_wlast" xilinx:dependency="(spirit:decode(id(&apos;PARAM_VALUE.NUM_MI&apos;))>2) and (spirit:decode(id(&apos;PARAM_VALUE.M02_SUPPORTS_WRITE&apos;))) and (spirit:decode(id(&apos;PARAM_VALUE.M02_AXI_PROTOCOL&apos;))!=&quot;AXI4LITE&quot;)">true</xilinx:isEnabled>
             </xilinx:enablement>
           </xilinx:portInfo>
         </spirit:vendorExtensions>
@@ -58761,7 +58761,7 @@
       <spirit:modelParameter>
         <spirit:name>C_M_AXI_PROTOCOL</spirit:name>
         <spirit:displayName>MI Protocols</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_M_AXI_PROTOCOL" spirit:bitStringLength="160">0x0000000200000002000000020000000200000002</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_M_AXI_PROTOCOL" spirit:bitStringLength="160">0x0000000200000002000000000000000200000002</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_M_AXI_DATA_WIDTH</spirit:name>
@@ -58771,7 +58771,7 @@
       <spirit:modelParameter>
         <spirit:name>C_M_AXI_ADDR_WIDTH</spirit:name>
         <spirit:displayName>MI Address Widths</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_M_AXI_ADDR_WIDTH" spirit:bitStringLength="160">0x0000000500000005000000090000000500000009</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_M_AXI_ADDR_WIDTH" spirit:bitStringLength="160">0x0000000500000005000000200000000500000009</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_M_AXI_ARUSER_WIDTH</spirit:name>
@@ -58881,42 +58881,42 @@
       <spirit:modelParameter>
         <spirit:name>C_NUM_SEG</spirit:name>
         <spirit:displayName>Number of Address Segments</spirit:displayName>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_NUM_SEG" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">5</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_NUM_SEG" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">4</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_MI</spirit:name>
         <spirit:displayName>Target MI per Address Segment</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_MI" spirit:bitStringLength="160">0x0000000400000003000000020000000100000000</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_MI" spirit:bitStringLength="128">0x00000004000000030000000100000000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_BASE_ADDR</spirit:name>
         <spirit:displayName>Base Address per Segment</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_BASE_ADDR" spirit:bitStringLength="320">0x00000000800400000000000080030000000000008002000000000000800100000000000080000000</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_BASE_ADDR" spirit:bitStringLength="256">0x0000000080040000000000008003000000000000800100000000000080000000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_RANGE</spirit:name>
         <spirit:displayName>Range size per Address Segment</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_RANGE" spirit:bitStringLength="160">0x0000001000000010000000100000001000000010</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_RANGE" spirit:bitStringLength="128">0x00000010000000100000001000000010</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_SECURE_READ</spirit:name>
         <spirit:displayName>Segment Secure Read</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SECURE_READ" spirit:bitStringLength="160">0x0000000000000000000000000000000000000000</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SECURE_READ" spirit:bitStringLength="128">0x00000000000000000000000000000000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_SECURE_WRITE</spirit:name>
         <spirit:displayName>Segment Secure Write</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SECURE_WRITE" spirit:bitStringLength="160">0x0000000000000000000000000000000000000000</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SECURE_WRITE" spirit:bitStringLength="128">0x00000000000000000000000000000000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_SUPPORTS_READ</spirit:name>
         <spirit:displayName>Segment Supports Read</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SUPPORTS_READ" spirit:bitStringLength="160">0x0000000100000001000000010000000100000001</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SUPPORTS_READ" spirit:bitStringLength="128">0x00000001000000010000000100000001</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_SEG_SUPPORTS_WRITE</spirit:name>
         <spirit:displayName>Segment Supports Write</spirit:displayName>
-        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SUPPORTS_WRITE" spirit:bitStringLength="160">0x0000000100000001000000010000000100000001</spirit:value>
+        <spirit:value spirit:format="bitString" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_SEG_SUPPORTS_WRITE" spirit:bitStringLength="128">0x00000001000000010000000100000001</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter>
         <spirit:name>C_ASSERTOFF</spirit:name>
@@ -59124,7 +59124,7 @@
     <spirit:parameter>
       <spirit:name>NUM_SEG</spirit:name>
       <spirit:displayName>Number of Address Segments</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.NUM_SEG" spirit:order="4" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">5</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.NUM_SEG" spirit:order="4" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">4</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>STRATEGY</spirit:name>
@@ -59214,7 +59214,7 @@
     <spirit:parameter>
       <spirit:name>SEG02_BASE_ADDR</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG02_BASE_ADDR" spirit:bitStringLength="64">0x0000000080020000</spirit:value>
+      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG02_BASE_ADDR" spirit:bitStringLength="64">0x0000000080030000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG02_RANGE</spirit:name>
@@ -59224,7 +59224,7 @@
     <spirit:parameter>
       <spirit:name>SEG02_MI</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG02_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">2</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG02_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">3</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG02_SUPPORTS_READ</spirit:name>
@@ -59249,7 +59249,7 @@
     <spirit:parameter>
       <spirit:name>SEG03_BASE_ADDR</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG03_BASE_ADDR" spirit:bitStringLength="64">0x0000000080030000</spirit:value>
+      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG03_BASE_ADDR" spirit:bitStringLength="64">0x0000000080040000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG03_RANGE</spirit:name>
@@ -59259,7 +59259,7 @@
     <spirit:parameter>
       <spirit:name>SEG03_MI</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG03_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">3</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG03_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">4</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG03_SUPPORTS_READ</spirit:name>
@@ -59284,17 +59284,17 @@
     <spirit:parameter>
       <spirit:name>SEG04_BASE_ADDR</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_BASE_ADDR" spirit:bitStringLength="64">0x0000000080040000</spirit:value>
+      <spirit:value spirit:format="bitString" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_BASE_ADDR" spirit:bitStringLength="64">0000000000000000000000000000000000000000000000000000000000000000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG04_RANGE</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_RANGE" spirit:minimum="0" spirit:maximum="64" spirit:rangeType="long">16</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_RANGE" spirit:minimum="0" spirit:maximum="64" spirit:rangeType="long">0</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG04_MI</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">4</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_MI" spirit:minimum="0" spirit:maximum="15" spirit:rangeType="long">0</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG04_SUPPORTS_READ</spirit:name>
@@ -59309,12 +59309,12 @@
     <spirit:parameter>
       <spirit:name>SEG04_SECURE_READ</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="bool" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_SECURE_READ">False</spirit:value>
+      <spirit:value spirit:format="bool" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_SECURE_READ">false</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG04_SECURE_WRITE</spirit:name>
       <spirit:displayName> </spirit:displayName>
-      <spirit:value spirit:format="bool" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_SECURE_WRITE">False</spirit:value>
+      <spirit:value spirit:format="bool" spirit:resolve="user" spirit:id="PARAM_VALUE.SEG04_SECURE_WRITE">false</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>SEG05_BASE_ADDR</spirit:name>
@@ -61704,17 +61704,17 @@
     <spirit:parameter>
       <spirit:name>M02_AXI_PROTOCOL</spirit:name>
       <spirit:displayName>M02 Protocol</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_PROTOCOL" spirit:choiceRef="choice_list_7235ff92">AXI4LITE</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_PROTOCOL" spirit:choiceRef="choice_list_7235ff92">AXI4</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>M02_AXI_DATA_WIDTH</spirit:name>
       <spirit:displayName>M02 Data Width</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_DATA_WIDTH" spirit:choiceRef="choice_list_6fc15197">32</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_DATA_WIDTH" spirit:choiceRef="choice_list_40181835">32</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>M02_AXI_ADDR_WIDTH</spirit:name>
       <spirit:displayName>M02 Address Width</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_ADDR_WIDTH" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">9</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.M02_AXI_ADDR_WIDTH" spirit:minimum="1" spirit:maximum="64" spirit:rangeType="long">32</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>M02_AXI_ARUSER_WIDTH</spirit:name>
@@ -63470,7 +63470,7 @@
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M01_CLK.FREQ_HZ" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M01_CLK.FREQ_TOLERANCE_HZ" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M01_CLK.PHASE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.ADDR_WIDTH" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.ADDR_WIDTH" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.ARUSER_WIDTH" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.AWUSER_WIDTH" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.BUSER_WIDTH" xilinx:valuePermission="bd"/>
@@ -63478,26 +63478,26 @@
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.DATA_WIDTH" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.FREQ_HZ" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_BRESP" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_BURST" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_CACHE" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_LOCK" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_BURST" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_CACHE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_LOCK" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_PROT" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_QOS" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_QOS" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_REGION" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_RRESP" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.HAS_WSTRB" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.ID_WIDTH" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.MAX_BURST_LENGTH" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_READ_OUTSTANDING" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.MAX_BURST_LENGTH" xilinx:valueSource="user" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_READ_OUTSTANDING" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_READ_THREADS" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_WRITE_OUTSTANDING" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_WRITE_OUTSTANDING" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.NUM_WRITE_THREADS" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.PHASE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.PROTOCOL" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.PROTOCOL" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.READ_WRITE_MODE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.RUSER_BITS_PER_BYTE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.RUSER_WIDTH" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.SUPPORTS_NARROW_BURST" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.SUPPORTS_NARROW_BURST" xilinx:valueSource="user" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.WUSER_BITS_PER_BYTE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M02_AXI.WUSER_WIDTH" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M03_AXI.ADDR_WIDTH" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>
@@ -63623,16 +63623,6 @@
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M01_SUPPORTS_READ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M01_SUPPORTS_WRITE" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_ACLK_RELATIONSHIP" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_ADDR_WIDTH" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_ARUSER_WIDTH" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_AWUSER_WIDTH" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_BUSER_WIDTH" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_DATA_WIDTH" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_PROTOCOL" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_RUSER_BITS_PER_BYTE" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_AXI_WUSER_BITS_PER_BYTE" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_SUPPORTS_READ" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M02_SUPPORTS_WRITE" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M03_ACLK_RELATIONSHIP" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M03_AXI_ADDR_WIDTH" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.M03_AXI_ARUSER_WIDTH" xilinx:valueSource="user"/>
@@ -63699,13 +63689,6 @@
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG03_SECURE_WRITE" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG03_SUPPORTS_READ" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG03_SUPPORTS_WRITE" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_BASE_ADDR" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_MI" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_RANGE" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_SECURE_READ" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_SECURE_WRITE" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_SUPPORTS_READ" xilinx:valueSource="user"/>
-        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.SEG04_SUPPORTS_WRITE" xilinx:valueSource="user"/>
       </xilinx:configElementInfos>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>

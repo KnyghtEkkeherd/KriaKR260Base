@@ -4,8 +4,8 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Sun Nov  1 21:26:56 2026
-# Process ID         : 139188
+# Start of session at: Sun Nov  1 21:45:21 2026
+# Process ID         : 173067
 # Current directory  : /home/ws/vivado/kr260/kr260.runs/synth_1
 # Command line       : vivado -log kr_bd_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr_bd_wrapper.tcl
 # Log file           : /home/ws/vivado/kr260/kr260.runs/synth_1/kr_bd_wrapper.vds
@@ -14,23 +14,18 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 22.04.5 LTS
 # Processor Detail   : AMD Ryzen 7 3700X 8-Core Processor
-# CPU Frequency      : 3416.838 MHz
+# CPU Frequency      : 3418.318 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 16703 MB
 # Swap memory        : 16702 MB
 # Total Virtual      : 33406 MB
-# Available Virtual  : 27277 MB
+# Available Virtual  : 24145 MB
 #-----------------------------------------------------------
 source kr_bd_wrapper.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1704] No user IP repositories specified
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2026.1/data/ip'.
-INFO: [Project 1-5698] Found the below utility IPs instantiated in block design /home/ws/vivado/kr260/kr260.srcs/sources_1/bd/kr_bd/kr_bd.bd which have equivalent inline hdl with improved performance and reduced diskspace.
-It is recommended to migrate these utility IPs to inline hdl  using the command upgrade_project -migrate_to_inline_hdl.  The utility IPs may be deprecated in future releases.
-More information on inline hdl is available in UG994.
-Utility IP Component Instances:
- kr_bd_xlconcat_0_0
 Command: synth_design -top kr_bd_wrapper -part xck26-sfvc784-2LV-c
 Starting synth_design
 Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
@@ -39,197 +34,110 @@ INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Designutils 20-5008] Incremental synthesis strategy default
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 139251
+INFO: [Synth 8-7075] Helper process launched with PID 173197
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2968.910 ; gain = 168.766 ; free physical = 6779 ; free virtual = 24113
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2967.027 ; gain = 168.852 ; free physical = 7831 ; free virtual = 25041
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'kr_bd_wrapper' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/hdl/kr_bd_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'kr_bd' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:13]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_gpio_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_gpio_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_gpio_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_gpio_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'gpio_io_o' of module 'kr_bd_axi_gpio_0_0' is unconnected for instance 'axi_gpio_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:165]
-WARNING: [Synth 8-7071] port 'gpio_io_t' of module 'kr_bd_axi_gpio_0_0' is unconnected for instance 'axi_gpio_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:165]
-WARNING: [Synth 8-7023] instance 'axi_gpio_0' of module 'kr_bd_axi_gpio_0_0' has 22 connections declared, but only 20 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:165]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_intc_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_intc_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_smc_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_smc_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'M00_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M00_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M01_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M01_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M02_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M02_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M03_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M03_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M04_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7071] port 'M04_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-WARNING: [Synth 8-7023] instance 'axi_smc' of module 'kr_bd_axi_smc_0' has 137 connections declared, but only 127 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:208]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:336]
-WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:336]
-WARNING: [Synth 8-7023] instance 'axi_timer_0' of module 'kr_bd_axi_timer_0_0' has 26 connections declared, but only 24 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:336]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-WARNING: [Synth 8-7071] port 'pwm0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-WARNING: [Synth 8-7023] instance 'axi_timer_1' of module 'kr_bd_axi_timer_1_0' has 26 connections declared, but only 22 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_1' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_1' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
-WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:384]
-WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:384]
-WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:384]
-WARNING: [Synth 8-7023] instance 'axi_timer_2' of module 'kr_bd_axi_timer_0_1' has 26 connections declared, but only 23 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:384]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_clk_wiz_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_clk_wiz_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'locked' of module 'kr_bd_clk_wiz_0_0' is unconnected for instance 'clk_wiz_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:408]
-WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'kr_bd_clk_wiz_0_0' has 5 connections declared, but only 4 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:408]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:413]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:413]
-WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:413]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:413]
-WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'kr_bd_proc_sys_reset_0_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:413]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:420]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:420]
-WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:420]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:420]
-WARNING: [Synth 8-7023] instance 'proc_sys_reset_1' of module 'kr_bd_proc_sys_reset_1_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:420]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_xlconcat_0_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_xlconcat_0_0/synth/kr_bd_xlconcat_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_7_xlconcat' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ipshared/9c1a/hdl/xlconcat_v2_1_rfs.v:59]
-INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_7_xlconcat' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ipshared/9c1a/hdl/xlconcat_v2_1_rfs.v:59]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_xlconcat_0_0' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_xlconcat_0_0/synth/kr_bd_xlconcat_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-139188-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kr_bd_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:431]
-WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kr_bd_zynq_ultra_ps_e_0_0' has 44 connections declared, but only 43 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:431]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_intc_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_intc_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_smc_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_smc_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'M00_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M00_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M01_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M01_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awaddr' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awvalid' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_wdata' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_wstrb' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_wvalid' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_bready' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_araddr' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arvalid' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_rready' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M03_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M03_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M04_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M04_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arburst' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arcache' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arlen' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arlock' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arqos' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_arsize' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awburst' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awcache' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awlen' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awlock' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awqos' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_awsize' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7071] port 'M02_AXI_wlast' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+WARNING: [Synth 8-7023] instance 'axi_smc' of module 'kr_bd_axi_smc_0' has 151 connections declared, but only 119 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
+WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
+WARNING: [Synth 8-7023] instance 'axi_timer_0' of module 'kr_bd_axi_timer_0_0' has 26 connections declared, but only 24 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
+WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
+WARNING: [Synth 8-7071] port 'pwm0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
+WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
+WARNING: [Synth 8-7023] instance 'axi_timer_1' of module 'kr_bd_axi_timer_1_0' has 26 connections declared, but only 22 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_1' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_1' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
+WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
+WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
+WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
+WARNING: [Synth 8-7023] instance 'axi_timer_2' of module 'kr_bd_axi_timer_0_1' has 26 connections declared, but only 23 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_clk_wiz_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_clk_wiz_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'locked' of module 'kr_bd_clk_wiz_0_0' is unconnected for instance 'clk_wiz_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
+WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'kr_bd_clk_wiz_0_0' has 5 connections declared, but only 4 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'kr_bd_proc_sys_reset_0_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_1' of module 'kr_bd_proc_sys_reset_1_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kr_bd_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:380]
+WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kr_bd_zynq_ultra_ps_e_0_0' has 44 connections declared, but only 43 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:380]
 INFO: [Synth 8-6155] done synthesizing module 'kr_bd' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'kr_bd_wrapper' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/hdl/kr_bd_wrapper.v:13]
-WARNING: [Synth 8-7129] Port In2[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In3[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In4[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In5[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In6[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In7[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In8[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In9[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In10[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In11[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In12[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In13[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In14[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In15[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In16[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In17[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In18[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In19[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In20[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In21[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In22[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In23[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In24[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In25[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In26[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In27[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In28[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In29[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In30[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In31[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In32[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In33[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In34[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In35[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In36[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In37[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In38[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In39[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In40[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In41[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In42[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In43[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In44[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In45[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In46[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In47[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In48[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In49[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In50[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In51[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In52[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In53[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In54[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In55[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In56[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In57[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In58[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In59[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In60[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In61[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In62[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In63[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In64[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In65[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In66[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In67[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In68[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In69[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In70[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In71[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In72[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In73[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In74[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In75[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In76[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In77[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In78[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In79[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In80[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In81[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In82[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In83[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In84[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In85[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In86[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In87[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In88[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In89[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In90[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In91[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In92[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In93[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In94[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In95[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In96[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In97[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In98[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In99[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In100[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-WARNING: [Synth 8-7129] Port In101[0] in module xlconcat_v2_1_7_xlconcat is either unconnected or has no load
-INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3063.879 ; gain = 263.734 ; free physical = 6681 ; free virtual = 24018
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7673 ; free virtual = 24909
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3063.879 ; gain = 263.734 ; free physical = 6681 ; free virtual = 24018
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7657 ; free virtual = 24893
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3063.879 ; gain = 263.734 ; free physical = 6681 ; free virtual = 24018
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7657 ; free virtual = 24893
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3063.879 ; gain = 0.000 ; free physical = 6682 ; free virtual = 24019
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3059.996 ; gain = 0.000 ; free physical = 7653 ; free virtual = 24889
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'kr_bd_i/zynq_ultra_ps_e_0'
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3100.016 ; gain = 0.000 ; free physical = 7170 ; free virtual = 24470
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'kr_bd_i/zynq_ultra_ps_e_0'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_in_context.xdc] for cell 'kr_bd_i/clk_wiz_0'
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_in_context.xdc] for cell 'kr_bd_i/clk_wiz_0'
@@ -243,30 +151,25 @@ Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_ax
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_smc_0/kr_bd_axi_smc_0/kr_bd_axi_smc_0_in_context.xdc] for cell 'kr_bd_i/axi_smc'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_0'
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0/kr_bd_axi_timer_0_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_0'
-Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0_in_context.xdc] for cell 'kr_bd_i/axi_gpio_0'
-Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0/kr_bd_axi_gpio_0_0_in_context.xdc] for cell 'kr_bd_i/axi_gpio_0'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_1'
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0/kr_bd_axi_timer_1_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_1'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_2'
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_1/kr_bd_axi_timer_0_0_in_context.xdc] for cell 'kr_bd_i/axi_timer_2'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc]
-WARNING: [Vivado 12-584] No ports matched ''. [/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc:7]
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc]
-WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/kr_bd_wrapper_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/ws/vivado/kr260/kr260.srcs/constrs_1/new/kria260.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/kr_bd_wrapper_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/kr_bd_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Parsing XDC File [/home/ws/vivado/kr260/kr260.runs/synth_1/dont_touch.xdc]
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3103.898 ; gain = 0.000 ; free physical = 6699 ; free virtual = 24044
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3100.016 ; gain = 0.000 ; free physical = 7168 ; free virtual = 24468
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3103.934 ; gain = 0.000 ; free physical = 6698 ; free virtual = 24043
-WARNING: [Timing 38-316] Clock period '10.000' specified during out-of-context synthesis of instance 'kr_bd_i/axi_gpio_0' at clock pin 's_axi_aclk' is different from the actual clock period '5.000', this can lead to different synthesis results.
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3100.051 ; gain = 0.000 ; free physical = 7152 ; free virtual = 24452
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3103.934 ; gain = 303.789 ; free physical = 6686 ; free virtual = 24031
+Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3100.051 ; gain = 301.875 ; free physical = 7122 ; free virtual = 24429
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -274,16 +177,16 @@ Start Loading Part and Timing Information
 Loading part: xck26-sfvc784-2LV-c
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3111.902 ; gain = 311.758 ; free physical = 6686 ; free virtual = 24031
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7122 ; free virtual = 24429
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3111.902 ; gain = 311.758 ; free physical = 6686 ; free virtual = 24031
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7122 ; free virtual = 24429
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3111.902 ; gain = 311.758 ; free physical = 6685 ; free virtual = 24032
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7121 ; free virtual = 24428
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -305,25 +208,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 3111.902 ; gain = 311.758 ; free physical = 6699 ; free virtual = 24050
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7113 ; free virtual = 24425
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3791.539 ; gain = 991.395 ; free physical = 6133 ; free virtual = 23483
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3784.625 ; gain = 986.449 ; free physical = 6532 ; free virtual = 23847
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3792.539 ; gain = 992.395 ; free physical = 6133 ; free virtual = 23483
+Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3784.625 ; gain = 986.449 ; free physical = 6532 ; free virtual = 23847
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3802.555 ; gain = 1002.410 ; free physical = 6125 ; free virtual = 23476
+Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3793.641 ; gain = 995.465 ; free physical = 6524 ; free virtual = 23839
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -341,37 +244,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -381,59 +284,57 @@ Report BlackBoxes:
 +------+--------------------------+----------+
 |      |BlackBox name             |Instances |
 +------+--------------------------+----------+
-|1     |kr_bd_axi_gpio_0_0        |         1|
-|2     |kr_bd_axi_intc_0_0        |         1|
-|3     |kr_bd_axi_smc_0           |         1|
-|4     |kr_bd_axi_timer_0_0       |         1|
-|5     |kr_bd_axi_timer_1_0       |         1|
-|6     |kr_bd_axi_timer_0_1       |         1|
-|7     |kr_bd_clk_wiz_0_0         |         1|
-|8     |kr_bd_proc_sys_reset_0_0  |         1|
-|9     |kr_bd_proc_sys_reset_1_0  |         1|
-|10    |kr_bd_zynq_ultra_ps_e_0_0 |         1|
+|1     |kr_bd_axi_intc_0_0        |         1|
+|2     |kr_bd_axi_smc_0           |         1|
+|3     |kr_bd_axi_timer_0_0       |         1|
+|4     |kr_bd_axi_timer_1_0       |         1|
+|5     |kr_bd_axi_timer_0_1       |         1|
+|6     |kr_bd_clk_wiz_0_0         |         1|
+|7     |kr_bd_proc_sys_reset_0_0  |         1|
+|8     |kr_bd_proc_sys_reset_1_0  |         1|
+|9     |kr_bd_zynq_ultra_ps_e_0_0 |         1|
 +------+--------------------------+----------+
 
 Report Cell Usage: 
 +------+------------------------+------+
 |      |Cell                    |Count |
 +------+------------------------+------+
-|1     |kr_bd_axi_gpio_0        |     1|
-|2     |kr_bd_axi_intc_0        |     1|
-|3     |kr_bd_axi_smc           |     1|
-|4     |kr_bd_axi_timer_0       |     2|
-|6     |kr_bd_axi_timer_1       |     1|
-|7     |kr_bd_clk_wiz_0         |     1|
-|8     |kr_bd_proc_sys_reset_0  |     1|
-|9     |kr_bd_proc_sys_reset_1  |     1|
-|10    |kr_bd_zynq_ultra_ps_e_0 |     1|
-|11    |IBUF                    |     2|
-|12    |OBUF                    |     3|
+|1     |kr_bd_axi_intc_0        |     1|
+|2     |kr_bd_axi_smc           |     1|
+|3     |kr_bd_axi_timer_0       |     2|
+|5     |kr_bd_axi_timer_1       |     1|
+|6     |kr_bd_clk_wiz_0         |     1|
+|7     |kr_bd_proc_sys_reset_0  |     1|
+|8     |kr_bd_proc_sys_reset_1  |     1|
+|9     |kr_bd_zynq_ultra_ps_e_0 |     1|
+|10    |IBUF                    |     2|
+|11    |OBUF                    |     3|
 +------+------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5926 ; free virtual = 23276
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4008.367 ; gain = 1168.168 ; free physical = 5924 ; free virtual = 23277
-Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.367 ; gain = 1208.223 ; free physical = 5924 ; free virtual = 23277
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4008.453 ; gain = 1170.223 ; free physical = 6342 ; free virtual = 23658
+Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.367 ; gain = 0.000 ; free physical = 6076 ; free virtual = 23428
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6493 ; free virtual = 23808
 INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.367 ; gain = 0.000 ; free physical = 6083 ; free virtual = 23435
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6499 ; free virtual = 23812
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 2 instances were transformed.
   IBUF => IBUF (IBUFCTRL, INBUF): 2 instances
 
-Synth Design complete | Checksum: 8d880cb
+Synth Design complete | Checksum: 4c24656e
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
-50 Infos, 143 Warnings, 0 Critical Warnings and 0 Errors encountered.
+42 Infos, 59 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:38 ; elapsed = 00:00:36 . Memory (MB): peak = 4008.367 ; gain = 2250.285 ; free physical = 6078 ; free virtual = 23430
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2998.740; main = 2998.740; forked = 282.039
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4517.480; main = 3926.383; forked = 1071.930
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.367 ; gain = 0.000 ; free physical = 6078 ; free virtual = 23430
+synth_design: Time (s): cpu = 00:00:38 ; elapsed = 00:00:37 . Memory (MB): peak = 4008.453 ; gain = 2254.340 ; free physical = 6497 ; free virtual = 23810
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3003.230; main = 3003.230; forked = 281.997
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4480.559; main = 3926.469; forked = 1071.930
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6497 ; free virtual = 23810
 INFO: [Common 17-1381] The checkpoint '/home/ws/vivado/kr260/kr260.runs/synth_1/kr_bd_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file kr_bd_wrapper_utilization_synth.rpt -pb kr_bd_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 21:27:38 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 21:46:04 2026...

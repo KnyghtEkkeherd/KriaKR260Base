@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date             : Sun Nov  1 21:29:00 2026
+| Date             : Sun Nov  1 21:49:52 2026
 | Host             : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
 | Command          : report_power -file kr_bd_wrapper_power_routed.rpt -pb kr_bd_wrapper_power_summary_routed.pb -rpx kr_bd_wrapper_power_routed.rpx
 | Design           : kr_bd_wrapper
@@ -33,7 +33,7 @@ Table of Contents
 | Total On-Chip Power (W)  | 2.860        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 2.537        |
+| Dynamic (W)              | 2.536        |
 | Device Static (W)        | 0.324        |
 | Effective TJA (C/W)      | 2.3          |
 | Max Ambient (C)          | 78.4         |
@@ -52,15 +52,15 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.009 |        6 |       --- |             --- |
-| CLB Logic               |     0.006 |     4214 |       --- |             --- |
-|   LUT as Logic          |     0.005 |     1589 |    117120 |            1.36 |
-|   Register              |    <0.001 |     1762 |    234240 |            0.75 |
+| Clocks                  |     0.008 |        6 |       --- |             --- |
+| CLB Logic               |     0.006 |     4192 |       --- |             --- |
+|   LUT as Logic          |     0.005 |     1613 |    117120 |            1.38 |
+|   Register              |    <0.001 |     1701 |    234240 |            0.73 |
 |   CARRY8                |    <0.001 |      130 |     14640 |            0.89 |
 |   LUT as Shift Register |    <0.001 |        4 |     57600 |           <0.01 |
-|   Others                |     0.000 |      356 |       --- |             --- |
+|   Others                |     0.000 |      349 |       --- |             --- |
 |   F7/F8 Muxes           |     0.000 |        1 |    117120 |           <0.01 |
-| Signals                 |     0.006 |     2826 |       --- |             --- |
+| Signals                 |     0.006 |     2841 |       --- |             --- |
 | MMCM                    |     0.098 |        0 |       --- |             --- |
 | I/O                     |     0.001 |        5 |       189 |            2.65 |
 | PS8                     |     2.417 |        1 |       --- |             --- |
@@ -166,7 +166,7 @@ Table of Contents
 +-----------------------+-----------+
 | Name                  | Power (W) |
 +-----------------------+-----------+
-| kr_bd_wrapper         |     2.537 |
+| kr_bd_wrapper         |     2.536 |
 |   kr_bd_i             |     2.535 |
 |     axi_smc           |     0.009 |
 |       inst            |     0.009 |
