@@ -1,25 +1,40 @@
-"""Hardware-trigger test: both FLIRs at 60 fps + Femto Bolt depth at 30 fps, all three shown at 1 fps.
+"""Hardware-trigger test: both FLIRs at 60 fps + Femto Bolt depth at 30 fps.
+
+preview():  all three shown at 1 fps (left FLIR | Femto depth | right FLIR), frames counted at full rate.
+record(n):  no preview: the first n triggered frames of each FLIR, plus the Femto depth frames that arrive
+            in the same window, go into RAM allocated before the trigger starts, and are written to disk
+            only after the PWM stops. Output (recordings/<date_time>/ unless out_dir is given):
+              left.npy, right.npy (n, H, W) uint8 Mono8; femto.npy (m, 720, 1280) uint16 depth aligned to color
+              <name>_timestamps.csv: frame_id, device_ts, host_monotonic_ns (one row per frame, same order)
+              meta.json: rates, exposure, depth scale (mm per unit), dropped counts, clock units/offset
+            Left and right row i come from the same trigger pulse only if neither dropped a frame:
+            pair them by frame_id (it counts every pulse the camera saw).
 
 FPGA design: xmutil app "app_trigger", built from kr_bd_wrapper_trigger.xsa (vivado/kr260, pins in kria260.xdc).
   axi_timer_0 @ 0x8001_0000, 100 MHz: pwm0 -> FLIR left (PMOD1 H12) + right (PMOD1 D10) -> camera Line3
   axi_timer_2 @ 0x8004_0000, 100 MHz: pwm0 -> ToF (PMOD2 J11)
   (axi_timer_1 @ 0x8003_0000 captures the exposure-active lines; not used here)
 The Femto Bolt sits on the NUC; its depth (aligned to the color camera, 1280x720 Y16) arrives over TCP
-from bolt_sender (branch kr260_nuc of KriaKR260_ROS2). The ToF pulse is generated, but the Bolt only
-follows it if bolt_sender puts it in a hardware-sync mode; today it free-runs at 30 fps.
+from bolt_sender (branch kr260_nuc of KriaKR260_ROS2). The ToF pulse goes to the Bolt's sync port VSYNC_IN:
+with `bolt_sender --secondary` the Bolt captures one depth frame per pulse (so nothing arrives before the
+PWM starts); without it the Bolt free-runs at ~30 fps and only the host timestamps relate it to the FLIRs.
+Femto VSYNC_IN is 1.8 V unless SYNC_VCC (sync port pin 1) is fed 3.3 V: the PMOD drives 3.3 V.
 
 Do NOT load it with pynq.Overlay: on this board that hangs the PL/PS (see depth_kernel_test.ipynb).
 Load it the same way as app_test_depth, then run the notebook three_camera_trigger_test.ipynb
 (Jupyter runs as root, which /dev/mem needs):
   KR260 terminal: sudo rmmod zocl; sudo rmdir /sys/kernel/config/device-tree/overlays/pynq 2>/dev/null
                   sudo xmutil unloadapp && sudo xmutil loadapp app_trigger && sudo modprobe zocl
-  NUC:   ~/KriaKR260_ROS2/bolt_stream/build/bolt_sender   (stop bolt_receiver: it uses the same port)
-  Stop: interrupt the kernel (stops the PWM and releases the cameras).
+  NUC:   ~/KriaKR260_ROS2/bolt_stream/build/bolt_sender --secondary   (stop bolt_receiver: same port)
+  Stop preview: interrupt the kernel (stops the PWM and releases the cameras). record() stops by itself.
 Afterwards, to get the FLIR FPGA pipeline back, load app_test_depth the same way.
-app_trigger = /lib/firmware/xilinx/app_trigger/{app_trigger.bit.bin, app_trigger.dtbo, shell.json}:
+app_trigger = /lib/firmware/xilinx/app_trigger/{app_trigger.bit.bin, app_trigger.dtbo, shell.json}
+  (copy in app_trigger/ next to this file):
   bit.bin: bootgen -arch zynqmp -process_bitstream bin on the .bit inside the xsa;
   dtbo:    app_test_depth.dtbo with firmware-name changed (same PS clocks 99.999 MHz, AFI, intc, zocl).
 """
+import contextlib
+import json
 import os
 import socket
 import struct
@@ -35,11 +50,14 @@ APP = "app_trigger"
 OVERLAYS = "/sys/kernel/config/device-tree/overlays"
 FLIR_TIMER, TOF_TIMER = 0x80010000, 0x80040000  # axi_timer_0, axi_timer_2 (Vivado address editor)
 FLIRS = {"left": "19516901", "right": "19516894"}
+ORDER = ("left", "femto", "right")  # as mounted: Femto between the FLIRs
 FLIR_HZ, TOF_HZ = 60, 30
-PULSE_S = 100e-6          # trigger pulse width; FLIR triggers on the rising edge
+PULSE_S = 100e-6          # FLIR trigger pulse width; FLIR triggers on the rising edge
+TOF_PULSE_S = 2e-3        # Femto VSYNC_IN: rising edge, high > 1 ms (Orbbec Femto Bolt sync docs)
 EXPOSURE_US = 5000.0      # < 16.6 ms, or 60 fps is impossible
 TIMER_CLK_HZ = 99_999_000  # clk_wiz_0 clk_out1 (kr_bd.hwh FREQ_HZ)
 PORT = 5600
+FEMTO_SHAPE = (720, 1280)  # bolt_sender: depth aligned to the 1280x720 color camera
 HEADER = struct.Struct("<IIQQfI4I4I")  # bolt_stream protocol.cpp WireHeader
 MAGIC, VERSION, MAX_IMAGE_BYTES = 0x31465342, 1, 64 << 20
 assert HEADER.size == 64
@@ -96,16 +114,17 @@ def stop_pwm(mmio):
 
 
 class Stream:
-    """Counts frames at full rate and keeps a copy of the newest one when asked (1 per second)."""
+    """Preview: counts frames at full rate and keeps a copy of the newest one when asked (1 per second)."""
 
-    def __init__(self, name):
-        self.name, self.frames, self.dropped, self.latest, self.want = name, 0, 0, None, True
+    def __init__(self):
+        self.frames, self.dropped, self.latest, self.want, self.scale = 0, 0, None, True, 1.0
+        self.connected = False
         self.lock = threading.Lock()
 
-    def offer(self, make_copy):
+    def put(self, fid, dev_ts, host_ns, img):
         self.frames += 1
         if self.want:
-            img = make_copy()
+            img = img.copy()
             with self.lock:
                 self.latest, self.want = img, False
 
@@ -113,6 +132,40 @@ class Stream:
         with self.lock:
             img, self.want = self.latest, True
         return img
+
+
+class Recorder:
+    """Record: copies the first n frames into RAM allocated up front (no disk I/O, no preview while recording)."""
+
+    def __init__(self, n, shape, dtype, armed=True):
+        self.img = np.empty((n, *shape), dtype)
+        self.img.fill(0)  # touch every page now, not as page faults during recording
+        self.ts = np.zeros((n, 3), np.int64)  # frame_id, device_ts, host_monotonic_ns
+        self.frames, self.dropped, self.seen, self.scale, self.connected = 0, 0, 0, 1.0, False
+        self.armed, self.done = armed, threading.Event()
+
+    def put(self, fid, dev_ts, host_ns, img):
+        self.seen += 1
+        i = self.frames
+        if not self.armed or i == len(self.img):
+            return
+        self.img[i] = img
+        self.ts[i] = fid, dev_ts, host_ns
+        self.frames = i + 1
+        if self.frames == len(self.img):
+            self.done.set()
+
+    def save(self, path):
+        np.save(path + ".npy", self.img[:self.frames])
+        np.savetxt(path + "_timestamps.csv", self.ts[:self.frames], fmt="%d", delimiter=",",
+                   header="frame_id,device_ts,host_monotonic_ns", comments="")
+
+
+_r = Recorder(2, (1,), np.uint8)
+for _k in range(3):
+    _r.put(_k, 10 * _k, 100 * _k, np.array([_k], np.uint8))
+assert _r.frames == 2 and _r.done.is_set() and _r.img[1, 0] == 1 and list(_r.ts[1]) == [1, 10, 100]
+del _r, _k
 
 
 def setup_flir(cam):
@@ -143,6 +196,7 @@ def flir_loop(cam, s, run):
             img = cam.GetNextImage(1000)
         except PySpin.SpinnakerException:  # no trigger for 1 s
             continue
+        host_ns = time.monotonic_ns()
         if img.IsIncomplete():
             s.dropped += 1
         else:
@@ -150,7 +204,7 @@ def flir_loop(cam, s, run):
             if last_id is not None and fid > last_id + 1:
                 s.dropped += fid - last_id - 1
             last_id = fid
-            s.offer(lambda: img.GetNDArray().copy())
+            s.put(fid, img.GetTimeStamp(), host_ns, img.GetNDArray())
         img.Release()
 
 
@@ -177,62 +231,36 @@ def femto_loop(s, run):
         except socket.timeout:
             continue
         conn.settimeout(2.0)
+        s.connected = True
         try:
             while run.is_set():
                 recv_exact(conn, hdr)
                 magic, ver, seq, ts, scale, _, df, dw, dh, dn, cf, cw, chh, cn = HEADER.unpack(hdr)
-                if magic != MAGIC or ver != VERSION or dn > MAX_IMAGE_BYTES or cn > MAX_IMAGE_BYTES:
+                if magic != MAGIC or ver != VERSION or dn > MAX_IMAGE_BYTES or cn > MAX_IMAGE_BYTES \
+                        or dn != dw * dh * 2:
                     raise ConnectionError("bad header")
                 depth = bytearray(dn)
                 recv_exact(conn, depth)
                 if cn:
                     recv_exact(conn, bytearray(cn))  # color: not sent by the current sender
+                host_ns = time.monotonic_ns()
                 if last_seq is not None and seq > last_seq + 1:
                     s.dropped += seq - last_seq - 1
                 last_seq = seq
-                s.offer(lambda: (np.frombuffer(depth, np.uint16).reshape(dh, dw), scale))
+                s.scale = scale
+                s.put(seq, ts, host_ns, np.frombuffer(depth, np.uint16).reshape(dh, dw))
         except (ConnectionError, socket.timeout):
             pass
         conn.close()
     srv.close()
 
 
-def tile(flir, depth, lines):
-    h = 512
-    imgs = []
-    for img in flir:
-        imgs.append(cv2.resize(img, (640, h)) if img is not None else np.zeros((h, 640), np.uint8))
-    imgs = [cv2.cvtColor(i, cv2.COLOR_GRAY2BGR) for i in imgs]
-    if depth is not None:
-        d, scale = depth
-        mm = d.astype(np.float32) * scale
-        vis = cv2.applyColorMap(np.clip(mm / 5000 * 255, 0, 255).astype(np.uint8), cv2.COLORMAP_JET)
-        vis[d == 0] = 0  # no depth: black
-        vis = cv2.resize(vis, (640, 360))  # 16:9
-        vis = cv2.copyMakeBorder(vis, 0, h - 360, 0, 0, cv2.BORDER_CONSTANT)
-    else:
-        vis = np.zeros((h, 640, 3), np.uint8)
-    out = np.hstack(imgs + [vis])
-    for i, text in enumerate(lines):
-        cv2.putText(out, text, (10 + 640 * i, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
-    return out
+@contextlib.contextmanager
+def rig(make_streams):
+    """Arms both FLIRs on the FPGA trigger and listens for the Femto.
 
-
-def make_display():
-    import ipywidgets
-    from IPython.display import display
-    img_w = ipywidgets.Image(format="jpeg")
-    text_w = ipywidgets.Label()
-    display(ipywidgets.VBox([ipywidgets.Label("left FLIR | right FLIR | Femto depth (0-5 m, black = no depth)"),
-                             img_w, text_w]))
-
-    def show(img, text):
-        img_w.value = cv2.imencode(".jpg", img)[1].tobytes()
-        text_w.value = text
-    return show
-
-
-def main():
+    Yields (streams, start); start() switches the PWM on. Always stops the PWM and releases the cameras.
+    """
     require_app()
     flir_timer, tof_timer = MMIO(FLIR_TIMER), MMIO(TOF_TIMER)
     system = PySpin.System.GetInstance()
@@ -244,34 +272,23 @@ def main():
             if serial == want:
                 cams[side] = c
     assert set(cams) == set(FLIRS), f"FLIRs found: {sorted(cams)}"
-    streams = {k: Stream(k) for k in ("left", "right", "femto")}
     run = threading.Event()
     run.set()
     threads = []
-    show = make_display()
     try:
-        for side in ("left", "right"):
+        for side in FLIRS:
             setup_flir(cams[side])
+        streams = make_streams(cams)  # after Init: needs the camera image size
         threads = [threading.Thread(target=flir_loop, args=(cams[k], streams[k], run), daemon=True)
-                   for k in ("left", "right")]
+                   for k in FLIRS]
         threads.append(threading.Thread(target=femto_loop, args=(streams["femto"], run), daemon=True))
         for t in threads:
             t.start()
-        start_pwm(flir_timer, FLIR_HZ)  # cameras are armed: start the pulses
-        start_pwm(tof_timer, TOF_HZ)
-        print(f"PWM on: FLIR {FLIR_HZ} Hz, ToF {TOF_HZ} Hz. Kernel > Interrupt to stop.")
-        last = {k: 0 for k in streams}
-        t0 = time.monotonic()
-        while True:
-            time.sleep(1.0)
-            dt, t0 = time.monotonic() - t0, time.monotonic()
-            fps = {k: (s.frames - last[k]) / dt for k, s in streams.items()}
-            last = {k: s.frames for k, s in streams.items()}
-            lines = [f"{k} {fps[k]:.1f} fps, dropped {streams[k].dropped}" for k in ("left", "right", "femto")]
-            show(tile([streams["left"].take(), streams["right"].take()], streams["femto"].take(), lines),
-                 " | ".join(lines))
-    except KeyboardInterrupt:
-        pass
+
+        def start():  # cameras are armed: start the pulses
+            start_pwm(flir_timer, FLIR_HZ)
+            start_pwm(tof_timer, TOF_HZ, TOF_PULSE_S)
+        yield streams, start
     finally:
         stop_pwm(flir_timer)
         stop_pwm(tof_timer)
@@ -287,3 +304,110 @@ def main():
         cams.clear()
         cam_list.Clear()
         system.ReleaseInstance()
+
+
+def tile(imgs, scale, lines):
+    h = 512
+    out = []
+    for k in ORDER:
+        img = imgs[k]
+        if k != "femto":
+            img = cv2.resize(img, (640, h)) if img is not None else np.zeros((h, 640), np.uint8)
+            out.append(cv2.cvtColor(img, cv2.COLOR_GRAY2BGR))
+        elif img is not None:
+            mm = img.astype(np.float32) * scale
+            vis = cv2.applyColorMap(np.clip(mm / 5000 * 255, 0, 255).astype(np.uint8), cv2.COLORMAP_JET)
+            vis[img == 0] = 0  # no depth: black
+            vis = cv2.resize(vis, (640, 360))  # 16:9
+            out.append(cv2.copyMakeBorder(vis, (h - 360) // 2, h - 360 - (h - 360) // 2, 0, 0,
+                                          cv2.BORDER_CONSTANT))
+        else:
+            out.append(np.zeros((h, 640, 3), np.uint8))
+    out = np.hstack(out)
+    for i, text in enumerate(lines):
+        cv2.putText(out, text, (10 + 640 * i, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
+    return out
+
+
+def make_display():
+    import ipywidgets
+    from IPython.display import display
+    img_w = ipywidgets.Image(format="jpeg")
+    text_w = ipywidgets.Label()
+    display(ipywidgets.VBox([ipywidgets.Label("left FLIR | Femto depth (0-5 m, black = no depth) | right FLIR"),
+                             img_w, text_w]))
+
+    def show(img, text):
+        img_w.value = cv2.imencode(".jpg", img)[1].tobytes()
+        text_w.value = text
+    return show
+
+
+def preview():
+    show = make_display()
+    with rig(lambda cams: {k: Stream() for k in ORDER}) as (streams, start):
+        start()
+        print(f"PWM on: FLIR {FLIR_HZ} Hz, ToF {TOF_HZ} Hz. Kernel > Interrupt to stop.")
+        last = {k: 0 for k in streams}
+        t0 = time.monotonic()
+        try:
+            while True:
+                time.sleep(1.0)
+                dt, t0 = time.monotonic() - t0, time.monotonic()
+                fps = {k: (s.frames - last[k]) / dt for k, s in streams.items()}
+                last = {k: s.frames for k, s in streams.items()}
+                lines = [f"{k} {fps[k]:.1f} fps, dropped {streams[k].dropped}" for k in ORDER]
+                show(tile({k: streams[k].take() for k in ORDER}, streams["femto"].scale, lines),
+                     " | ".join(lines))
+        except KeyboardInterrupt:
+            pass
+
+
+def available_bytes():
+    with open("/proc/meminfo") as f:
+        return next(int(line.split()[1]) * 1024 for line in f if line.startswith("MemAvailable:"))
+
+
+def record(n=300, out_dir=None):
+    """Record the first n triggered frames of each FLIR (n / 60 s) and the Femto frames in that window."""
+    out_dir = out_dir or os.path.join("recordings", time.strftime("%Y%m%d_%H%M%S"))
+    n_femto = n * TOF_HZ // FLIR_HZ + 30  # the Femto free-runs at ~30 fps; margin for jitter
+
+    def make(cams):
+        shapes = {k: (cams[k].Height.GetValue(), cams[k].Width.GetValue()) for k in FLIRS}
+        need = sum(n * h * w for h, w in shapes.values()) + n_femto * FEMTO_SHAPE[0] * FEMTO_SHAPE[1] * 2
+        avail = available_bytes()
+        assert need < avail - (512 << 20), f"needs {need >> 20} MB RAM, {avail >> 20} MB free: record fewer frames"
+        rec = {k: Recorder(n, shapes[k], np.uint8) for k in FLIRS}
+        rec["femto"] = Recorder(n_femto, FEMTO_SHAPE, np.uint16, armed=False)
+        return rec
+
+    with rig(make) as (rec, start):
+        t = time.monotonic()
+        while not rec["femto"].connected:  # not frames: a secondary Femto sends none before the pulses
+            assert time.monotonic() - t < 15, "no Femto connection: start bolt_sender on the NUC"
+            time.sleep(0.05)
+        time.sleep(0.5)  # a free-running Femto: let the connect-time backlog pass
+        rec["femto"].dropped = 0  # count only drops inside the recording
+        wall_minus_mono = time.time_ns() - time.monotonic_ns()
+        rec["femto"].armed = True
+        start()
+        for k in FLIRS:
+            assert rec[k].done.wait(n / FLIR_HZ + 5), f"{k}: only {rec[k].frames}/{n} frames (trigger wiring?)"
+        rec["femto"].armed = False
+        dropped = {k: r.dropped for k, r in rec.items()}
+    os.makedirs(out_dir)
+    for k, r in rec.items():
+        r.save(os.path.join(out_dir, k))
+    meta = {
+        "flir_hz": FLIR_HZ, "tof_hz": TOF_HZ, "exposure_us": EXPOSURE_US,
+        "frames": {k: r.frames for k, r in rec.items()}, "dropped": dropped,
+        "femto_depth_scale_mm": rec["femto"].scale,
+        "device_ts_units": {"left": "ns, camera clock", "right": "ns, camera clock", "femto": "us, device clock"},
+        "host_clock": "KR260 CLOCK_MONOTONIC ns; add realtime_minus_monotonic_ns for Unix time",
+        "realtime_minus_monotonic_ns": wall_minus_mono,
+    }
+    with open(os.path.join(out_dir, "meta.json"), "w") as f:
+        json.dump(meta, f, indent=1)
+    print(f"saved {out_dir}: frames {meta['frames']}, dropped {dropped}")
+    return out_dir
