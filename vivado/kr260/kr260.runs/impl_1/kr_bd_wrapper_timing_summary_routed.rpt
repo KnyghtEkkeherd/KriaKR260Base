@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date              : Sun Nov  1 21:49:50 2026
-| Host              : cachyos-x8664 running 64-bit Ubuntu 22.04.5 LTS
+| Date              : Wed Dec 16 13:18:55 2026
+| Host              : 5fcf8c401d45 running 64-bit Ubuntu 22.04.5 LTS
 | Command           : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file kr_bd_wrapper_timing_summary_routed.rpt -pb kr_bd_wrapper_timing_summary_routed.pb -rpx kr_bd_wrapper_timing_summary_routed.rpx -warn_on_violation
 | Design            : kr_bd_wrapper
 | Device            : xck26-sfvc784

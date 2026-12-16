@@ -3,22 +3,22 @@
 # SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Sun Nov  1 21:45:21 2026
-# Process ID         : 173067
+# Start of session at: Wed Dec 16 13:17:40 2026
+# Process ID         : 49402
 # Current directory  : /home/ws/vivado/kr260/kr260.runs/synth_1
 # Command line       : vivado -log kr_bd_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr_bd_wrapper.tcl
 # Log file           : /home/ws/vivado/kr260/kr260.runs/synth_1/kr_bd_wrapper.vds
 # Journal file       : /home/ws/vivado/kr260/kr260.runs/synth_1/vivado.jou
-# Running On         : cachyos-x8664
+# Running On         : 5fcf8c401d45
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 22.04.5 LTS
-# Processor Detail   : AMD Ryzen 7 3700X 8-Core Processor
-# CPU Frequency      : 3418.318 MHz
-# CPU Physical cores : 8
-# CPU Logical cores  : 16
-# Host memory        : 16703 MB
-# Swap memory        : 16702 MB
-# Total Virtual      : 33406 MB
-# Available Virtual  : 24145 MB
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i9-12900K
+# CPU Frequency      : 1004.656 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 67257 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 69404 MB
+# Available Virtual  : 64010 MB
 #-----------------------------------------------------------
 source kr_bd_wrapper.tcl -notrace

@@ -105,8 +105,8 @@ set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
   set_param general.usePosixSpawnForFork 1
-  set_param chipscope.maxJobs 1
-  set_param runs.launchOptions { -jobs 1  }
+  set_param chipscope.maxJobs 6
+  set_param runs.launchOptions { -jobs 16  }
 OPTRACE "create in-memory project" START { }
   create_project -in_memory -part xck26-sfvc784-2LV-c
   set_property board_part xilinx.com:kr260_som:part0:2.0 [current_project]

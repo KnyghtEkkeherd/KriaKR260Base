@@ -8,30 +8,30 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Sun Nov  1 21:45:21 2026
-# Process ID         : 173067
+# Start of session at: Wed Dec 16 13:17:40 2026
+# Process ID         : 49402
 # Current directory  : /home/ws/vivado/kr260/kr260.runs/synth_1
 # Command line       : vivado -log kr_bd_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source kr_bd_wrapper.tcl
 # Log file           : /home/ws/vivado/kr260/kr260.runs/synth_1/kr_bd_wrapper.vds
 # Journal file       : /home/ws/vivado/kr260/kr260.runs/synth_1/vivado.jou
-# Running On         : cachyos-x8664
+# Running On         : 5fcf8c401d45
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 22.04.5 LTS
-# Processor Detail   : AMD Ryzen 7 3700X 8-Core Processor
-# CPU Frequency      : 3418.318 MHz
-# CPU Physical cores : 8
-# CPU Logical cores  : 16
-# Host memory        : 16703 MB
-# Swap memory        : 16702 MB
-# Total Virtual      : 33406 MB
-# Available Virtual  : 24145 MB
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i9-12900K
+# CPU Frequency      : 1004.656 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 67257 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 69404 MB
+# Available Virtual  : 64010 MB
 #-----------------------------------------------------------
 
 ****** Vivado v2026.1 (64-bit)
   **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Sun Nov  1 21:45:21 2026
+  **** Start of session at: Wed Dec 16 13:17:40 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -47,16 +47,16 @@ INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
 INFO: [Designutils 20-5008] Incremental synthesis strategy default
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 173197
+INFO: [Synth 8-7075] Helper process launched with PID 49439
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2967.027 ; gain = 168.852 ; free physical = 7831 ; free virtual = 25041
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2966.977 ; gain = 167.766 ; free physical = 8412 ; free virtual = 59259
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'kr_bd_wrapper' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/hdl/kr_bd_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'kr_bd' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:13]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_intc_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_intc_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_intc_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_smc_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_smc_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_intc_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_intc_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_intc_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_intc_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_smc_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_smc_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_smc_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'M00_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
 WARNING: [Synth 8-7071] port 'M00_AXI_arprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
 WARNING: [Synth 8-7071] port 'M01_AXI_awprot' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
@@ -90,67 +90,66 @@ WARNING: [Synth 8-7071] port 'M02_AXI_awqos' of module 'kr_bd_axi_smc_0' is unco
 WARNING: [Synth 8-7071] port 'M02_AXI_awsize' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
 WARNING: [Synth 8-7071] port 'M02_AXI_wlast' of module 'kr_bd_axi_smc_0' is unconnected for instance 'axi_smc' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
 WARNING: [Synth 8-7023] instance 'axi_smc' of module 'kr_bd_axi_smc_0' has 151 connections declared, but only 119 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:169]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
 WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
 WARNING: [Synth 8-7023] instance 'axi_timer_0' of module 'kr_bd_axi_timer_0_0' has 26 connections declared, but only 24 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:289]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_1_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_1_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
 WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
 WARNING: [Synth 8-7071] port 'pwm0' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
 WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_1_0' is unconnected for instance 'axi_timer_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
 WARNING: [Synth 8-7023] instance 'axi_timer_1' of module 'kr_bd_axi_timer_1_0' has 26 connections declared, but only 22 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:314]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_1' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_1' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_axi_timer_0_1_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_axi_timer_0_1' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_axi_timer_0_1' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_axi_timer_0_1_stub.v:6]
 WARNING: [Synth 8-7071] port 'generateout0' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
 WARNING: [Synth 8-7071] port 'generateout1' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
 WARNING: [Synth 8-7071] port 'interrupt' of module 'kr_bd_axi_timer_0_1' is unconnected for instance 'axi_timer_2' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
 WARNING: [Synth 8-7023] instance 'axi_timer_2' of module 'kr_bd_axi_timer_0_1' has 26 connections declared, but only 23 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:337]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_clk_wiz_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_clk_wiz_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_clk_wiz_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_clk_wiz_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_clk_wiz_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'locked' of module 'kr_bd_clk_wiz_0_0' is unconnected for instance 'clk_wiz_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
 WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'kr_bd_clk_wiz_0_0' has 5 connections declared, but only 4 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:361]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_proc_sys_reset_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
 WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
 WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
 WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
 WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'kr_bd_proc_sys_reset_0_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:366]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_proc_sys_reset_1_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_proc_sys_reset_1_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_proc_sys_reset_1_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'mb_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
 WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
 WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
 WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'kr_bd_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
 WARNING: [Synth 8-7023] instance 'proc_sys_reset_1' of module 'kr_bd_proc_sys_reset_1_0' has 10 connections declared, but only 6 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:373]
-INFO: [Synth 8-6157] synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-173067-cachyos-x8664/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'kr_bd_zynq_ultra_ps_e_0_0' (0#1) [/home/ws/vivado/kr260/kr260.runs/synth_1/.Xil/Vivado-49402-5fcf8c401d45/realtime/kr_bd_zynq_ultra_ps_e_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'pl_clk1' of module 'kr_bd_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:380]
 WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'kr_bd_zynq_ultra_ps_e_0_0' has 44 connections declared, but only 43 given [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:380]
 INFO: [Synth 8-6155] done synthesizing module 'kr_bd' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/synth/kr_bd.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'kr_bd_wrapper' (0#1) [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/hdl/kr_bd_wrapper.v:13]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7673 ; free virtual = 24909
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3060.945 ; gain = 261.734 ; free physical = 8292 ; free virtual = 59140
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7657 ; free virtual = 24893
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3060.945 ; gain = 261.734 ; free physical = 8292 ; free virtual = 59140
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3059.996 ; gain = 261.820 ; free physical = 7657 ; free virtual = 24893
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 3060.945 ; gain = 261.734 ; free physical = 8292 ; free virtual = 59140
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3059.996 ; gain = 0.000 ; free physical = 7653 ; free virtual = 24889
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3060.945 ; gain = 0.000 ; free physical = 8294 ; free virtual = 59142
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'kr_bd_i/zynq_ultra_ps_e_0'
-create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3100.016 ; gain = 0.000 ; free physical = 7170 ; free virtual = 24470
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0/kr_bd_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'kr_bd_i/zynq_ultra_ps_e_0'
 Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_in_context.xdc] for cell 'kr_bd_i/clk_wiz_0'
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.gen/sources_1/bd/kr_bd/ip/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0/kr_bd_clk_wiz_0_0_in_context.xdc] for cell 'kr_bd_i/clk_wiz_0'
@@ -176,13 +175,13 @@ Parsing XDC File [/home/ws/vivado/kr260/kr260.runs/synth_1/dont_touch.xdc]
 Finished Parsing XDC File [/home/ws/vivado/kr260/kr260.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3100.016 ; gain = 0.000 ; free physical = 7168 ; free virtual = 24468
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3103.934 ; gain = 0.000 ; free physical = 8311 ; free virtual = 59160
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3100.051 ; gain = 0.000 ; free physical = 7152 ; free virtual = 24452
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3103.969 ; gain = 0.000 ; free physical = 8310 ; free virtual = 59158
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3100.051 ; gain = 301.875 ; free physical = 7122 ; free virtual = 24429
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3103.969 ; gain = 304.758 ; free physical = 8294 ; free virtual = 59142
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -190,16 +189,16 @@ Start Loading Part and Timing Information
 Loading part: xck26-sfvc784-2LV-c
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7122 ; free virtual = 24429
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3111.938 ; gain = 312.727 ; free physical = 8294 ; free virtual = 59142
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7122 ; free virtual = 24429
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3111.938 ; gain = 312.727 ; free physical = 8294 ; free virtual = 59142
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7121 ; free virtual = 24428
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3111.938 ; gain = 312.727 ; free physical = 8294 ; free virtual = 59143
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -221,25 +220,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3108.020 ; gain = 309.844 ; free physical = 7113 ; free virtual = 24425
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3111.938 ; gain = 312.727 ; free physical = 8295 ; free virtual = 59150
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3784.625 ; gain = 986.449 ; free physical = 6532 ; free virtual = 23847
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3790.605 ; gain = 991.395 ; free physical = 7703 ; free virtual = 58559
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3784.625 ; gain = 986.449 ; free physical = 6532 ; free virtual = 23847
+Finished Timing Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3790.605 ; gain = 991.395 ; free physical = 7703 ; free virtual = 58559
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3793.641 ; gain = 995.465 ; free physical = 6524 ; free virtual = 23839
+Finished Technology Mapping : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 3800.621 ; gain = 1001.410 ; free physical = 7695 ; free virtual = 58551
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -257,37 +256,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished IO Insertion : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -324,18 +323,18 @@ Report Cell Usage:
 |11    |OBUF                    |     3|
 +------+------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7506 ; free virtual = 58362
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4008.453 ; gain = 1170.223 ; free physical = 6342 ; free virtual = 23658
-Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.453 ; gain = 1210.277 ; free physical = 6342 ; free virtual = 23658
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4006.434 ; gain = 1164.199 ; free physical = 7508 ; free virtual = 58363
+Synthesis Optimization Complete : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4006.434 ; gain = 1207.223 ; free physical = 7508 ; free virtual = 58363
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6493 ; free virtual = 23808
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4006.434 ; gain = 0.000 ; free physical = 7670 ; free virtual = 58526
 INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6499 ; free virtual = 23812
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4006.434 ; gain = 0.000 ; free physical = 7670 ; free virtual = 58525
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 2 instances were transformed.
   IBUF => IBUF (IBUFCTRL, INBUF): 2 instances
@@ -344,10 +343,10 @@ Synth Design complete | Checksum: 4c24656e
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 42 Infos, 59 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:38 ; elapsed = 00:00:37 . Memory (MB): peak = 4008.453 ; gain = 2254.340 ; free physical = 6497 ; free virtual = 23810
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3003.230; main = 3003.230; forked = 281.997
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4480.559; main = 3926.469; forked = 1071.930
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4008.453 ; gain = 0.000 ; free physical = 6497 ; free virtual = 23810
+synth_design: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 4006.434 ; gain = 2248.285 ; free physical = 7679 ; free virtual = 58535
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2968.244; main = 2968.244; forked = 279.970
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4183.867; main = 3924.449; forked = 1071.926
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4006.434 ; gain = 0.000 ; free physical = 7679 ; free virtual = 58535
 INFO: [Common 17-1381] The checkpoint '/home/ws/vivado/kr260/kr260.runs/synth_1/kr_bd_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file kr_bd_wrapper_utilization_synth.rpt -pb kr_bd_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sun Nov  1 21:46:04 2026...
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 13:18:05 2026...
