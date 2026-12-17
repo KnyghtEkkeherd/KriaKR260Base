@@ -5,7 +5,7 @@ record(n):  no preview: the first n triggered frames of each FLIR, plus the Femt
             in the same window, go into RAM allocated before the trigger starts, and are written to disk
             only after the PWM stops. Output (recordings/<date_time>/ unless out_dir is given):
               left.npy, right.npy (n, H, W) uint8 Mono8; femto.npy (m, 720, 1280) uint16 depth aligned to color
-              <name>_timestamps.csv: frame_id, device_ts, host_monotonic_ns (one row per frame, same order)
+              <name>_timestamps.csv: frame_id, device_ts, host_monotonic_ns, pulse_monotonic_ns (one row per frame)
               meta.json: rates, exposure, depth scale (mm per unit), dropped counts, clock units/offset
             Left and right row i come from the same trigger pulse only if neither dropped a frame:
             pair them by frame_id (it counts every pulse the camera saw).
@@ -113,6 +113,25 @@ def stop_pwm(mmio):
     mmio.write(0x10, 0)
 
 
+def stop_after_pulse(mmio):
+    """Stop the PWM and return the CLOCK_MONOTONIC ns of its last pulse (rising edge).
+
+    In PWM mode the output goes high when timer 0 reloads (PG079), and TCR0 (0x08) counts down from TLR0 since.
+    """
+    tlr0 = mmio.read(0x04)
+    while True:
+        t = time.monotonic_ns()
+        c = mmio.read(0x08)
+        if c > TIMER_CLK_HZ // 1000:  # > 1 ms to the next pulse: stopping now cannot let one more through
+            stop_pwm(mmio)
+            return t - (tlr0 - c) * 10**9 // TIMER_CLK_HZ
+        time.sleep(0.002)
+
+
+def period_ns(hz):
+    return round(TIMER_CLK_HZ / hz) * 1e9 / TIMER_CLK_HZ  # (TLR0 + 2) clocks, see pwm_counts
+
+
 class Stream:
     """Preview: counts frames at full rate and keeps a copy of the newest one when asked (1 per second)."""
 
@@ -142,10 +161,12 @@ class Recorder:
         self.img.fill(0)  # touch every page now, not as page faults during recording
         self.ts = np.zeros((n, 3), np.int64)  # frame_id, device_ts, host_monotonic_ns
         self.frames, self.dropped, self.seen, self.scale, self.connected = 0, 0, 0, 1.0, False
+        self.last_fid = None  # newest frame id, also after the buffer is full: anchors the pulse times
         self.armed, self.done = armed, threading.Event()
 
     def put(self, fid, dev_ts, host_ns, img):
         self.seen += 1
+        self.last_fid = fid
         i = self.frames
         if not self.armed or i == len(self.img):
             return
@@ -155,16 +176,21 @@ class Recorder:
         if self.frames == len(self.img):
             self.done.set()
 
-    def save(self, path):
+    def pulses(self, last_pulse_ns, period):
+        # Each frame id counts one trigger pulse, and the newest frame came from the last pulse before the stop.
+        return last_pulse_ns - np.rint((self.last_fid - self.ts[:self.frames, 0]) * period).astype(np.int64)
+
+    def save(self, path, pulse_ns):
         np.save(path + ".npy", self.img[:self.frames])
-        np.savetxt(path + "_timestamps.csv", self.ts[:self.frames], fmt="%d", delimiter=",",
-                   header="frame_id,device_ts,host_monotonic_ns", comments="")
+        np.savetxt(path + "_timestamps.csv", np.column_stack([self.ts[:self.frames], pulse_ns]), fmt="%d",
+                   delimiter=",", header="frame_id,device_ts,host_monotonic_ns,pulse_monotonic_ns", comments="")
 
 
 _r = Recorder(2, (1,), np.uint8)
 for _k in range(3):
     _r.put(_k, 10 * _k, 100 * _k, np.array([_k], np.uint8))
 assert _r.frames == 2 and _r.done.is_set() and _r.img[1, 0] == 1 and list(_r.ts[1]) == [1, 10, 100]
+assert _r.last_fid == 2 and list(_r.pulses(1000, 100.0)) == [800, 900]  # ids 0, 1 were 2 and 1 pulses before id 2
 del _r, _k
 
 
@@ -288,7 +314,10 @@ def rig(make_streams):
         def start():  # cameras are armed: start the pulses
             start_pwm(flir_timer, FLIR_HZ)
             start_pwm(tof_timer, TOF_HZ, TOF_PULSE_S)
-        yield streams, start
+
+        def stop():  # -> CLOCK_MONOTONIC ns of the last pulse of each timer
+            return {"flir": stop_after_pulse(flir_timer), "tof": stop_after_pulse(tof_timer)}
+        yield streams, start, stop
     finally:
         stop_pwm(flir_timer)
         stop_pwm(tof_timer)
@@ -345,7 +374,7 @@ def make_display():
 
 def preview():
     show = make_display()
-    with rig(lambda cams: {k: Stream() for k in ORDER}) as (streams, start):
+    with rig(lambda cams: {k: Stream() for k in ORDER}) as (streams, start, _):
         start()
         print(f"PWM on: FLIR {FLIR_HZ} Hz, ToF {TOF_HZ} Hz. Kernel > Interrupt to stop.")
         last = {k: 0 for k in streams}
@@ -382,7 +411,7 @@ def record(n=300, out_dir=None):
         rec["femto"] = Recorder(n_femto, FEMTO_SHAPE, np.uint16, armed=False)
         return rec
 
-    with rig(make) as (rec, start):
+    with rig(make) as (rec, start, stop):
         t = time.monotonic()
         while not rec["femto"].connected:  # not frames: a secondary Femto sends none before the pulses
             assert time.monotonic() - t < 15, "no Femto connection: start bolt_sender on the NUC"
@@ -394,11 +423,21 @@ def record(n=300, out_dir=None):
         start()
         for k in FLIRS:
             assert rec[k].done.wait(n / FLIR_HZ + 5), f"{k}: only {rec[k].frames}/{n} frames (trigger wiring?)"
+        last_pulse = stop()
+        time.sleep(0.5)  # frames still in flight from the last pulses
         rec["femto"].armed = False
         dropped = {k: r.dropped for k, r in rec.items()}
     os.makedirs(out_dir)
+    delay_ms = {}
     for k, r in rec.items():
-        r.save(os.path.join(out_dir, k))
+        if k == "femto":  # keeps capturing on its own clock after the pulses stop: the newest frame is no anchor
+            r.save(os.path.join(out_dir, k), np.full(r.frames, -1, np.int64))
+            continue
+        pulse = r.pulses(last_pulse["flir"], period_ns(FLIR_HZ))
+        r.save(os.path.join(out_dir, k), pulse)
+        d = (r.ts[:r.frames, 2] - pulse) / 1e6
+        delay_ms[k] = {"median": round(float(np.median(d)), 2), "min": round(float(d.min()), 2),
+                       "max": round(float(d.max()), 2)}
     meta = {
         "flir_hz": FLIR_HZ, "tof_hz": TOF_HZ, "exposure_us": EXPOSURE_US,
         "frames": {k: r.frames for k, r in rec.items()}, "dropped": dropped,
@@ -406,8 +445,14 @@ def record(n=300, out_dir=None):
         "device_ts_units": {"left": "ns, camera clock", "right": "ns, camera clock", "femto": "us, device clock"},
         "host_clock": "KR260 CLOCK_MONOTONIC ns; add realtime_minus_monotonic_ns for Unix time",
         "realtime_minus_monotonic_ns": wall_minus_mono,
+        "pulse_to_host_delay_ms": delay_ms,
+        "pulse_monotonic_ns": "FLIR: rising edge of the trigger pulse that made the frame (KR260 clock), from the "
+                              "timer counter at stop and the frame ids (checked against the camera clock: frame "
+                              "timestamp = pulse + 5.03 ms). Femto: -1, unknown (it keeps capturing after the "
+                              "pulses stop, so frame ids do not map to pulses; measured ~100-130 ms pulse->KR260)",
     }
     with open(os.path.join(out_dir, "meta.json"), "w") as f:
         json.dump(meta, f, indent=1)
     print(f"saved {out_dir}: frames {meta['frames']}, dropped {dropped}")
+    print(f"delay from trigger pulse to frame in this process, ms: {delay_ms}")
     return out_dir
