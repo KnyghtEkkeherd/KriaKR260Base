@@ -25,7 +25,7 @@ Load it the same way as app_test_depth, then run the notebook three_camera_trigg
 (Jupyter runs as root, which /dev/mem needs):
   KR260 terminal: sudo rmmod zocl; sudo rmdir /sys/kernel/config/device-tree/overlays/pynq 2>/dev/null
                   sudo xmutil unloadapp && sudo xmutil loadapp app_trigger && sudo modprobe zocl
-  NUC:   ~/KriaKR260_ROS2/bolt_stream/build/bolt_sender --secondary   (stop bolt_receiver: same port)
+  NUC:   ~/KriaKR260_ROS2/bolt_stream/build/bolt_sender --secondary --fps <tof_hz>   (stop bolt_receiver: same port)
   Stop preview: interrupt the kernel (stops the PWM and releases the cameras). record() stops by itself.
 Afterwards, to get the FLIR FPGA pipeline back, load app_test_depth the same way.
 app_trigger = /lib/firmware/xilinx/app_trigger/{app_trigger.bit.bin, app_trigger.dtbo, shell.json}
@@ -51,7 +51,8 @@ OVERLAYS = "/sys/kernel/config/device-tree/overlays"
 FLIR_TIMER, TOF_TIMER = 0x80010000, 0x80040000  # axi_timer_0, axi_timer_2 (Vivado address editor)
 FLIRS = {"left": "19516901", "right": "19516894"}
 ORDER = ("left", "femto", "right")  # as mounted: Femto between the FLIRs
-FLIR_HZ, TOF_HZ = 60, 30
+FLIR_HZ, TOF_HZ = 60, 30  # defaults; preview() and record() take flir_hz / tof_hz
+TOF_RATES = (5, 15, 25, 30)  # Femto Bolt depth modes; VSYNC_IN must pulse at exactly the stream rate (Orbbec)
 PULSE_S = 100e-6          # FLIR trigger pulse width; FLIR triggers on the rising edge
 TOF_PULSE_S = 2e-3        # Femto VSYNC_IN: rising edge, high > 1 ms (Orbbec Femto Bolt sync docs)
 EXPOSURE_US = 5000.0      # < 16.6 ms, or 60 fps is impossible
@@ -282,12 +283,14 @@ def femto_loop(s, run):
 
 
 @contextlib.contextmanager
-def rig(make_streams):
+def rig(make_streams, flir_hz=FLIR_HZ, tof_hz=TOF_HZ):
     """Arms both FLIRs on the FPGA trigger and listens for the Femto.
 
     Yields (streams, start); start() switches the PWM on. Always stops the PWM and releases the cameras.
     """
     require_app()
+    assert 0 < flir_hz <= 60, "FLIR trigger rate: up to 60 Hz (5 ms exposure + readout)"
+    assert tof_hz in TOF_RATES, f"Femto rate must be one of {TOF_RATES} and match bolt_sender --fps"
     flir_timer, tof_timer = MMIO(FLIR_TIMER), MMIO(TOF_TIMER)
     system = PySpin.System.GetInstance()
     cam_list = system.GetCameras()
@@ -312,8 +315,8 @@ def rig(make_streams):
             t.start()
 
         def start():  # cameras are armed: start the pulses
-            start_pwm(flir_timer, FLIR_HZ)
-            start_pwm(tof_timer, TOF_HZ, TOF_PULSE_S)
+            start_pwm(flir_timer, flir_hz)
+            start_pwm(tof_timer, tof_hz, TOF_PULSE_S)
 
         def stop():  # -> CLOCK_MONOTONIC ns of the last pulse of each timer
             return {"flir": stop_after_pulse(flir_timer), "tof": stop_after_pulse(tof_timer)}
@@ -372,11 +375,12 @@ def make_display():
     return show
 
 
-def preview():
+def preview(flir_hz=FLIR_HZ, tof_hz=TOF_HZ):
+    """Trigger the FLIRs at flir_hz and the Femto at tof_hz (bolt_sender --secondary --fps tof_hz); show at 1 fps."""
     show = make_display()
-    with rig(lambda cams: {k: Stream() for k in ORDER}) as (streams, start, _):
+    with rig(lambda cams: {k: Stream() for k in ORDER}, flir_hz, tof_hz) as (streams, start, _):
         start()
-        print(f"PWM on: FLIR {FLIR_HZ} Hz, ToF {TOF_HZ} Hz. Kernel > Interrupt to stop.")
+        print(f"PWM on: FLIR {flir_hz} Hz, ToF {tof_hz} Hz. Kernel > Interrupt to stop.")
         last = {k: 0 for k in streams}
         t0 = time.monotonic()
         try:
@@ -397,10 +401,10 @@ def available_bytes():
         return next(int(line.split()[1]) * 1024 for line in f if line.startswith("MemAvailable:"))
 
 
-def record(n=300, out_dir=None):
-    """Record the first n triggered frames of each FLIR (n / 60 s) and the Femto frames in that window."""
+def record(n=300, out_dir=None, flir_hz=FLIR_HZ, tof_hz=TOF_HZ):
+    """Record the first n triggered frames of each FLIR (n / flir_hz s) and the Femto frames in that window."""
     out_dir = out_dir or os.path.join("recordings", time.strftime("%Y%m%d_%H%M%S"))
-    n_femto = n * TOF_HZ // FLIR_HZ + 30  # the Femto free-runs at ~30 fps; margin for jitter
+    n_femto = n * tof_hz // flir_hz + 30  # Femto frames in the same window; margin for jitter
 
     def make(cams):
         shapes = {k: (cams[k].Height.GetValue(), cams[k].Width.GetValue()) for k in FLIRS}
@@ -411,7 +415,7 @@ def record(n=300, out_dir=None):
         rec["femto"] = Recorder(n_femto, FEMTO_SHAPE, np.uint16, armed=False)
         return rec
 
-    with rig(make) as (rec, start, stop):
+    with rig(make, flir_hz, tof_hz) as (rec, start, stop):
         t = time.monotonic()
         while not rec["femto"].connected:  # not frames: a secondary Femto sends none before the pulses
             assert time.monotonic() - t < 15, "no Femto connection: start bolt_sender on the NUC"
@@ -422,7 +426,7 @@ def record(n=300, out_dir=None):
         rec["femto"].armed = True
         start()
         for k in FLIRS:
-            assert rec[k].done.wait(n / FLIR_HZ + 5), f"{k}: only {rec[k].frames}/{n} frames (trigger wiring?)"
+            assert rec[k].done.wait(n / flir_hz + 5), f"{k}: only {rec[k].frames}/{n} frames (trigger wiring?)"
         last_pulse = stop()
         time.sleep(0.5)  # frames still in flight from the last pulses
         rec["femto"].armed = False
@@ -433,13 +437,13 @@ def record(n=300, out_dir=None):
         if k == "femto":  # keeps capturing on its own clock after the pulses stop: the newest frame is no anchor
             r.save(os.path.join(out_dir, k), np.full(r.frames, -1, np.int64))
             continue
-        pulse = r.pulses(last_pulse["flir"], period_ns(FLIR_HZ))
+        pulse = r.pulses(last_pulse["flir"], period_ns(flir_hz))
         r.save(os.path.join(out_dir, k), pulse)
         d = (r.ts[:r.frames, 2] - pulse) / 1e6
         delay_ms[k] = {"median": round(float(np.median(d)), 2), "min": round(float(d.min()), 2),
                        "max": round(float(d.max()), 2)}
     meta = {
-        "flir_hz": FLIR_HZ, "tof_hz": TOF_HZ, "exposure_us": EXPOSURE_US,
+        "flir_hz": flir_hz, "tof_hz": tof_hz, "exposure_us": EXPOSURE_US,
         "frames": {k: r.frames for k, r in rec.items()}, "dropped": dropped,
         "femto_depth_scale_mm": rec["femto"].scale,
         "device_ts_units": {"left": "ns, camera clock", "right": "ns, camera clock", "femto": "us, device clock"},
